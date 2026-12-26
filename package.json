@@ -1,0 +1,17 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "php artisan test",
+        "test:js": "npm --prefix frontend test",
+        "build": "npm --prefix frontend run build",
+        "dev": "npm --prefix frontend run dev",
+        "test:visual": "playwright test"
+    },
+    "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
+        "@playwright/test": "1.63.0"
+    },
+    "description": "Najenga's root scripts. The app is in frontend/ (npm --prefix frontend ci); this package only runs the visual tests (Playwright)."
+}

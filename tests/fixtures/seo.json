@@ -1,0 +1,21 @@
+{
+  "origin": "https://najenga.okjtech.co.ke",
+  "siteName": "Najenga",
+  "defaultTitle": "Najenga",
+  "defaultDescription": "About Najenga.",
+  "image": {
+    "src": "/share.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "pages": {
+    "/for-homeowners": {
+      "title": "For homeowners | Najenga",
+      "description": "Its own words."
+    },
+    "/login": {
+      "title": "Sign in | Najenga",
+      "indexable": false
+    }
+  }
+}

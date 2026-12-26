@@ -1,0 +1,57 @@
+name: Deploy to Production
+
+# Deploys via the shared deploy-kit (Juniortambo2628/OKJT): the runner builds
+# the app (composer, then frontend/ with Vite), rsyncs a release into
+# ~/web/najenga.okjtech.co.ke/private/najenga/releases/, laravel-activate.sh
+# links shared .env/storage, migrates, switches the `current` symlink and
+# restarts the PM2 scheduler. Rollback = repoint `current`
+# (see OKJT deploy-kit/README.md).
+#
+# Runs only once the repository variable DEPLOY_ENABLED is "true", or by hand.
+
+on:
+  workflow_run:
+    workflows: ["CI Tests"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # Tests can finish out of order when changes are merged close together: a
+  # version is left out when a newer one has already passed. Checked before the
+  # deploy joins the queue (the kit runs one at a time for each site), because
+  # GitHub keeps only the last one waiting. A deploy started by hand always runs.
+  newest:
+    if: ${{ (vars.DEPLOY_ENABLED == 'true' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      outdated: ${{ steps.newest.outputs.outdated }}
+    steps:
+      - name: Check no newer version has passed
+        id: newest
+        uses: Juniortambo2628/OKJT/deploy-kit/actions/newest@main
+
+  deploy:
+    needs: newest
+    if: needs.newest.outputs.outdated != 'true'
+    uses: Juniortambo2628/OKJT/.github/workflows/deploy-laravel.yml@main
+    with:
+      domain: najenga.okjtech.co.ke
+      app_name: najenga
+      # The version whose tests passed, not whatever is newest on main by now.
+      ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      health_path: /health
+      build_assets: false # no root build any more: the app is frontend/
+      spa_dir: frontend   # the app (public pages, sign-in, dashboard); built into public/
+      queue: false        # QUEUE_CONNECTION=sync; set true if it moves to database
+      scheduler: true     # daily model:prune + the Monday 08:00 UTC WhatsApp digest
+    secrets:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_PORT: ${{ secrets.VPS_PORT }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+      ENV_FILE: ${{ secrets.PROD_ENV }}
