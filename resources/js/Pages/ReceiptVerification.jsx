@@ -13,6 +13,7 @@ import { rootBreadcrumbs } from '@/Config/navigation';
 import useAction from '@/Hooks/useAction';
 import useActiveProjectId from '@/Hooks/useActiveProjectId';
 import UploadedFilePicker from '@/Components/UploadedFilePicker';
+import formatDate from '@/Utils/formatDate';
 
 /** A queue entry's file: a new upload, or a photo or document already in the project. */
 export const entryName = (entry) => entry.file?.name ?? entry.uploaded?.title ?? 'File';
@@ -63,12 +64,11 @@ const money = (amount, currency = 'KES') => (amount === null || amount === undef
     ? '—'
     : `${currency} ${Number(amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
 
-const shortDate = (iso) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null);
 
 /** What an invoice or quotation is filed as under Documents. */
 const documentForm = (doc, projectId) => {
     const what = doc.type === 'quote' ? 'Quotation' : 'Invoice';
-    const due = doc.type === 'quote' ? (doc.valid_until && `valid until ${shortDate(doc.valid_until)}`) : (doc.due_date && `due ${shortDate(doc.due_date)}`);
+    const due = doc.type === 'quote' ? (doc.valid_until && `valid until ${formatDate(doc.valid_until)}`) : (doc.due_date && `due ${formatDate(doc.due_date)}`);
     return {
         title: [what, doc.number, doc.issuer && `— ${doc.issuer}`].filter(Boolean).join(' '),
         description: [doc.total ? money(doc.total, doc.currency) : null, due, doc.bill_to && `for ${doc.bill_to}`].filter(Boolean).join(', '),
@@ -132,7 +132,7 @@ function SuggestedToDos({ suggestions, onAdd, onDismiss, isPending }) {
                         <i aria-hidden="true" className={`fas ${SUGGESTION_ICONS[s.kind] || 'fa-list-check'} text-amber-300 mt-0.5`}></i>
                         <div className="min-w-0 flex-1">
                             <p className="text-sm text-white">{s.title}</p>
-                            {s.due_on && <p className="text-xs text-gray-400">{shortDate(s.due_on)}{s.due_time ? ` · ${s.due_time.slice(0, 5)}` : ''}</p>}
+                            {s.due_on && <p className="text-xs text-gray-400">{formatDate(s.due_on)}{s.due_time ? ` · ${s.due_time.slice(0, 5)}` : ''}</p>}
                         </div>
                         {s.settled ? (
                             <span className="text-xs text-gray-400">{s.settled === 'add' ? 'Added' : 'Dismissed'}</span>
@@ -817,8 +817,8 @@ export default function ReceiptVerification({ projects = [] }) {
                                         ['Number', current.document.number],
                                         ['Total', current.document.total ? money(current.document.total, current.document.currency) : null],
                                         ['Paid', current.document.paid !== null && current.document.paid !== undefined ? money(current.document.paid, current.document.currency) : null],
-                                        ['Date', shortDate(current.document.date)],
-                                        [current.document.type === 'quote' ? 'Valid until' : 'Due', shortDate(current.document.type === 'quote' ? current.document.valid_until : current.document.due_date)],
+                                        ['Date', formatDate(current.document.date)],
+                                        [current.document.type === 'quote' ? 'Valid until' : 'Due', formatDate(current.document.type === 'quote' ? current.document.valid_until : current.document.due_date)],
                                     ].filter(([, value]) => value).map(([label, value]) => (
                                         <div key={label}>
                                             <dt className="text-xs text-gray-400">{label}</dt>
