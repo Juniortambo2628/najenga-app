@@ -264,7 +264,7 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                                         className={`min-h-[7rem] border-r border-white/5 last:border-r-0 p-2 text-left align-top transition hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#DC143C] ${outside ? 'bg-black/20' : ''}`}
                                     >
                                         <span className={`mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-xs ${
-                                            date === today ? 'bg-[#DC143C] font-bold text-white' : outside ? 'text-gray-500' : 'text-gray-300'
+                                            date === today ? 'bg-[#DC143C] font-bold text-white' : outside ? 'text-gray-400' : 'text-gray-300'
                                         }`}>
                                             {Number(date.slice(8))}
                                         </span>

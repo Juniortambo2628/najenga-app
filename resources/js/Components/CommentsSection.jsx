@@ -283,10 +283,10 @@ export default function CommentsSection({ type, id, projectId }) {
     return (
         <div className="flex flex-col h-full bg-[#111] rounded-2xl border border-white/10 overflow-hidden">
             <div className="p-4 border-b border-white/10 flex justify-between items-center bg-black/40">
-                <h4 className="text-white font-bold flex items-center gap-2">
+                <h3 className="text-white font-bold flex items-center gap-2">
                     <i aria-hidden="true" className="fas fa-comments text-[#8B0000]"></i>
                     Activity Feed
-                </h4>
+                </h3>
                 <span className="text-xs text-gray-400 bg-white/5 px-2 py-1 rounded-full border border-white/5">
                     {comments.length} items
                 </span>

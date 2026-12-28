@@ -129,7 +129,7 @@ function InsightCard({ insight }) {
                     <i aria-hidden="true" className={`fas ${insight.icon} text-sm ${insight.severity === 'warning' ? 'text-yellow-400' : insight.severity === 'success' ? 'text-green-400' : 'text-blue-400'}`}></i>
                 </div>
                 <div className="min-w-0">
-                    <h4 className="text-gray-400 text-xs capitalize mb-0.5">{insight.title}</h4>
+                    <h3 className="text-gray-400 text-xs capitalize mb-0.5">{insight.title}</h3>
                     <p className="text-white font-bold">{insight.value}</p>
                     <p className="text-gray-400 text-xs mt-0.5 truncate">{insight.detail}</p>
                 </div>
@@ -146,7 +146,7 @@ function ProjectBudgetBar({ project }) {
     return (
         <div className="bg-surface-panel/90 border border-white/[0.08] rounded-xl p-4 hover:border-white/20 transition">
             <div className="flex justify-between items-center mb-2">
-                <h4 className="text-white font-medium text-sm truncate">{project.name}</h4>
+                <h3 className="text-white font-medium text-sm truncate">{project.name}</h3>
                 <span className={`text-xs font-bold ${isOver ? 'text-red-400' : isWarning ? 'text-yellow-400' : 'text-green-400'}`}>
                     {project.budget_used_percentage}%
                 </span>

@@ -129,7 +129,7 @@ class PhotoBulkUploadTest extends TestCase
             ->get('/photos')
             ->assertPage(fn ($page) => $page
                 ->where('photos.0.title', 'new')
-                ->where('photos.0.photo_date', 'Jun 22, 2026')
+                ->where('photos.0.photo_date', '22 Jun 2026')
                 ->where('photos.1.title', 'old'));
     }
 

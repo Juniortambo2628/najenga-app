@@ -39,7 +39,7 @@ describe('weekly report facts', () => {
         expect(lines).toContain('Outside tolerance: Sink centred, 35 mm off (within 10 mm)');
         expect(lines).toContain('Next week: First fix');
         expect(zoneLines(garden, 'KES')).toEqual([]);
-        expect(weekLabel('2026-11-23', '2026-11-29')).toMatch(/Nov 23 – Nov 29, 2026|23 Nov – 29 Nov 2026/);
+        expect(weekLabel('2026-11-23', '2026-11-29')).toMatch('23 Nov – 29 Nov 2026');
     });
 });
 

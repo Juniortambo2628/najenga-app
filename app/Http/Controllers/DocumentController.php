@@ -35,7 +35,7 @@ class DocumentController extends Controller
                     'mime_type' => $d->mime_type,
                     'project_id' => $d->project_id,
                     'project_name' => $d->project?->name ?? 'N/A',
-                    'document_date' => $d->created_at->format('M d, Y'),
+                    'document_date' => $d->created_at->format('j M Y'),
                     'file_path' => $d->file_path,
                     'thumb_url' => $d->thumb_url,
                     'preview_url' => $d->getFirstMediaUrl('files'),

@@ -4,6 +4,7 @@ import DashboardPage from '@/Components/DashboardPage';
 import { useState } from 'react';
 import axios from 'axios';
 import useAction from '@/Hooks/useAction';
+import { formatDateTime } from '@/Utils/formatDate';
 
 export default function Settings({ config = {}, diagnostics = [] }) {
     const [phone, setPhone] = useState('');
@@ -186,7 +187,7 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                     </p>
 
                     {diagnostics.length === 0 ? (
-                        <p className="text-sm text-gray-500 italic">No webhook events recorded yet.</p>
+                        <p className="text-sm text-gray-400 italic">No webhook events recorded yet.</p>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
@@ -205,14 +206,14 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                                         <tr key={e.id} className="border-b border-white/5 align-top">
                                             <td className="hidden md:table-cell py-2 pr-3 font-mono text-xs text-gray-400">{e.id}</td>
                                             <td className="py-2 pr-3 text-xs text-gray-300">
-                                                {e.received_at ? new Date(e.received_at).toLocaleString() : '—'}
+                                                {e.received_at ? formatDateTime(e.received_at) : '—'}
                                                 {/* Phones: the hidden columns, under the time. */}
                                                 <div className="md:hidden mt-1 space-y-0.5">
                                                     <div>
-                                                        <span className="font-mono text-gray-500">#{e.id}</span>
+                                                        <span className="font-mono text-gray-400">#{e.id}</span>
                                                         {' · '}
                                                         {e.processed ? <span className="text-green-400">✓ ok</span> : <span className="text-yellow-300">pending / failed</span>}
-                                                        {e.statuses ? <span className="text-gray-500"> · {e.statuses} status</span> : null}
+                                                        {e.statuses ? <span className="text-gray-400"> · {e.statuses} status</span> : null}
                                                     </div>
                                                     {e.error_message && <div className="text-red-300 break-words">{e.error_message}</div>}
                                                 </div>
@@ -226,13 +227,13 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                                             </td>
                                             <td className="py-2 pr-3">
                                                 {(e.senders || []).length === 0 ? (
-                                                    <span className="text-gray-500 text-xs">no messages</span>
+                                                    <span className="text-gray-400 text-xs">no messages</span>
                                                 ) : (
                                                     <ul className="space-y-1">
                                                         {e.senders.map((s, i) => (
                                                             <li key={i} className="text-xs">
                                                                 <span className="font-mono break-all">+{s.from}</span>
-                                                                <span className="text-gray-500"> · {s.type}</span>
+                                                                <span className="text-gray-400"> · {s.type}</span>
                                                                 {s.matched_user ? (
                                                                     <span className="ml-2 text-green-400">→ {s.matched_user}</span>
                                                                 ) : (

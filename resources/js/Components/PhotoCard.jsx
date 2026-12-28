@@ -15,7 +15,7 @@ export default function PhotoCard({ photo, selected, highlighted = false, onTogg
         >
             {broken ? (
                 <div
-                    className="w-full h-full flex flex-col items-center justify-center text-center gap-2 text-gray-500 bg-surface-panel"
+                    className="w-full h-full flex flex-col items-center justify-center text-center gap-2 text-gray-400 bg-surface-panel"
                     role="img"
                     aria-label={`Missing file for ${photo.title || 'photo'}`}
                 >

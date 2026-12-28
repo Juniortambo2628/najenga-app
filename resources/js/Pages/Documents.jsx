@@ -346,7 +346,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                             <i aria-hidden="true" className="fas fa-folder text-white text-xl"></i>
                                         </div>
                                         <div>
-                                            <h4 className="text-white font-medium group-hover:text-amber-400 transition">{folder.name}</h4>
+                                            <h3 className="text-white font-medium group-hover:text-amber-400 transition">{folder.name}</h3>
                                             <p className="text-gray-400 text-xs">Folder</p>
                                         </div>
                                     </div>
@@ -393,11 +393,11 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                             } text-white text-xl`}></i>
                                         </div>
                                         <div>
-                                            <h4 className="text-white font-medium group-hover:text-[#DC143C] transition">
+                                            <h3 className="text-white font-medium group-hover:text-[#DC143C] transition">
                                                 <Link href={route('documents.show', doc.id)} onClick={(e) => e.stopPropagation()}>
                                                     {doc.title}
                                                 </Link>
-                                            </h4>
+                                            </h3>
                                             <p className="text-gray-400 text-sm">
                                                 <span className="bg-white/10 px-2 py-0.5 rounded text-xs mr-2 text-gray-300">{doc.document_type}</span>
                                                 {doc.project_name}
@@ -430,9 +430,9 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                     <span className="text-[11px] capitalize text-gray-400 font-bold">Folder</span>
                                 </div>
                                 <div className="p-4 bg-black/20 border-t border-white/5 flex items-center justify-between">
-                                    <h4 className="text-white font-semibold truncate group-hover:text-amber-400 transition" title={folder.name}>
+                                    <h3 className="text-white font-semibold truncate group-hover:text-amber-400 transition" title={folder.name}>
                                         {folder.name}
-                                    </h4>
+                                    </h3>
                                     <button
                                         aria-label={`Delete folder ${folder.name}`}
                                         onClick={(e) => { e.stopPropagation(); deleteFolder.run(folder); }}
@@ -546,9 +546,9 @@ export default function Documents({ documents = [], folders = [], projects = [] 
 
                                     {/* Info Area */}
                                     <div className="p-4 bg-black/20 border-t border-white/5">
-                                        <h4 className="text-white font-semibold truncate group-hover:text-[#DC143C] transition" title={doc.title}>
+                                        <h3 className="text-white font-semibold truncate group-hover:text-[#DC143C] transition" title={doc.title}>
                                             {doc.title}
-                                        </h4>
+                                        </h3>
                                         <div className="flex justify-between items-center mt-1">
                                             <p className="text-gray-400 text-xs truncate max-w-[60%]">{doc.project_name}</p>
                                             <p className="text-gray-400 text-[10px]">{doc.document_date}</p>

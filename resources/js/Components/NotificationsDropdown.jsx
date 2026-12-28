@@ -1,5 +1,6 @@
 import useAction from '@/Hooks/useAction';
 import { NotificationsBell } from '@okjt/dashboard';
+import { formatDateTime } from '@/Utils/formatDate';
 
 /**
  * The header's notifications: the OKJT kit's NotificationsBell (fetching,
@@ -78,7 +79,7 @@ function BellPanel({ notifications: all, unreadCount, markRead, markAllRead: mar
                                 </div>
                                 <div className="flex-1">
                                     <p className="text-sm text-gray-200 leading-snug">{notification.data.body}</p>
-                                    <span className="text-xs text-gray-400 mt-1 block">{new Date(notification.created_at).toLocaleTimeString()}</span>
+                                    <span className="text-xs text-gray-400 mt-1 block">{formatDateTime(notification.created_at)}</span>
                                 </div>
                                 <button 
                                     onClick={() => markAsRead(notification.id)}

@@ -20,7 +20,7 @@ function Change({ change }) {
             <span className="font-medium text-gray-300">{fieldLabel(change.field)}: </span>
             {change.before !== null && (
                 <>
-                    <del className="text-gray-500 decoration-rose-400/60">{shown(change.before)}</del>
+                    <del className="text-gray-400 decoration-rose-400/60">{shown(change.before)}</del>
                     {' → '}
                 </>
             )}
@@ -46,13 +46,13 @@ function Version({ version, showType, canRestore, onRestore, restoring }) {
                     {showType && <span>{TYPE_WORDS[version.type] || version.type} </span>}
                     <span className="font-medium text-white">{version.label || `#${version.record_id}`}</span>
                 </p>
-                <p className="text-[11px] text-gray-500">
-                    <time dateTime={version.at} title={format(when, 'PPpp')}>{formatDistanceToNow(when, { addSuffix: true })}</time>
+                <p className="text-[11px] text-gray-400">
+                    <time dateTime={version.at} title={format(when, 'd MMM yyyy, HH:mm')}>{formatDistanceToNow(when, { addSuffix: true })}</time>
                 </p>
                 {version.changes?.length > 0 && (
                     <ul className="space-y-0.5 pt-0.5">
                         {version.changes.slice(0, 5).map((change) => <Change key={change.field} change={change} />)}
-                        {version.changes.length > 5 && <li className="text-[11px] text-gray-500">+{version.changes.length - 5} more fields</li>}
+                        {version.changes.length > 5 && <li className="text-[11px] text-gray-400">+{version.changes.length - 5} more fields</li>}
                     </ul>
                 )}
                 {canRestore && (version.restorable || version.undoable) && (
@@ -92,7 +92,7 @@ export default function VersionList({ versions, showType = true, canRestore = ()
                 return (
                     <li key={version.id}>
                         {header && (
-                            <h3 className="sticky top-0 z-10 bg-surface-overlay/95 pb-1 pt-3 text-[11px] font-bold capitalize text-gray-500 backdrop-blur">
+                            <h3 className="sticky top-0 z-10 bg-surface-overlay/95 pb-1 pt-3 text-[11px] font-bold capitalize text-gray-400 backdrop-blur">
                                 {header}
                             </h3>
                         )}

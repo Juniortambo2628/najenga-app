@@ -43,7 +43,7 @@ export default function NavbarShare() {
                                         onClick={() => setSharing(project)}
                                         className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-gray-300 data-[focus]:bg-white/5 data-[focus]:text-white"
                                     >
-                                        <i aria-hidden="true" className="fas fa-diagram-project w-4 text-gray-500" />
+                                        <i aria-hidden="true" className="fas fa-diagram-project w-4 text-gray-400" />
                                         <span className="min-w-0 flex-1 truncate">{project.name}</span>
                                         <RoleBadge role={project.role} />
                                     </button>

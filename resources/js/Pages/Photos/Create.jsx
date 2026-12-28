@@ -261,7 +261,7 @@ export default function Create({ projects = [], zones = [], uploadLimits = { max
                                         >
                                             <i
                                                 aria-hidden="true"
-                                                className={`fas fa-chevron-${expanded[folder.path] ? 'down' : 'right'} text-gray-500 mr-2 text-xs`}
+                                                className={`fas fa-chevron-${expanded[folder.path] ? 'down' : 'right'} text-gray-400 mr-2 text-xs`}
                                             ></i>
                                             <span className="text-white break-all">{folder.path || '(no folder)'}</span>
                                             <span className="text-gray-400 text-sm ml-2">
@@ -304,7 +304,7 @@ export default function Create({ projects = [], zones = [], uploadLimits = { max
                                                 );
                                             })}
                                             {folder.files.length > FILES_SHOWN_PER_FOLDER && (
-                                                <li className="text-gray-500">
+                                                <li className="text-gray-400">
                                                     …and {folder.files.length - FILES_SHOWN_PER_FOLDER} more
                                                 </li>
                                             )}

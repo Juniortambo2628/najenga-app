@@ -173,8 +173,8 @@ class ProfileController extends Controller
                 ->map(fn ($passkey) => [
                     'id' => $passkey->id,
                     'name' => $passkey->name,
-                    'created_at' => $passkey->created_at?->format('M j, Y'),
-                    'last_used_at' => $passkey->last_used_at?->format('M j, Y'),
+                    'created_at' => $passkey->created_at?->format('j M Y'),
+                    'last_used_at' => $passkey->last_used_at?->format('j M Y'),
                 ]),
         ]);
     }

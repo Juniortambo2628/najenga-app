@@ -13,6 +13,7 @@ import useMultiSelect from '@/Hooks/useMultiSelect';
 import useBulkDelete from '@/Hooks/useBulkDelete';
 import useAction, { visit } from '@/Hooks/useAction';
 import { rootBreadcrumbs } from '@/Config/navigation';
+import formatDate from '@/Utils/formatDate';
 
 /** The People panel's views: everyone, by role, by status; each with its count. */
 export function userViews(users) {
@@ -154,7 +155,7 @@ export default function Index({ users }) {
                         </SelectInput>
                     </div>
                     <div className="bg-white/5 rounded-xl p-4 border border-white/5">
-                        <h4 className="text-sm font-medium text-gray-300 mb-2">Role Permissions</h4>
+                        <h3 className="text-sm font-medium text-gray-300 mb-2">Role Permissions</h3>
                         <div className="space-y-2 text-xs text-gray-400">
                             {form.role === 'admin' && <p>Full access to all features, user management, and settings.</p>}
                             {form.role === 'manager' && <p>Can manage projects, expenses, documents, and team members.</p>}
@@ -254,7 +255,7 @@ export default function Index({ users }) {
                                                         {user.first_name} {user.last_name}
                                                     </Link>
                                                 </p>
-                                                <p className="text-gray-500 text-sm">@{user.username}</p>
+                                                <p className="text-gray-400 text-sm">@{user.username}</p>
                                                 <p className="md:hidden text-gray-400 text-xs break-all">{user.email}</p>
                                                 <div className="md:hidden flex flex-wrap gap-1 mt-1">
                                                     <StatusBadge status={user.role} />
@@ -270,8 +271,8 @@ export default function Index({ users }) {
                                     <td className="hidden md:table-cell px-4 py-2.5">
                                         <StatusBadge status={user.status} />
                                     </td>
-                                    <td className="hidden md:table-cell px-4 py-2.5 text-gray-400 text-sm">
-                                        {new Date(user.created_at).toLocaleDateString()}
+                                    <td className="whitespace-nowrap hidden md:table-cell px-4 py-2.5 text-gray-400 text-sm">
+                                        {formatDate(user.created_at)}
                                     </td>
                                 </tr>
                             ))}
