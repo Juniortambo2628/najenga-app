@@ -175,7 +175,7 @@ export default function SharePanel({ show, onClose, project }) {
                                 {error ? (
                                     <p id="share-email-error" className="mt-2 text-sm text-red-400">{error}</p>
                                 ) : (
-                                    <p id="share-email-hint" className="mt-2 text-xs text-gray-500">
+                                    <p id="share-email-hint" className="mt-2 text-xs text-gray-400">
                                         {ROLE_INFO[role]?.help}. People without an account get an email link that works for 7 days.
                                     </p>
                                 )}
@@ -183,7 +183,7 @@ export default function SharePanel({ show, onClose, project }) {
                         )}
 
                         <section aria-labelledby="share-members-heading">
-                            <h3 id="share-members-heading" className="mb-2 text-xs font-semibold capitalize text-gray-500">
+                            <h3 id="share-members-heading" className="mb-2 text-xs font-semibold capitalize text-gray-400">
                                 Members · {state.members.length}
                             </h3>
                             <ul className="divide-y divide-white/5 rounded-2xl border border-white/10">
@@ -193,7 +193,7 @@ export default function SharePanel({ show, onClose, project }) {
                                         <div className="min-w-0 flex-1">
                                             <p className="truncate text-sm font-medium text-white">
                                                 {member.name}
-                                                {member.id === me.id && <span className="ml-2 text-xs font-normal text-gray-500">(you)</span>}
+                                                {member.id === me.id && <span className="ml-2 text-xs font-normal text-gray-400">(you)</span>}
                                             </p>
                                             <p className="truncate text-xs text-gray-400">{member.email}</p>
                                         </div>
@@ -242,7 +242,7 @@ export default function SharePanel({ show, onClose, project }) {
 
                         {state.invitations.length > 0 && (
                             <section aria-labelledby="share-invites-heading">
-                                <h3 id="share-invites-heading" className="mb-2 text-xs font-semibold capitalize text-gray-500">
+                                <h3 id="share-invites-heading" className="mb-2 text-xs font-semibold capitalize text-gray-400">
                                     Pending invitations · {state.invitations.length}
                                 </h3>
                                 <ul className="divide-y divide-white/5 rounded-2xl border border-white/10">
@@ -253,7 +253,7 @@ export default function SharePanel({ show, onClose, project }) {
                                             </span>
                                             <div className="min-w-0 flex-1">
                                                 <p className="truncate text-sm text-white">{invitation.email}</p>
-                                                <p className="text-xs text-gray-500">
+                                                <p className="text-xs text-gray-400">
                                                     {invitation.invited_by ? `Invited by ${invitation.invited_by} · ` : ''}
                                                     expires in {daysLeft(invitation.expires_at)} day{daysLeft(invitation.expires_at) === 1 ? '' : 's'}
                                                 </p>

@@ -35,7 +35,7 @@ class PhotoController extends Controller
                     'preview_url' => $p->preview_url,
                     'project_id' => $p->project_id,
                     'project_name' => $p->project?->name ?? 'Untitled Project',
-                    'photo_date' => ($p->taken_at ?? $p->photo_date ?? $p->created_at)->format('M d, Y'),
+                    'photo_date' => ($p->taken_at ?? $p->photo_date ?? $p->created_at)->format('j M Y'),
                     'date_source' => $p->date_source,
                 ]),
             'projects' => $this->getClientProjects(),

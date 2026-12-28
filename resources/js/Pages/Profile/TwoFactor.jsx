@@ -152,7 +152,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                                                 }}
                                             />
                                         ) : (
-                                            <p className="text-gray-500 text-sm text-center">
+                                            <p className="text-gray-400 text-sm text-center">
                                                 Loading QR code...
                                             </p>
                                         )}
@@ -266,7 +266,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                                     </code>
                                 ))}
                                 {!codes && (
-                                    <p className="text-gray-500 text-sm col-span-full">
+                                    <p className="text-gray-400 text-sm col-span-full">
                                         Loading...
                                     </p>
                                 )}

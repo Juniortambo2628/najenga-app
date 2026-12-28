@@ -333,7 +333,7 @@ export default function Expenses({ expenses = [], projects = [] }) {
                                                     <span className="block text-xs text-gray-400 mt-0.5 line-clamp-2 md:line-clamp-none">{expense.purpose}</span>
                                                 )}
                                                 {/* Phones: the hidden columns' gist; the row opens the rest. */}
-                                                <span className="md:hidden flex items-center gap-1.5 text-xs text-gray-500 mt-1">
+                                                <span className="md:hidden flex items-center gap-1.5 text-xs text-gray-400 mt-1">
                                                     <span>{expense.expense_date}</span>
                                                     {expense.receipt_url && <i aria-label="Has a receipt" className="fas fa-file-image text-[#DC143C]"></i>}
                                                 </span>

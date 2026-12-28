@@ -20,7 +20,7 @@ export function DetailText({ title, children }) {
     if (!children) return null;
     return (
         <div>
-            <h3 className="text-[11px] font-bold text-gray-500">{title}</h3>
+            <h3 className="text-[11px] font-bold text-gray-400">{title}</h3>
             <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-gray-300">{children}</p>
         </div>
     );

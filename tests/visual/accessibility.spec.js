@@ -21,7 +21,10 @@ const DASHBOARD = [...new Set(Object.values(routes)
     .filter((uri) => !uri.includes('{}')))];
 
 async function findings(page) {
-    const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    const { violations } = await new AxeBuilder({ page })
+        // Headings in order too (h2, then h3): not a WCAG rule, but how people using a screen reader find their way.
+        .options({ runOnly: { type: 'tag', values: WCAG }, rules: { 'heading-order': { enabled: true } } })
+        .analyze();
     return violations.flatMap((v) => v.nodes.map((n) => `${v.id}, ${n.target.join(' ')}: ${n.any[0]?.message ?? v.help}`));
 }
 

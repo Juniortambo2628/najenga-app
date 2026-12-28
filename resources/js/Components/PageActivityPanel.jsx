@@ -46,9 +46,9 @@ export default function PageActivityPanel() {
     return (
         <div className="space-y-5 text-sm">
             <section aria-labelledby="panel-here">
-                <h3 id="panel-here" className="mb-2 text-[11px] font-bold capitalize text-gray-500">On this page</h3>
+                <h3 id="panel-here" className="mb-2 text-[11px] font-bold capitalize text-gray-400">On this page</h3>
                 {here.length === 0 ? (
-                    <p className="text-gray-500">Only you right now.</p>
+                    <p className="text-gray-400">Only you right now.</p>
                 ) : (
                     <ul className="space-y-1.5">
                         {here.map((person) => (
@@ -62,13 +62,13 @@ export default function PageActivityPanel() {
             </section>
 
             <section aria-labelledby="panel-latest">
-                <h3 id="panel-latest" className="text-[11px] font-bold capitalize text-gray-500">Latest changes</h3>
+                <h3 id="panel-latest" className="text-[11px] font-bold capitalize text-gray-400">Latest changes</h3>
                 {latest.status === 'loading' ? (
-                    <p className="py-2 text-gray-500">Loading…</p>
+                    <p className="py-2 text-gray-400">Loading…</p>
                 ) : latest.status === 'error' ? (
-                    <p className="py-2 text-gray-500">Couldn&apos;t load the latest changes.</p>
+                    <p className="py-2 text-gray-400">Couldn&apos;t load the latest changes.</p>
                 ) : latest.versions.length === 0 ? (
-                    <p className="py-2 text-gray-500">No changes yet.</p>
+                    <p className="py-2 text-gray-400">No changes yet.</p>
                 ) : (
                     <VersionList versions={latest.versions} showType={!type} />
                 )}

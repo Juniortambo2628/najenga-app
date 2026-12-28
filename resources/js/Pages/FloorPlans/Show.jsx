@@ -419,7 +419,7 @@ function PinDetails({ pin, roomName, editable, onClose }) {
 
     return (
         <div className="space-y-3 rounded-xl border border-[#DC143C]/40 bg-white/5 p-3">
-            <p className="text-[11px] font-bold text-gray-500">{[meta.label, roomName].filter(Boolean).join(' · ')}</p>
+            <p className="text-[11px] font-bold text-gray-400">{[meta.label, roomName].filter(Boolean).join(' · ')}</p>
             {pin.body && <p className="whitespace-pre-wrap text-sm text-gray-200">{pin.body}</p>}
             {pin.photo && (
                 <Link href={route('photos.show', pin.photo.id)} className="block h-24 w-24 overflow-hidden rounded-xl bg-white/5">
@@ -626,7 +626,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                             <li key={o.key}>
                                 {o.key === selectedOpening ? (
                                     <div className="space-y-3 rounded-xl border border-[#DC143C]/40 bg-white/5 p-3">
-                                        <p className="text-[11px] font-bold text-gray-500">{[openingName(o, openings), room].filter(Boolean).join(' · ')}</p>
+                                        <p className="text-[11px] font-bold text-gray-400">{[openingName(o, openings), room].filter(Boolean).join(' · ')}</p>
                                         <div>
                                             <InputLabel htmlFor={`${id}-kind`} value="Kind" />
                                             <SelectInput id={`${id}-kind`} value={o.kind} disabled={!can.update} onChange={(e) => changeOpening(o.key, { kind: e.target.value })} aria-invalid={!!openingErrors[o.key]?.kind} aria-describedby={openingErrors[o.key]?.kind ? `${id}-kind-error` : undefined} className="mt-1 block w-full">
@@ -669,7 +669,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
             )}
             {pinGroups.map((group) => (
                 <section key={group.key ?? 'none'}>
-                    <h3 className="mb-1.5 text-[11px] font-bold text-gray-500">{group.name}</h3>
+                    <h3 className="mb-1.5 text-[11px] font-bold text-gray-400">{group.name}</h3>
                     <ul className="space-y-1.5">
                         {group.pins.map((pin) => (
                             <li key={pin.id}>

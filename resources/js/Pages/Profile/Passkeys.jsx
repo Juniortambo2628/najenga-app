@@ -92,7 +92,7 @@ export default function Passkeys({ passkeys }) {
                         </header>
                         <div className="space-y-3">
                             {passkeys.length === 0 && (
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-gray-400">
                                     No passkeys registered yet.
                                 </p>
                             )}
@@ -109,7 +109,7 @@ export default function Passkeys({ passkeys }) {
                                             <p className="text-white font-medium text-sm">
                                                 {passkey.name}
                                             </p>
-                                            <p className="text-gray-500 text-xs">
+                                            <p className="text-gray-400 text-xs">
                                                 Added {passkey.created_at}
                                                 {passkey.last_used_at
                                                     ? ` · Last used ${passkey.last_used_at}`

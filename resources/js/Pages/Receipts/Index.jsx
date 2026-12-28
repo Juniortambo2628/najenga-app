@@ -7,6 +7,7 @@ import useMultiSelect from '@/Hooks/useMultiSelect';
 import useBulkDelete from '@/Hooks/useBulkDelete';
 import { rootBreadcrumbs } from '@/Config/navigation';
 import useVisibleActions from '@/Hooks/useVisibleActions';
+import formatDate from '@/Utils/formatDate';
 
 const STATUS_OPTIONS = [
     { value: 'all', label: 'All receipts', icon: 'fa-layer-group' },
@@ -160,8 +161,8 @@ export default function Index({ receipts = [] }) {
                                                             {receipt.filename || 'Unknown'}
                                                         </Link>
                                                     </span>
-                                                    <span className="md:hidden block text-xs text-gray-500 mt-0.5">
-                                                        #{receipt.id} · {new Date(receipt.created_at).toLocaleDateString()}
+                                                    <span className="md:hidden block text-xs text-gray-400 mt-0.5">
+                                                        #{receipt.id} · {formatDate(receipt.created_at)}
                                                     </span>
                                                 </div>
                                             </div>
@@ -175,8 +176,8 @@ export default function Index({ receipts = [] }) {
                                                 </span>
                                             )}
                                         </td>
-                                        <td className="hidden md:table-cell px-4 py-2.5 text-gray-400 text-sm">
-                                            {new Date(receipt.created_at).toLocaleDateString()}
+                                        <td className="whitespace-nowrap hidden md:table-cell px-4 py-2.5 text-gray-400 text-sm">
+                                            {formatDate(receipt.created_at)}
                                         </td>
                                     </tr>
                                 ))

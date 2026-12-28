@@ -29,7 +29,7 @@ export default function ProjectSwitcher() {
                 >
                     <i aria-hidden="true" className="fas fa-diagram-project text-xs text-[#DC143C]" />
                     <span className="truncate">{active ? active.name : 'All projects'}</span>
-                    <i aria-hidden="true" className="fas fa-chevron-down text-[10px] text-gray-500" />
+                    <i aria-hidden="true" className="fas fa-chevron-down text-[10px] text-gray-400" />
                 </MenuButton>
                 <MenuItems
                     anchor="bottom start"
@@ -37,7 +37,7 @@ export default function ProjectSwitcher() {
                 >
                     <MenuItem>
                         <button type="button" onClick={() => setActiveId(null)} className={itemClass}>
-                            <i aria-hidden="true" className="fas fa-layer-group w-4 text-gray-500" />
+                            <i aria-hidden="true" className="fas fa-layer-group w-4 text-gray-400" />
                             <span className="flex-1">All projects</span>
                             {!active && <i aria-label="Selected" className="fas fa-check text-xs text-[#DC143C]" />}
                         </button>
@@ -48,7 +48,7 @@ export default function ProjectSwitcher() {
                             return (
                                 <MenuItem key={project.id}>
                                     <button type="button" onClick={() => setActiveId(project.id)} className={itemClass}>
-                                        <i aria-hidden="true" className="fas fa-diagram-project w-4 text-gray-500" />
+                                        <i aria-hidden="true" className="fas fa-diagram-project w-4 text-gray-400" />
                                         <span className="min-w-0 flex-1 truncate">{project.name}</span>
                                         <RoleBadge role={project.role} />
                                         {selected && <i aria-label="Selected" className="fas fa-check text-xs text-[#DC143C]" />}
@@ -62,13 +62,13 @@ export default function ProjectSwitcher() {
                             <MenuSeparator className="my-1 h-px bg-white/10" />
                             <MenuItem>
                                 <Link href={route('overview')} className={itemClass}>
-                                    <i aria-hidden="true" className="fas fa-compass w-4 text-gray-500" />
+                                    <i aria-hidden="true" className="fas fa-compass w-4 text-gray-400" />
                                     Overview of {active.name}
                                 </Link>
                             </MenuItem>
                             <MenuItem>
                                 <button type="button" onClick={() => setSharing(true)} className={itemClass}>
-                                    <i aria-hidden="true" className="fas fa-user-plus w-4 text-gray-500" />
+                                    <i aria-hidden="true" className="fas fa-user-plus w-4 text-gray-400" />
                                     {active.role === 'owner' ? 'Share…' : 'Members…'}
                                 </button>
                             </MenuItem>

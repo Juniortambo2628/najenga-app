@@ -112,7 +112,7 @@ export default function HistoryDrawer({ show, onClose }) {
 
                     <div className="min-h-0 flex-1 overflow-y-auto px-4">
                         {state.status === 'loading' || state.status === 'idle' ? (
-                            <p className="py-10 text-center text-sm text-gray-500">Loading history…</p>
+                            <p className="py-10 text-center text-sm text-gray-400">Loading history…</p>
                         ) : state.status === 'error' && state.versions.length === 0 ? (
                             <div className="space-y-2 py-10 text-center">
                                 <p className="text-sm text-gray-400">Couldn&apos;t load the history.</p>
@@ -122,7 +122,7 @@ export default function HistoryDrawer({ show, onClose }) {
                             <div className="space-y-1 py-12 text-center">
                                 <i aria-hidden="true" className="fas fa-clock-rotate-left text-3xl text-white/10" />
                                 <p className="text-sm text-gray-400">No changes recorded {scope === 'page' ? 'on this page ' : ''}yet.</p>
-                                <p className="text-xs text-gray-500">Every save from now on can be restored here.</p>
+                                <p className="text-xs text-gray-400">Every save from now on can be restored here.</p>
                             </div>
                         ) : (
                             <VersionList

@@ -324,7 +324,7 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                                             <i aria-hidden="true" className="fas fa-receipt text-white text-sm"></i>
                                         </div>
                                         <div>
-                                            <h4 className="text-white font-medium">{titleCase(expense.title)}</h4>
+                                            <h3 className="text-white font-medium">{titleCase(expense.title)}</h3>
                                             <div className="flex items-center gap-3 text-sm text-gray-400">
                                                 <span>{expense.date}</span>
                                                 <span>{expense.project_name}</span>
@@ -359,7 +359,7 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                                         )}
                                     </div>
                                     <div className="p-3">
-                                        <h4 className="text-white text-sm font-medium truncate">{photo.title}</h4>
+                                        <h3 className="text-white text-sm font-medium truncate">{photo.title}</h3>
                                         <div className="flex items-center justify-between mt-1">
                                             <span className="text-gray-400 text-xs">{photo.date}</span>
                                             {photo.project_name && <span className="text-gray-400 text-[10px] truncate max-w-[100px]">{photo.project_name}</span>}
@@ -382,7 +382,7 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                                             <i aria-hidden="true" className="fas fa-file-alt text-white text-sm"></i>
                                         </div>
                                         <div>
-                                            <h4 className="text-white font-medium">{doc.title}</h4>
+                                            <h3 className="text-white font-medium">{doc.title}</h3>
                                             <div className="flex items-center gap-3 text-sm text-gray-400">
                                                 <span>{doc.date}</span>
                                                 <span>{doc.project_name}</span>

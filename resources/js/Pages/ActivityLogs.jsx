@@ -4,6 +4,7 @@ import DashboardPage from '@/Components/DashboardPage';
 import EmptyState from '@/Components/EmptyState';
 import VersionList from '@/Components/VersionList';
 import { rootBreadcrumbs } from '@/Config/navigation';
+import { formatDateTime } from '@/Utils/formatDate';
 
 const TABS = [
     { id: 'changes', label: 'Changes', description: 'Who changed what in your projects', icon: 'fa-clock-rotate-left' },
@@ -103,13 +104,13 @@ export default function ActivityLogs({ tab = 'changes', changes, logs }) {
                                     ) : (
                                         logs.data.map((log) => (
                                             <tr key={log.id} className="transition hover:bg-white/5">
-                                                <td className="hidden md:table-cell whitespace-nowrap px-4 py-2.5 text-sm text-gray-300">{new Date(log.created_at).toLocaleString()}</td>
+                                                <td className="hidden md:table-cell whitespace-nowrap px-4 py-2.5 text-sm text-gray-300">{formatDateTime(log.created_at)}</td>
                                                 <td className="whitespace-nowrap px-4 py-2.5 text-sm">
                                                     <span className={`rounded-full px-3 py-1 text-xs font-medium ${actionTone(log.action)}`}>{log.action}</span>
                                                 </td>
                                                 <td className="px-4 py-2.5 text-sm text-gray-300">
                                                     {log.description}
-                                                    <span className="md:hidden block text-xs text-gray-500 mt-0.5">{new Date(log.created_at).toLocaleString()}</span>
+                                                    <span className="md:hidden block text-xs text-gray-400 mt-0.5">{formatDateTime(log.created_at)}</span>
                                                 </td>
                                                 <td className="hidden md:table-cell px-4 py-2.5 font-mono text-sm text-gray-400">{log.ip_address}</td>
                                             </tr>

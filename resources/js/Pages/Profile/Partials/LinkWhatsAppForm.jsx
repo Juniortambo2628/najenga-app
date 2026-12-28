@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import useAction from '@/Hooks/useAction';
+import { formatDateTime } from '@/Utils/formatDate';
 
 export default function LinkWhatsAppForm({ whatsapp = {} }) {
     const { wa_id, verified_at, configured } = whatsapp;
@@ -77,7 +78,7 @@ export default function LinkWhatsAppForm({ whatsapp = {} }) {
                             Linked: <span className="font-mono">+{wa_id}</span>
                         </p>
                         <p className="text-gray-400 text-xs mt-1">
-                            Verified {verified_at ? new Date(verified_at).toLocaleString() : ''}
+                            Verified {formatDateTime(verified_at)}
                         </p>
                     </div>
                     <button onClick={unlink} className="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 text-xs">

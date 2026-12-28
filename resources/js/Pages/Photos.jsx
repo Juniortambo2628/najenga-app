@@ -117,15 +117,15 @@ export default function Photos({ photos = [], projects = [] }) {
             } else {
                 switch(timelineGroup) {
                     case 'day':
-                        key = date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                        key = date.toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
                         break;
                     case 'week':
                         const firstDay = new Date(date);
                         firstDay.setDate(date.getDate() - date.getDay());
-                        key = `Week of ${firstDay.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+                        key = `Week of ${firstDay.toLocaleDateString('en-GB', { month: 'short', day: 'numeric', year: 'numeric' })}`;
                         break;
                     case 'month':
-                        key = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                        key = date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
                         break;
                     case 'year':
                         key = date.getFullYear().toString();

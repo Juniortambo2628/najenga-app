@@ -6,6 +6,7 @@ import SummaryCards from '@/Components/SummaryCards';
 import EmptyState from '@/Components/EmptyState';
 import useAction, { visit } from '@/Hooks/useAction';
 import { rootBreadcrumbs } from '@/Config/navigation';
+import formatDate from '@/Utils/formatDate';
 
 const DIRECTIONS = [
     { value: 'inbound', label: 'Inbound', icon: 'fa-arrow-down' },
@@ -53,7 +54,7 @@ function FiledLists({ filed }) {
                         {list.title}
                     </h3>
                     {list.rows.length === 0 ? (
-                        <p className="text-xs text-gray-500">None yet.</p>
+                        <p className="text-xs text-gray-400">None yet.</p>
                     ) : (
                         <ul className="space-y-1.5">
                             {list.rows.map((row) => (
@@ -98,7 +99,7 @@ const relativeTime = (iso) => {
     if (s < 60) return `${s}s ago`;
     if (s < 3600) return `${Math.round(s / 60)}m ago`;
     if (s < 86_400) return `${Math.round(s / 3600)}h ago`;
-    return new Date(iso).toLocaleDateString();
+    return formatDate(iso);
 };
 
 const StatusPill = ({ status }) => {
@@ -287,7 +288,7 @@ export default function Activity({ isAdmin, filters, items, filed, counts, setti
                                         </p>
                                     )}
                                     {m.message_id && (
-                                        <p className="text-[10px] text-gray-500 font-mono mt-1 truncate">
+                                        <p className="text-[10px] text-gray-400 font-mono mt-1 truncate">
                                             wamid: {m.message_id}
                                         </p>
                                     )}

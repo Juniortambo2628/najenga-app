@@ -14,6 +14,7 @@ import DetailRow from '@/Components/DetailRow';
 import useAction from '@/Hooks/useAction';
 import titleCase from '@/Utils/titleCase';
 import { UploadedFileList } from '@/Components/UploadedFilePicker';
+import formatDate, { formatDateTime } from '@/Utils/formatDate';
 
 function DetailsTab({ expense, editing, formData, setFormData, errors, setErrors, projects, onSave, onCancel, saving, onStartEdit }) {
     const handleChange = (field) => (e) => {
@@ -60,7 +61,7 @@ function DetailsTab({ expense, editing, formData, setFormData, errors, setErrors
                 )}
                 <div className="grid grid-cols-2 gap-5 pt-2 border-t border-white/10">
                     <DetailRow label="Status" value={expense?.status} />
-                    <DetailRow label="Created" value={expense?.created_at ? new Date(expense.created_at).toLocaleDateString() : null} />
+                    <DetailRow label="Created" value={formatDate(expense?.created_at)} />
                 </div>
             </div>
         );
@@ -309,7 +310,7 @@ function ActivityTab({ expense }) {
                     <div className="min-w-0">
                         <p className="text-sm text-gray-300">{log.description || log.event || 'Activity'}</p>
                         <p className="text-xs text-gray-400 mt-1">
-                            {log.created_at ? new Date(log.created_at).toLocaleString() : ''}
+                            {formatDateTime(log.created_at)}
                             {log.user?.name ? ` — ${log.user.name}` : ''}
                         </p>
                     </div>

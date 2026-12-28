@@ -14,6 +14,7 @@ import { CURRENCY_OPTIONS } from '@/Config/currencies';
 import LinkWhatsAppForm from './Partials/LinkWhatsAppForm';
 import TwoFactorAuthenticationForm from './Partials/TwoFactorAuthenticationForm';
 import PasskeysForm from './Partials/PasskeysForm';
+import { formatDateTime } from '@/Utils/formatDate';
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -275,7 +276,7 @@ function GoogleCalendarSection({ google }) {
                         <i aria-hidden="true" className="fab fa-google text-gray-300" />
                         <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium text-white">{account.google_email || 'Connected'}</p>
-                            <p className="text-xs text-gray-400">{account.last_synced_at ? `Last brought back ${new Date(account.last_synced_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : 'Copying your events now'}</p>
+                            <p className="text-xs text-gray-400">{account.last_synced_at ? `Last brought back ${formatDateTime(account.last_synced_at)}` : 'Copying your events now'}</p>
                         </div>
                         <span className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">Connected</span>
                     </div>
@@ -312,7 +313,7 @@ function ProjectsSection({ projects }) {
                 <ul className="divide-y divide-white/5 overflow-hidden rounded-xl border border-white/10">
                     {projects.map((project) => (
                         <li key={project.id} className="flex flex-wrap items-center gap-3 bg-white/[0.02] px-4 py-3">
-                            <i aria-hidden="true" className="fas fa-diagram-project text-xs text-gray-500" />
+                            <i aria-hidden="true" className="fas fa-diagram-project text-xs text-gray-400" />
                             <Link href={route('projects.show', project.id)} className="min-w-0 flex-1 truncate font-medium text-white hover:underline">
                                 {project.name}
                             </Link>
@@ -354,7 +355,7 @@ function WorkspaceSection() {
                             <span className="block text-sm font-medium text-white">{link.label}</span>
                             <span className="block text-xs text-gray-400">{link.help}</span>
                         </span>
-                        <i aria-hidden="true" className="fas fa-chevron-right ml-auto text-xs text-gray-500" />
+                        <i aria-hidden="true" className="fas fa-chevron-right ml-auto text-xs text-gray-400" />
                     </Link>
                 ))}
             </div>
