@@ -177,13 +177,13 @@ export default function Show({ receipt, fileUrl, checks = null, review = null })
                                 </div>
                             )}
                             {receipt.extracted_text && (
-                                <details className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm">
+                                <details className="rounded-xl border border-contrast/10 bg-contrast/[0.03] p-3 text-sm">
                                     <summary className="cursor-pointer text-gray-300">Text on the receipt</summary>
                                     <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-gray-400">{receipt.extracted_text}</p>
                                 </details>
                             )}
                             <DetailRows
-                                className="grid grid-cols-1 gap-4 border-t border-white/10 pt-5"
+                                className="grid grid-cols-1 gap-4 border-t border-contrast/10 pt-5"
                                 rows={[
                                     expense && { label: 'Expense', value: [titleCase(expense.title), formatDate(expense.expense_date)].filter(Boolean).join(' · ') },
                                     expense?.project && { label: 'Project', value: expense.project.name },

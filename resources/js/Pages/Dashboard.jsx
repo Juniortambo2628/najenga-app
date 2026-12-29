@@ -22,8 +22,8 @@ function QuickAction({ href, icon, label, description }) {
             <span className="quick-action-icon transition-transform group-hover:-translate-y-0.5">
                 <i aria-hidden="true" className={`fas fa-${icon}`} />
             </span>
-            <span className="font-medium text-white">{label}</span>
-            <span className="text-xs text-white/45">{description}</span>
+            <span className="font-medium text-ink">{label}</span>
+            <span className="text-xs text-ink/45">{description}</span>
         </Link>
     );
 }
@@ -33,8 +33,8 @@ function DashboardSection({ title, href, actionLabel, children }) {
     return (
         <section>
             <div className="mb-3 flex items-center justify-between gap-4">
-                <h3 className="truncate text-base font-semibold text-white">{title}</h3>
-                {href && <Link href={href} className="shrink-0 text-sm text-[#DC143C] hover:text-white">{actionLabel}</Link>}
+                <h3 className="truncate text-base font-semibold text-ink">{title}</h3>
+                {href && <Link href={href} className="shrink-0 text-sm text-[#DC143C] hover:text-ink">{actionLabel}</Link>}
             </div>
             {children}
         </section>
@@ -87,15 +87,15 @@ export default function Dashboard({ auth, stats = {}, recentExpenses = [], recen
                         ) : (
                             <div className="space-y-2">
                                 {recentExpenses.map((expense) => (
-                                    <div key={expense.id} className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.05] bg-white/[0.025] px-4 py-3 transition hover:border-white/10 hover:bg-white/[0.04]">
+                                    <div key={expense.id} className="flex items-center justify-between gap-4 rounded-xl border border-contrast/[0.05] bg-contrast/[0.025] px-4 py-3 transition hover:border-contrast/10 hover:bg-contrast/[0.04]">
                                         <div className="flex min-w-0 items-center gap-3">
-                                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-sm text-white/55"><i aria-hidden="true" className="fas fa-receipt" /></span>
+                                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-contrast/[0.05] text-sm text-ink/55"><i aria-hidden="true" className="fas fa-receipt" /></span>
                                             <div className="min-w-0">
-                                                <p className="truncate text-sm font-medium text-white">{titleCase(expense.title)}</p>
-                                                <p className="truncate text-xs text-white/45">{expense.project_name}</p>
+                                                <p className="truncate text-sm font-medium text-ink">{titleCase(expense.title)}</p>
+                                                <p className="truncate text-xs text-ink/45">{expense.project_name}</p>
                                             </div>
                                         </div>
-                                        <span className="shrink-0 text-sm font-semibold tabular-nums text-white/85">{formatCurrency(expense.amount)}</span>
+                                        <span className="shrink-0 text-sm font-semibold tabular-nums text-ink/85">{formatCurrency(expense.amount)}</span>
                                     </div>
                                 ))}
                             </div>
@@ -108,17 +108,17 @@ export default function Dashboard({ auth, stats = {}, recentExpenses = [], recen
                         ) : (
                             <div className="space-y-2">
                                 {recentProjects.map((project) => (
-                                    <Link key={project.id} href={`/projects/${project.id}`} className="group flex items-center justify-between gap-4 rounded-xl border border-white/[0.05] bg-white/[0.025] px-4 py-3 transition hover:border-white/10 hover:bg-white/[0.04]">
+                                    <Link key={project.id} href={`/projects/${project.id}`} className="group flex items-center justify-between gap-4 rounded-xl border border-contrast/[0.05] bg-contrast/[0.025] px-4 py-3 transition hover:border-contrast/10 hover:bg-contrast/[0.04]">
                                         <div className="flex min-w-0 items-center gap-3">
-                                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-sm text-white/55"><i aria-hidden="true" className="fas fa-building" /></span>
+                                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-contrast/[0.05] text-sm text-ink/55"><i aria-hidden="true" className="fas fa-building" /></span>
                                             <div className="min-w-0">
-                                                <p className="truncate text-sm font-medium text-white transition group-hover:text-rose-100">{project.name}</p>
-                                                <p className="truncate text-xs text-white/45">{project.location || 'Location not set'}</p>
+                                                <p className="truncate text-sm font-medium text-ink transition group-hover:text-rose-100">{project.name}</p>
+                                                <p className="truncate text-xs text-ink/45">{project.location || 'Location not set'}</p>
                                             </div>
                                         </div>
                                         <div className="flex shrink-0 items-center gap-2">
                                             <StatusBadge status={project.status} />
-                                            <i aria-hidden="true" className="fas fa-arrow-up-right-from-square hidden text-[10px] text-white/30 transition group-hover:text-white/70 sm:inline" />
+                                            <i aria-hidden="true" className="fas fa-arrow-up-right-from-square hidden text-[10px] text-ink/30 transition group-hover:text-ink/70 sm:inline" />
                                         </div>
                                     </Link>
                                 ))}

@@ -39,7 +39,7 @@ export default function Passkeys({ passkeys }) {
                 <div className="space-y-6">
                     <section>
                         <header className="mb-6">
-                            <h2 className="text-lg font-bold text-white">Register a passkey</h2>
+                            <h2 className="text-lg font-bold text-ink">Register a passkey</h2>
                             <p className="text-sm text-gray-400 mt-1">
                                 Add a passkey from this device to sign in without a password.
                             </p>
@@ -83,7 +83,7 @@ export default function Passkeys({ passkeys }) {
 
                     <section>
                         <header className="mb-4">
-                            <h2 className="text-lg font-bold text-white">
+                            <h2 className="text-lg font-bold text-ink">
                                 Your passkeys
                             </h2>
                             <p className="text-sm text-gray-400 mt-1">
@@ -99,14 +99,14 @@ export default function Passkeys({ passkeys }) {
                             {passkeys.map((passkey) => (
                                 <div
                                     key={passkey.id}
-                                    className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl"
+                                    className="flex items-center justify-between p-4 bg-contrast/5 border border-contrast/10 rounded-xl"
                                 >
                                     <div className="flex items-center gap-4">
                                         <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
                                             <i className="fas fa-fingerprint text-purple-400"></i>
                                         </div>
                                         <div>
-                                            <p className="text-white font-medium text-sm">
+                                            <p className="text-ink font-medium text-sm">
                                                 {passkey.name}
                                             </p>
                                             <p className="text-gray-400 text-xs">
@@ -132,7 +132,7 @@ export default function Passkeys({ passkeys }) {
                     <div>
                         <Link
                             href={route('settings')}
-                            className="text-sm text-gray-400 hover:text-white transition"
+                            className="text-sm text-gray-400 hover:text-ink transition"
                         >
                             &larr; Back to settings
                         </Link>

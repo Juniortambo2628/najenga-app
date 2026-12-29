@@ -48,7 +48,7 @@ function SettingsCard({ icon, title, description, tone = 'default', children }) 
                         <i aria-hidden="true" className={`fas ${icon}`} />
                     </span>
                     <div>
-                        <h2 className="text-lg font-bold text-white">{title}</h2>
+                        <h2 className="text-lg font-bold text-ink">{title}</h2>
                         {description && <p className="mt-1 text-sm text-gray-400">{description}</p>}
                     </div>
                 </header>
@@ -61,15 +61,15 @@ function SettingsCard({ icon, title, description, tone = 'default', children }) 
 /** An on/off row: label and help on the left, a switch on the right. */
 function SwitchRow({ id, label, help, checked, onChange, icon, disabled = false }) {
     return (
-        <div className={`flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/5 p-4 ${disabled ? 'opacity-60' : ''}`}>
+        <div className={`flex items-center justify-between gap-4 rounded-xl border border-contrast/10 bg-contrast/5 p-4 ${disabled ? 'opacity-60' : ''}`}>
             <div className="flex items-center gap-4">
                 {icon && (
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-gray-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-contrast/5 text-gray-300">
                         <i aria-hidden="true" className={`fas ${icon}`} />
                     </span>
                 )}
                 <div>
-                    <label htmlFor={id} className="text-sm font-medium text-white">{label}</label>
+                    <label htmlFor={id} className="text-sm font-medium text-ink">{label}</label>
                     <p className="text-xs text-gray-400">{help}</p>
                 </div>
             </div>
@@ -78,7 +78,7 @@ function SwitchRow({ id, label, help, checked, onChange, icon, disabled = false 
                 <span
                     aria-hidden="true"
                     onClick={() => !disabled && onChange(!checked)}
-                    className="h-6 w-11 rounded-full bg-white/10 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#DC143C] peer-checked:after:translate-x-full peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-rose-400"
+                    className="h-6 w-11 rounded-full bg-contrast/10 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#DC143C] peer-checked:after:translate-x-full peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-rose-400"
                 />
             </span>
         </div>
@@ -162,7 +162,7 @@ function WhatsAppSection({ whatsapp }) {
                             >
                                 Verify
                             </button>
-                            <button type="button" onClick={sendWhatsAppCode} className="text-sm text-gray-400 transition hover:text-white">
+                            <button type="button" onClick={sendWhatsAppCode} className="text-sm text-gray-400 transition hover:text-ink">
                                 Resend code
                             </button>
                         </form>
@@ -272,10 +272,10 @@ function GoogleCalendarSection({ google }) {
         <SettingsCard icon="fa-calendar-days" title="Google Calendar" description="Your meetings, site visits, flights and to-dos with a day in a calendar called Najenga in your Google account, kept up to date. Move or rename one there and it changes here too; delete a to-do there to tick it off.">
             {account ? (
                 <div className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+                    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-contrast/10 bg-contrast/5 p-4">
                         <i aria-hidden="true" className="fab fa-google text-gray-300" />
                         <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium text-white">{account.google_email || 'Connected'}</p>
+                            <p className="text-sm font-medium text-ink">{account.google_email || 'Connected'}</p>
                             <p className="text-xs text-gray-400">{account.last_synced_at ? `Last brought back ${formatDateTime(account.last_synced_at)}` : 'Copying your events now'}</p>
                         </div>
                         <span className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">Connected</span>
@@ -310,15 +310,15 @@ function ProjectsSection({ projects }) {
             {projects.length === 0 ? (
                 <p className="text-sm text-gray-400">You're not on any projects yet.</p>
             ) : (
-                <ul className="divide-y divide-white/5 overflow-hidden rounded-xl border border-white/10">
+                <ul className="divide-y divide-contrast/5 overflow-hidden rounded-xl border border-contrast/10">
                     {projects.map((project) => (
-                        <li key={project.id} className="flex flex-wrap items-center gap-3 bg-white/[0.02] px-4 py-3">
+                        <li key={project.id} className="flex flex-wrap items-center gap-3 bg-contrast/[0.02] px-4 py-3">
                             <i aria-hidden="true" className="fas fa-diagram-project text-xs text-gray-400" />
-                            <Link href={route('projects.show', project.id)} className="min-w-0 flex-1 truncate font-medium text-white hover:underline">
+                            <Link href={route('projects.show', project.id)} className="min-w-0 flex-1 truncate font-medium text-ink hover:underline">
                                 {project.name}
                             </Link>
                             <RoleBadge role={project.role} />
-                            <button type="button" onClick={() => setSharing(project)} className="rounded-lg px-2.5 py-1 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white">
+                            <button type="button" onClick={() => setSharing(project)} className="rounded-lg px-2.5 py-1 text-xs font-medium text-gray-300 transition hover:bg-contrast/10 hover:text-ink">
                                 {project.role === 'owner' ? 'Share…' : 'Members…'}
                             </button>
                         </li>
@@ -346,13 +346,13 @@ function WorkspaceSection() {
                     <Link
                         key={link.route}
                         href={route(link.route)}
-                        className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-4 transition hover:border-white/20"
+                        className="flex items-center gap-4 rounded-xl border border-contrast/10 bg-contrast/5 p-4 transition hover:border-contrast/20"
                     >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-gray-300">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-contrast/5 text-gray-300">
                             <i aria-hidden="true" className={`fas ${link.icon}`} />
                         </span>
                         <span className="min-w-0">
-                            <span className="block text-sm font-medium text-white">{link.label}</span>
+                            <span className="block text-sm font-medium text-ink">{link.label}</span>
                             <span className="block text-xs text-gray-400">{link.help}</span>
                         </span>
                         <i aria-hidden="true" className="fas fa-chevron-right ml-auto text-xs text-gray-400" />
@@ -459,13 +459,13 @@ export default function Edit({ mustVerifyEmail, status, whatsapp = {}, twoFactor
                                     checked={loginAlerts}
                                     onChange={toggleLoginAlerts}
                                 />
-                                <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/5 p-4">
+                                <div className="flex items-center justify-between gap-4 rounded-xl border border-contrast/10 bg-contrast/5 p-4">
                                     <div className="flex items-center gap-4">
-                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-gray-300">
+                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-contrast/5 text-gray-300">
                                             <i aria-hidden="true" className="fas fa-envelope-open-text" />
                                         </span>
                                         <div>
-                                            <p className="text-sm font-medium text-white">Sign in with an emailed code</p>
+                                            <p className="text-sm font-medium text-ink">Sign in with an emailed code</p>
                                             <p className="text-xs text-gray-400">A one-time code sent to {user.email} works instead of your password.</p>
                                         </div>
                                     </div>

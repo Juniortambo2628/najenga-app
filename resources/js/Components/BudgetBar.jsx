@@ -21,10 +21,10 @@ export default function BudgetBar({ spent, budget, currency, label }) {
     return (
         <div>
             <div className="mb-1.5 flex items-baseline justify-between gap-2 text-xs">
-                <span className="text-white/60">
+                <span className="text-ink/60">
                     {formatCurrency(spent, currency)} of {budget ? formatCurrency(budget, currency) : 'no budget set'}
                 </span>
-                {budget > 0 && <span className={over ? 'font-semibold text-rose-300' : 'text-white/50'}>{percent}%</span>}
+                {budget > 0 && <span className={over ? 'font-semibold text-rose-300' : 'text-ink/50'}>{percent}%</span>}
             </div>
             <div
                 role="progressbar"
@@ -32,7 +32,7 @@ export default function BudgetBar({ spent, budget, currency, label }) {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.min(percent, 100)}
-                className="h-2 overflow-hidden rounded-full bg-white/10"
+                className="h-2 overflow-hidden rounded-full bg-contrast/10"
             >
                 <div className={`h-full rounded-full ${over ? 'bg-rose-500' : 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)]'}`} style={{ width: `${Math.min(percent, 100)}%` }} />
             </div>

@@ -251,7 +251,7 @@ function Editor({ plan, rooms, zonesById, selected, onSelect, onChange, editable
 function RoomFields({ room, zones, onChange, onRemove, editable, errors = {} }) {
     const id = `room-${room.key}`;
     return (
-        <div className="space-y-3 rounded-xl border border-[#DC143C]/40 bg-white/5 p-3">
+        <div className="space-y-3 rounded-xl border border-[#DC143C]/40 bg-contrast/5 p-3">
             <div>
                 <InputLabel htmlFor={`${id}-name`} value="Name" />
                 <TextInput id={`${id}-name`} value={room.name} disabled={!editable} onChange={(e) => onChange({ name: e.target.value })} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name-error` : undefined} className="mt-1 block w-full" />
@@ -279,7 +279,7 @@ function RoomFields({ room, zones, onChange, onRemove, editable, errors = {} }) 
                             e.preventDefault();
                             onChange({ outline: moveOutline(room.outline, ...keys[e.key]) });
                         }}
-                        className="text-sm text-gray-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 rounded"
+                        className="text-sm text-gray-400 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 rounded"
                         aria-label={`Move (arrow keys): ${room.name}, the whole room`}
                     >
                         <i aria-hidden="true" className="fas fa-up-down-left-right mr-1.5" />Move (arrow keys)
@@ -340,7 +340,7 @@ function AddPinModal({ point, planId, photos, onClose }) {
                 <form id="pin-form" onSubmit={submit} className="space-y-5">
                     <fieldset>
                         <legend id="pin-kind-label" className="block text-sm font-medium text-gray-300 mb-1.5">What is it?</legend>
-                        <div role="radiogroup" aria-labelledby="pin-kind-label" aria-describedby="pin-kind-hint" className="grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-white/5 p-1 text-sm">
+                        <div role="radiogroup" aria-labelledby="pin-kind-label" aria-describedby="pin-kind-hint" className="grid grid-cols-3 gap-1 rounded-xl border border-contrast/10 bg-contrast/5 p-1 text-sm">
                             {PIN_KINDS.map((k) => (
                                 <button
                                     key={k.value}
@@ -348,7 +348,7 @@ function AddPinModal({ point, planId, photos, onClose }) {
                                     role="radio"
                                     aria-checked={data.kind === k.value}
                                     onClick={() => setData('kind', k.value)}
-                                    className={`flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${data.kind === k.value ? 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-white' : 'text-gray-400 hover:text-white'}`}
+                                    className={`flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${data.kind === k.value ? 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-white' : 'text-gray-400 hover:text-ink'}`}
                                 >
                                     <i aria-hidden="true" className={`fas ${k.icon}`} />{k.label}
                                 </button>
@@ -361,8 +361,8 @@ function AddPinModal({ point, planId, photos, onClose }) {
                         <fieldset>
                             <legend id="pin-photo-label" className="block text-sm font-medium text-gray-300 mb-1.5">Photo</legend>
                             {photos.length === 0 ? (
-                                <p className="mt-2 text-sm text-white/50">
-                                    This project has no photos yet. <Link href={route('photos.create')} className="text-[#DC143C] hover:text-white">Upload one</Link>, then come back.
+                                <p className="mt-2 text-sm text-ink/50">
+                                    This project has no photos yet. <Link href={route('photos.create')} className="text-[#DC143C] hover:text-ink">Upload one</Link>, then come back.
                                 </p>
                             ) : (
                                 <div role="radiogroup" aria-labelledby="pin-photo-label" aria-describedby={errors.photo_id ? 'pin-photo-error' : undefined} className="mt-2 grid max-h-72 grid-cols-4 gap-2 overflow-y-auto sm:grid-cols-5">
@@ -376,7 +376,7 @@ function AddPinModal({ point, planId, photos, onClose }) {
                                                 aria-checked={chosen}
                                                 aria-label={photo.title || `Photo ${photo.id}`}
                                                 onClick={() => setData('photo_id', chosen ? '' : photo.id)}
-                                                className={`aspect-square overflow-hidden rounded-xl bg-white/5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${chosen ? 'ring-2 ring-[#DC143C]' : 'opacity-80 hover:opacity-100'}`}
+                                                className={`aspect-square overflow-hidden rounded-xl bg-contrast/5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${chosen ? 'ring-2 ring-[#DC143C]' : 'opacity-80 hover:opacity-100'}`}
                                             >
                                                 {photo.thumb_url && <img loading="lazy" decoding="async" src={photo.thumb_url} alt="" className="h-full w-full object-cover" />}
                                             </button>
@@ -418,24 +418,24 @@ function PinDetails({ pin, roomName, editable, onClose }) {
     });
 
     return (
-        <div className="space-y-3 rounded-xl border border-[#DC143C]/40 bg-white/5 p-3">
+        <div className="space-y-3 rounded-xl border border-[#DC143C]/40 bg-contrast/5 p-3">
             <p className="text-[11px] font-bold text-gray-400">{[meta.label, roomName].filter(Boolean).join(' · ')}</p>
             {pin.body && <p className="whitespace-pre-wrap text-sm text-gray-200">{pin.body}</p>}
             {pin.photo && (
-                <Link href={route('photos.show', pin.photo.id)} className="block h-24 w-24 overflow-hidden rounded-xl bg-white/5">
+                <Link href={route('photos.show', pin.photo.id)} className="block h-24 w-24 overflow-hidden rounded-xl bg-contrast/5">
                     {pin.photo.thumb_url && <img loading="lazy" decoding="async" src={pin.photo.thumb_url} alt={pin.photo.title || 'Pinned photo'} className="h-full w-full object-cover" />}
                 </Link>
             )}
             {pin.task && (
-                <Link href={route('tasks.index', { task: pin.task.id })} className="block text-sm text-[#DC143C] hover:text-white">
+                <Link href={route('tasks.index', { task: pin.task.id })} className="block text-sm text-[#DC143C] hover:text-ink">
                     To-do: {pin.task.title}{pin.task.status === 'done' ? ' (ticked off)' : ''}
                 </Link>
             )}
-            {pin.user_name && <p className="text-xs text-white/45">Pinned by {pin.user_name}</p>}
+            {pin.user_name && <p className="text-xs text-ink/45">Pinned by {pin.user_name}</p>}
             {editable && (
                 <div className="flex flex-wrap gap-4">
                     {pin.kind !== 'photo' && (
-                        <button type="button" onClick={() => resolve.run()} disabled={resolve.pending} className="text-sm text-gray-300 hover:text-white">
+                        <button type="button" onClick={() => resolve.run()} disabled={resolve.pending} className="text-sm text-gray-300 hover:text-ink">
                             <i aria-hidden="true" className={`fas ${pin.resolved ? 'fa-rotate-left' : 'fa-check'} mr-1.5`} />{pin.resolved ? 'Reopen' : 'Mark Done'}
                         </button>
                     )}
@@ -597,7 +597,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
             {can.update && (
                 <fieldset>
                     <legend id="opening-kind-label" className="block text-sm font-medium text-gray-300 mb-1.5">What does a click add?</legend>
-                    <div role="radiogroup" aria-labelledby="opening-kind-label" aria-describedby="opening-kind-hint" className="grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/5 p-1 text-sm">
+                    <div role="radiogroup" aria-labelledby="opening-kind-label" aria-describedby="opening-kind-hint" className="grid grid-cols-2 gap-1 rounded-xl border border-contrast/10 bg-contrast/5 p-1 text-sm">
                         {OPENING_KINDS.map((k) => (
                             <button
                                 key={k.value}
@@ -605,7 +605,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                                 role="radio"
                                 aria-checked={openingKind === k.value}
                                 onClick={() => setOpeningKind(k.value)}
-                                className={`flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${openingKind === k.value ? 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-white' : 'text-gray-400 hover:text-white'}`}
+                                className={`flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${openingKind === k.value ? 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-white' : 'text-gray-400 hover:text-ink'}`}
                             >
                                 <i aria-hidden="true" className={`fas ${k.icon}`} />{k.label}
                             </button>
@@ -615,7 +615,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                 </fieldset>
             )}
             {openings.length === 0 ? (
-                <p className="text-sm text-white/50">No doors or windows yet.{can.update ? ` Choose Door or Window, then click the wall where it is.${can.read ? ' Read Rooms also finds them on the plan.' : ''}` : ''}</p>
+                <p className="text-sm text-ink/50">No doors or windows yet.{can.update ? ` Choose Door or Window, then click the wall where it is.${can.read ? ' Read Rooms also finds them on the plan.' : ''}` : ''}</p>
             ) : (
                 <ul className="space-y-1.5">
                     {openings.map((o) => {
@@ -625,7 +625,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                         return (
                             <li key={o.key}>
                                 {o.key === selectedOpening ? (
-                                    <div className="space-y-3 rounded-xl border border-[#DC143C]/40 bg-white/5 p-3">
+                                    <div className="space-y-3 rounded-xl border border-[#DC143C]/40 bg-contrast/5 p-3">
                                         <p className="text-[11px] font-bold text-gray-400">{[openingName(o, openings), room].filter(Boolean).join(' · ')}</p>
                                         <div>
                                             <InputLabel htmlFor={`${id}-kind`} value="Kind" />
@@ -646,10 +646,10 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                                         )}
                                     </div>
                                 ) : (
-                                    <button type="button" onClick={() => setSelectedOpening(o.key)} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-gray-300 transition hover:bg-white/5 hover:text-white">
+                                    <button type="button" onClick={() => setSelectedOpening(o.key)} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-gray-300 transition hover:bg-contrast/5 hover:text-ink">
                                         <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] text-white ${o.kind === 'window' ? 'bg-indigo-600' : 'bg-stone-600'}`}><i className={`fas ${kind.icon}`} /></span>
                                         <span className="min-w-0 flex-1 truncate">{openingName(o, openings)}</span>
-                                        <span className="shrink-0 text-xs text-white/40">{room ?? 'Not in a room'}</span>
+                                        <span className="shrink-0 text-xs text-ink/40">{room ?? 'Not in a room'}</span>
                                     </button>
                                 )}
                             </li>
@@ -663,7 +663,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
     const pinsPanel = (
         <div className="space-y-4">
             {pins.length === 0 && (
-                <p className="text-sm text-white/50">
+                <p className="text-sm text-ink/50">
                     No pins yet. {can.update ? 'Click the plan where something is: an issue, a photo taken there, or a note. Or, from the keyboard, move to the plan, aim with the arrow keys and press Enter.' : ''}
                 </p>
             )}
@@ -720,10 +720,10 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                                     {LEVELS.map((l) => <option key={l} value={l}>{levelName(l)}</option>)}
                                 </SelectInput>
                                 <InputError id="plan-level-error" message={levelError} className="mt-1" />
-                                <p id="plan-level-hint" className="mt-1 text-xs text-white/50">The 3D view stacks the project&apos;s plans by floor.</p>
+                                <p id="plan-level-hint" className="mt-1 text-xs text-ink/50">The 3D view stacks the project&apos;s plans by floor.</p>
                             </div>
                             {rooms.length === 0 && (
-                                <p className="text-sm text-white/50">
+                                <p className="text-sm text-ink/50">
                                     No rooms yet. {can.update && (can.read ? 'Read them from the plan, or add them by hand.' : 'Add them by hand: Add Room, then drag its corners onto the walls.')}
                                 </p>
                             )}
@@ -733,10 +733,10 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                                         {room.key === selected ? (
                                             <RoomFields room={room} zones={zones} errors={roomErrors[room.key]} editable={can.update} onChange={(patch) => change(room.key, patch)} onRemove={() => remove(room.key)} />
                                         ) : (
-                                            <button type="button" onClick={() => setSelected(room.key)} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-gray-300 transition hover:bg-white/5 hover:text-white">
+                                            <button type="button" onClick={() => setSelected(room.key)} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-gray-300 transition hover:bg-contrast/5 hover:text-ink">
                                                 <span aria-hidden="true" className="inline-block h-3 w-3 shrink-0 rounded-sm border" style={{ background: roomTone(zonesById[room.zone_id]).fill, borderColor: roomTone(zonesById[room.zone_id]).stroke }} />
                                                 <span className="min-w-0 flex-1 truncate">{room.name}</span>
-                                                <span className="shrink-0 text-xs text-white/40">{zonesById[room.zone_id]?.name ?? 'No zone'}</span>
+                                                <span className="shrink-0 text-xs text-ink/40">{zonesById[room.zone_id]?.name ?? 'No zone'}</span>
                                             </button>
                                         )}
                                     </li>
@@ -744,7 +744,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                             </ul>
                             {can.update && rooms.some((r) => !r.zone_id) && (
                                 <label className="flex items-start gap-2 pt-2 text-sm text-gray-300">
-                                    <input type="checkbox" checked={makeZones} onChange={(e) => setMakeZones(e.target.checked)} className="mt-0.5 rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]" />
+                                    <input type="checkbox" checked={makeZones} onChange={(e) => setMakeZones(e.target.checked)} className="mt-0.5 rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]" />
                                     On save, make a zone for each room without one
                                 </label>
                             )}
@@ -762,7 +762,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
             >
                 <div className="space-y-3">
                     {reading && (
-                        <p role="status" className="rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white/70">
+                        <p role="status" className="rounded-xl border border-contrast/10 bg-contrast/5 p-3 text-sm text-ink/70">
                             <i aria-hidden="true" className="fas fa-spinner fa-spin mr-2" />Reading the rooms from the plan. They appear here when it's done, usually within a minute.
                         </p>
                     )}
@@ -770,7 +770,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                         <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">{plan.read_error}</p>
                     )}
                     {plan.read_status === 'read' && !dirty && rooms.length > 0 && can.update && (
-                        <p className="text-xs text-white/50">The outlines read from the plan are a first draft: pick a room to check its corners, name and zone, then Save.</p>
+                        <p className="text-xs text-ink/50">The outlines read from the plan are a first draft: pick a room to check its corners, name and zone, then Save.</p>
                     )}
                     <div role="group" aria-label="Show on the plan" className="flex flex-wrap items-center gap-2">
                         {[{ value: 'pins', label: 'Pins', icon: 'fa-map-pin' }, { value: 'rooms', label: 'Rooms', icon: 'fa-vector-square' }, { value: 'openings', label: 'Doors & windows', icon: 'fa-door-open' }].map((m) => (
@@ -779,7 +779,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                                 type="button"
                                 onClick={() => setMode(m.value)}
                                 aria-pressed={mode === m.value}
-                                className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm transition ${mode === m.value ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'}`}
+                                className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm transition ${mode === m.value ? 'bg-contrast/10 text-ink' : 'text-gray-400 hover:bg-contrast/5 hover:text-gray-200'}`}
                             >
                                 <i aria-hidden="true" className={`fas ${m.icon} text-xs`} />{m.label}
                             </button>

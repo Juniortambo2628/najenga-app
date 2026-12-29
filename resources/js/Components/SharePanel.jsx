@@ -8,7 +8,7 @@ import useAction from '@/Hooks/useAction';
 export const ROLE_INFO = {
     owner: { label: 'Co-owner', help: 'Edits everything and manages people', tone: 'border-amber-400/30 bg-amber-500/10 text-amber-200' },
     editor: { label: 'Editor', help: 'Adds and changes expenses, photos, documents', tone: 'border-sky-400/30 bg-sky-500/10 text-sky-200' },
-    viewer: { label: 'Viewer', help: 'Reads and comments only', tone: 'border-white/15 bg-white/5 text-gray-300' },
+    viewer: { label: 'Viewer', help: 'Reads and comments only', tone: 'border-contrast/15 bg-contrast/5 text-gray-300' },
 };
 
 const initials = (name = '') => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
@@ -136,7 +136,7 @@ export default function SharePanel({ show, onClose, project }) {
                 ) : (
                     <div className="space-y-6">
                         {state.can_manage && (
-                            <form onSubmit={submit} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                            <form onSubmit={submit} className="rounded-2xl border border-contrast/10 bg-contrast/[0.03] p-4">
                                 <label htmlFor="share-email" className="mb-2 block text-sm font-medium text-gray-300">
                                     Invite by email
                                 </label>
@@ -150,13 +150,13 @@ export default function SharePanel({ show, onClose, project }) {
                                         placeholder="colleague@example.com"
                                         aria-invalid={!!error}
                                         aria-describedby={error ? 'share-email-error' : 'share-email-hint'}
-                                        className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus:border-[#8B0000] focus:outline-none focus:ring-0"
+                                        className="min-w-0 flex-1 rounded-xl border border-contrast/10 bg-contrast/5 px-3 py-2 text-sm text-ink focus:border-[#8B0000] focus:outline-none focus:ring-0"
                                     />
                                     <select
                                         aria-label="Role for the new member"
                                         value={role}
                                         onChange={(e) => setRole(e.target.value)}
-                                        className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus:border-[#8B0000] focus:outline-none focus:ring-0"
+                                        className="rounded-xl border border-contrast/10 bg-contrast/5 px-3 py-2 text-sm text-ink focus:border-[#8B0000] focus:outline-none focus:ring-0"
                                     >
                                         {state.assignable.map((r) => (
                                             <option key={r} value={r} className="bg-surface-overlay">
@@ -186,12 +186,12 @@ export default function SharePanel({ show, onClose, project }) {
                             <h3 id="share-members-heading" className="mb-2 text-xs font-semibold capitalize text-gray-400">
                                 Members · {state.members.length}
                             </h3>
-                            <ul className="divide-y divide-white/5 rounded-2xl border border-white/10">
+                            <ul className="divide-y divide-contrast/5 rounded-2xl border border-contrast/10">
                                 {state.members.map((member) => (
                                     <li key={member.id} className="flex items-center gap-3 px-4 py-3">
                                         <Avatar name={member.name} />
                                         <div className="min-w-0 flex-1">
-                                            <p className="truncate text-sm font-medium text-white">
+                                            <p className="truncate text-sm font-medium text-ink">
                                                 {member.name}
                                                 {member.id === me.id && <span className="ml-2 text-xs font-normal text-gray-400">(you)</span>}
                                             </p>
@@ -204,7 +204,7 @@ export default function SharePanel({ show, onClose, project }) {
                                                     value={member.role}
                                                     disabled={changeRole.isPending(member.id)}
                                                     onChange={(e) => changeRole.run(member, e.target.value)}
-                                                    className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-white focus:border-[#8B0000] focus:outline-none focus:ring-0"
+                                                    className="rounded-lg border border-contrast/10 bg-contrast/5 px-2 py-1 text-xs text-ink focus:border-[#8B0000] focus:outline-none focus:ring-0"
                                                 >
                                                     {[...new Set([member.role, ...state.assignable])].map((r) => (
                                                         <option key={r} value={r} className="bg-surface-overlay">
@@ -230,7 +230,7 @@ export default function SharePanel({ show, onClose, project }) {
                                             <button
                                                 type="button"
                                                 onClick={() => leave.run()}
-                                                className="rounded-lg border border-white/10 px-2 py-1 text-xs text-gray-300 transition hover:border-red-400/40 hover:text-red-300"
+                                                className="rounded-lg border border-contrast/10 px-2 py-1 text-xs text-gray-300 transition hover:border-red-400/40 hover:text-red-300"
                                             >
                                                 Leave
                                             </button>
@@ -245,14 +245,14 @@ export default function SharePanel({ show, onClose, project }) {
                                 <h3 id="share-invites-heading" className="mb-2 text-xs font-semibold capitalize text-gray-400">
                                     Pending invitations · {state.invitations.length}
                                 </h3>
-                                <ul className="divide-y divide-white/5 rounded-2xl border border-white/10">
+                                <ul className="divide-y divide-contrast/5 rounded-2xl border border-contrast/10">
                                     {state.invitations.map((invitation) => (
                                         <li key={invitation.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-                                            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-white/20 text-gray-400">
+                                            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-contrast/20 text-gray-400">
                                                 <i className="fas fa-envelope text-xs" />
                                             </span>
                                             <div className="min-w-0 flex-1">
-                                                <p className="truncate text-sm text-white">{invitation.email}</p>
+                                                <p className="truncate text-sm text-ink">{invitation.email}</p>
                                                 <p className="text-xs text-gray-400">
                                                     {invitation.invited_by ? `Invited by ${invitation.invited_by} · ` : ''}
                                                     expires in {daysLeft(invitation.expires_at)} day{daysLeft(invitation.expires_at) === 1 ? '' : 's'}
@@ -263,7 +263,7 @@ export default function SharePanel({ show, onClose, project }) {
                                                 type="button"
                                                 onClick={() => resend.run(invitation)}
                                                 disabled={resend.isPending(`i${invitation.id}`)}
-                                                className="rounded-lg border border-white/10 px-2 py-1 text-xs text-gray-300 transition hover:bg-white/5 hover:text-white"
+                                                className="rounded-lg border border-contrast/10 px-2 py-1 text-xs text-gray-300 transition hover:bg-contrast/5 hover:text-ink"
                                             >
                                                 Resend
                                             </button>

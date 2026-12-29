@@ -46,7 +46,7 @@ function FiledLists({ filed }) {
         { key: 'photos', title: 'Filed photos', icon: 'fa-image', rows: filed?.photos ?? [], meta: (p) => p.project_name || '—' },
     ];
     return (
-        <div className="space-y-4 border-t border-white/[0.08] pt-4">
+        <div className="space-y-4 border-t border-contrast/[0.08] pt-4">
             {lists.map((list) => (
                 <section key={list.key} aria-labelledby={`filed-${list.key}`}>
                     <h3 id={`filed-${list.key}`} className="mb-2 flex items-center gap-2 text-xs font-semibold text-gray-400">
@@ -59,8 +59,8 @@ function FiledLists({ filed }) {
                         <ul className="space-y-1.5">
                             {list.rows.map((row) => (
                                 <li key={row.id}>
-                                    <Link href={row.url} className="block rounded-lg px-2 py-1.5 hover:bg-white/5">
-                                        <span className="block truncate text-sm text-white">{row.title}</span>
+                                    <Link href={row.url} className="block rounded-lg px-2 py-1.5 hover:bg-contrast/5">
+                                        <span className="block truncate text-sm text-ink">{row.title}</span>
                                         <span className="flex justify-between gap-2 text-[11px] text-gray-400">
                                             <span className="truncate">{list.meta(row)}</span>
                                             <span className="shrink-0">{relativeTime(row.created_at)}</span>
@@ -109,7 +109,7 @@ const StatusPill = ({ status }) => {
         delivered: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
         read: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
         failed: 'bg-red-500/10 text-red-300 border-red-500/20',
-    }[status] || 'bg-white/5 text-gray-300 border-white/10';
+    }[status] || 'bg-contrast/5 text-gray-300 border-contrast/10';
     return (
         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium border ${cls}`}>
             {status || '—'}
@@ -247,20 +247,20 @@ export default function Activity({ isAdmin, filters, items, filed, counts, setti
                         }}
                     />
                 ) : (
-                    <ul className="divide-y divide-white/5 px-4">
+                    <ul className="divide-y divide-contrast/5 px-4">
                         {items.map((m) => (
-                            <li key={keyOf(m)} className={`-mx-4 flex gap-3 px-4 py-3 ${pickedKey === keyOf(m) ? 'bg-white/5' : ''}`}>
+                            <li key={keyOf(m)} className={`-mx-4 flex gap-3 px-4 py-3 ${pickedKey === keyOf(m) ? 'bg-contrast/5' : ''}`}>
                                 <input
                                     type="checkbox"
                                     checked={pickedKey === keyOf(m)}
                                     onChange={() => setPickedKey(pickedKey === keyOf(m) ? null : keyOf(m))}
                                     aria-label={`Select the ${m.direction} message ${m.direction === 'inbound' ? 'from' : 'to'} +${m.phone_number}`}
-                                    className="mt-1 rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                                    className="mt-1 rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                                 />
                                 <DirectionArrow direction={m.direction} />
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2 text-xs text-gray-400 flex-wrap">
-                                        <span className="text-white font-medium">
+                                        <span className="text-ink font-medium">
                                             {m.direction === 'inbound' ? 'From' : 'To'} +{m.phone_number}
                                         </span>
                                         {m.user?.name && (

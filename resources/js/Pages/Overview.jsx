@@ -51,13 +51,13 @@ function AllProjects({ projects, onPick }) {
                     key={project.id}
                     type="button"
                     onClick={() => onPick(project.id)}
-                    className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] gap-4 p-5 text-left transition hover:border-rose-300/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                    className="group flex flex-col rounded-2xl border border-contrast/10 bg-contrast/[0.03] gap-4 p-5 text-left transition hover:border-rose-300/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
                 >
                     <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                            <h3 className="truncate text-lg font-semibold text-white group-hover:text-rose-100">{project.name}</h3>
+                            <h3 className="truncate text-lg font-semibold text-ink group-hover:text-rose-100">{project.name}</h3>
                             {project.location && (
-                                <p className="mt-0.5 truncate text-sm text-white/50">
+                                <p className="mt-0.5 truncate text-sm text-ink/50">
                                     <i aria-hidden="true" className="fas fa-location-dot mr-1.5 text-xs" />
                                     {project.location}
                                 </p>
@@ -66,7 +66,7 @@ function AllProjects({ projects, onPick }) {
                         {project.status && <StatusBadge status={project.status} />}
                     </div>
                     <BudgetBar project={project} />
-                    <div className="mt-auto flex items-center justify-between gap-3 text-xs text-white/50">
+                    <div className="mt-auto flex items-center justify-between gap-3 text-xs text-ink/50">
                         <span className="flex gap-3">
                             <span title="Expenses"><i aria-hidden="true" className="fas fa-receipt mr-1" />{project.counts.expenses}</span>
                             <span title="Photos"><i aria-hidden="true" className="fas fa-images mr-1" />{project.counts.photos}</span>
@@ -82,9 +82,9 @@ function AllProjects({ projects, onPick }) {
 }
 
 /** The way to a section's full list, beside its title. */
-const All = ({ href, children }) => <Link href={href} className="text-sm text-[#DC143C] hover:text-white">{children}</Link>;
+const All = ({ href, children }) => <Link href={href} className="text-sm text-[#DC143C] hover:text-ink">{children}</Link>;
 
-const Nothing = ({ children }) => <p className="text-sm text-white/50">{children}</p>;
+const Nothing = ({ children }) => <p className="text-sm text-ink/50">{children}</p>;
 
 /** One project's parts, each a section of the page: its budget, what's in it lately, and who's on it. */
 export function projectSections(project, onShare) {
@@ -99,7 +99,7 @@ export function projectSections(project, onShare) {
             render: () => (
                 <>
                     <BudgetBar project={project} />
-                    {project.description && <p className="mt-5 leading-relaxed text-white/70">{project.description}</p>}
+                    {project.description && <p className="mt-5 leading-relaxed text-ink/70">{project.description}</p>}
                     <dl className="mt-5 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
                         {[
                             ['Starts', project.start_date || 'Not set'],
@@ -108,8 +108,8 @@ export function projectSections(project, onShare) {
                             ['Milestones', project.counts.milestones],
                         ].map(([label, value]) => (
                             <div key={label}>
-                                <dt className="text-white/45">{label}</dt>
-                                <dd className="mt-0.5 truncate font-medium text-white">{value}</dd>
+                                <dt className="text-ink/45">{label}</dt>
+                                <dd className="mt-0.5 truncate font-medium text-ink">{value}</dd>
                             </div>
                         ))}
                     </dl>
@@ -128,7 +128,7 @@ export function projectSections(project, onShare) {
                 <ul className="space-y-4">
                     {zones.map((zone) => (
                         <li key={zone.id}>
-                            <Link href={route('zones.show', zone.id)} className="mb-2 block truncate text-sm font-medium text-white hover:underline">
+                            <Link href={route('zones.show', zone.id)} className="mb-2 block truncate text-sm font-medium text-ink hover:underline">
                                 {zone.name}
                             </Link>
                             <ProgressBar counts={zone.counts} label={zone.name} />
@@ -146,14 +146,14 @@ export function projectSections(project, onShare) {
             render: () => (recent.expenses.length === 0 ? (
                 <Nothing>No expenses yet.</Nothing>
             ) : (
-                <ul className="divide-y divide-white/5">
+                <ul className="divide-y divide-contrast/5">
                     {recent.expenses.map((expense) => (
                         <li key={expense.id} className="flex items-center justify-between gap-3 py-3 first:pt-0">
                             <Link href={route('expenses.show', expense.id)} className="min-w-0">
-                                <span className="block truncate text-sm font-medium text-white hover:underline">{titleCase(expense.title)}</span>
-                                <span className="text-xs text-white/45">{expense.date}</span>
+                                <span className="block truncate text-sm font-medium text-ink hover:underline">{titleCase(expense.title)}</span>
+                                <span className="text-xs text-ink/45">{expense.date}</span>
                             </Link>
-                            <span className="shrink-0 font-mono text-sm text-white">{formatCurrency(expense.amount, expense.currency || project.currency)}</span>
+                            <span className="shrink-0 font-mono text-sm text-ink">{formatCurrency(expense.amount, expense.currency || project.currency)}</span>
                         </li>
                     ))}
                 </ul>
@@ -170,7 +170,7 @@ export function projectSections(project, onShare) {
             ) : (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                     {recent.photos.map((photo) => (
-                        <Link key={photo.id} href={route('photos.show', photo.id)} className="aspect-square overflow-hidden rounded-xl bg-white/5">
+                        <Link key={photo.id} href={route('photos.show', photo.id)} className="aspect-square overflow-hidden rounded-xl bg-contrast/5">
                             {photo.thumb_url && <img loading="lazy" decoding="async" src={photo.thumb_url} alt={photo.title} className="h-full w-full object-cover" />}
                         </Link>
                     ))}
@@ -186,13 +186,13 @@ export function projectSections(project, onShare) {
             render: () => (recent.documents.length === 0 ? (
                 <Nothing>No documents yet.</Nothing>
             ) : (
-                <ul className="divide-y divide-white/5">
+                <ul className="divide-y divide-contrast/5">
                     {recent.documents.map((doc) => (
                         <li key={doc.id}>
-                            <Link href={route('documents.show', doc.id)} className="flex items-center gap-3 py-3 transition hover:bg-white/5">
+                            <Link href={route('documents.show', doc.id)} className="flex items-center gap-3 py-3 transition hover:bg-contrast/5">
                                 <i aria-hidden="true" className="fas fa-file-lines w-5 text-center text-rose-300" />
-                                <span className="min-w-0 flex-1 truncate text-sm text-white">{doc.title}</span>
-                                {doc.document_type && <span className="text-xs text-white/40">{doc.document_type}</span>}
+                                <span className="min-w-0 flex-1 truncate text-sm text-ink">{doc.title}</span>
+                                {doc.document_type && <span className="text-xs text-ink/40">{doc.document_type}</span>}
                             </Link>
                         </li>
                     ))}
@@ -205,7 +205,7 @@ export function projectSections(project, onShare) {
             icon: 'fa-users',
             count: project.members.length,
             actions: (
-                <button type="button" onClick={onShare} className="text-sm font-medium text-[#DC143C] hover:text-white">
+                <button type="button" onClick={onShare} className="text-sm font-medium text-[#DC143C] hover:text-ink">
                     {project.my_role === 'owner' ? 'Invite or manage people…' : 'See the team…'}
                 </button>
             ),
@@ -213,10 +213,10 @@ export function projectSections(project, onShare) {
                 <ul className="space-y-2.5">
                     {project.members.map((member) => (
                         <li key={member.id} className="flex items-center gap-3">
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-white">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-contrast/10 text-xs font-semibold text-ink">
                                 {(member.name || '?').charAt(0).toUpperCase()}
                             </span>
-                            <span className="min-w-0 flex-1 truncate text-sm text-white">{member.name}</span>
+                            <span className="min-w-0 flex-1 truncate text-sm text-ink">{member.name}</span>
                             <RoleBadge role={member.role} />
                         </li>
                     ))}

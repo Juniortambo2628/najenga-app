@@ -61,7 +61,7 @@ export function UploadedFileList({ projectId, imagesOnly = false, multiple = fal
                     <InputLabel htmlFor="uploaded-file-search" value="Search" />
                     <TextInput id="uploaded-file-search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name of the file" isFocused className="mt-1 block w-full" />
                 </div>
-                <div role="radiogroup" aria-label="Show" className="grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-white/5 p-1 text-sm">
+                <div role="radiogroup" aria-label="Show" className="grid grid-cols-3 gap-1 rounded-xl border border-contrast/10 bg-contrast/5 p-1 text-sm">
                     {FILTERS.map((f) => (
                         <button
                             key={f.value}
@@ -69,7 +69,7 @@ export function UploadedFileList({ projectId, imagesOnly = false, multiple = fal
                             role="radio"
                             aria-checked={filter === f.value}
                             onClick={() => setFilter(f.value)}
-                            className={`rounded-lg px-3 py-1.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${filter === f.value ? 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-white' : 'text-gray-400 hover:text-white'}`}
+                            className={`rounded-lg px-3 py-1.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${filter === f.value ? 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-white' : 'text-gray-400 hover:text-ink'}`}
                         >
                             {f.label}
                         </button>
@@ -80,18 +80,18 @@ export function UploadedFileList({ projectId, imagesOnly = false, multiple = fal
             {failed ? (
                 <div role="alert" className="space-y-2 py-10 text-center">
                     <p className="text-sm text-gray-400">Couldn&apos;t load the project&apos;s files.</p>
-                    <button type="button" onClick={() => setAttempt((n) => n + 1)} className="text-sm text-[#DC143C] hover:text-white">Try again</button>
+                    <button type="button" onClick={() => setAttempt((n) => n + 1)} className="text-sm text-[#DC143C] hover:text-ink">Try again</button>
                 </div>
             ) : files === null ? (
-                <p role="status" className="rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white/70"><i aria-hidden="true" className="fas fa-spinner fa-spin mr-2" />Loading the project&apos;s files…</p>
+                <p role="status" className="rounded-xl border border-contrast/10 bg-contrast/5 p-3 text-sm text-ink/70"><i aria-hidden="true" className="fas fa-spinner fa-spin mr-2" />Loading the project&apos;s files…</p>
             ) : shown.length === 0 ? (
-                <p className="py-10 text-center text-sm text-white/50">
+                <p className="py-10 text-center text-sm text-ink/50">
                     {files.length === 0 ? (
                         <>
                             Nothing is uploaded to this project yet.{' '}
-                            <Link href={route('photos.create')} className="text-[#DC143C] hover:text-white">Upload a photo</Link>
+                            <Link href={route('photos.create')} className="text-[#DC143C] hover:text-ink">Upload a photo</Link>
                             {' or '}
-                            <Link href={route('documents.create')} className="text-[#DC143C] hover:text-white">a document</Link>, then come back.
+                            <Link href={route('documents.create')} className="text-[#DC143C] hover:text-ink">a document</Link>, then come back.
                         </>
                     ) : 'No file matches.'}
                 </p>
@@ -106,15 +106,15 @@ export function UploadedFileList({ projectId, imagesOnly = false, multiple = fal
                                 role={multiple ? 'checkbox' : 'radio'}
                                 aria-checked={!!selected}
                                 onClick={() => (multiple ? toggle(file) : setChosen(selected ? null : file))}
-                                className={`flex flex-col overflow-hidden rounded-xl bg-white/5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${selected ? 'ring-2 ring-[#DC143C]' : 'hover:bg-white/10'}`}
+                                className={`flex flex-col overflow-hidden rounded-xl bg-contrast/5 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${selected ? 'ring-2 ring-[#DC143C]' : 'hover:bg-contrast/10'}`}
                             >
-                                <span className="flex aspect-square items-center justify-center bg-black/20">
+                                <span className="flex aspect-square items-center justify-center bg-contrast/5">
                                     {file.thumb_url
                                         ? <img loading="lazy" decoding="async" src={file.thumb_url} alt="" className="h-full w-full object-cover" />
                                         : <i aria-hidden="true" className={`fas ${isPdf(file) ? 'fa-file-pdf' : 'fa-file-image'} text-3xl text-rose-300`} />}
                                 </span>
-                                <span className="block truncate px-2 pt-1.5 text-xs font-medium text-white">{file.title}</span>
-                                <span className="block truncate px-2 pb-1.5 text-[11px] text-white/45">
+                                <span className="block truncate px-2 pt-1.5 text-xs font-medium text-ink">{file.title}</span>
+                                <span className="block truncate px-2 pb-1.5 text-[11px] text-ink/45">
                                     {[file.kind === 'photo' ? 'Photo' : isPdf(file) ? 'PDF' : 'Image', formatDate(file.date)].filter(Boolean).join(' · ')}
                                 </span>
                             </button>
@@ -123,7 +123,7 @@ export function UploadedFileList({ projectId, imagesOnly = false, multiple = fal
                 </div>
             )}
 
-            <div className="flex justify-end gap-3 pt-5 border-t border-white/10">
+            <div className="flex justify-end gap-3 pt-5">
                 <Button variant="secondary" onClick={onCancel} type="button">Cancel</Button>
                 {multiple ? (
                     <Button type="button" onClick={() => onPick(ticked)} disabled={ticked.length === 0 || pending}>

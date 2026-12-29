@@ -888,7 +888,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                 <div className="flex items-center gap-2 flex-wrap">
                     <button
                         onClick={handlePasteClick}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-all"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-contrast/5 border border-contrast/10 text-gray-300 hover:bg-contrast/10 transition-all"
                     >
                         <i aria-hidden="true" className="fas fa-paste mr-1"></i>Paste
                     </button>
@@ -903,19 +903,19 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                     <button
                         onClick={() => fileInputRef.current?.click()}
                         disabled={importing}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-all disabled:opacity-50"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-contrast/5 border border-contrast/10 text-gray-300 hover:bg-contrast/10 transition-all disabled:opacity-50"
                     >
                         <i aria-hidden="true" className="fas fa-file-import mr-1"></i>{importing ? 'Importing...' : 'Import'}
                     </button>
 
                     <button
                         onClick={handleExportXLSX}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-all"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-contrast/5 border border-contrast/10 text-gray-300 hover:bg-contrast/10 transition-all"
                     >
                         <i aria-hidden="true" className="fas fa-file-excel mr-1"></i>Export
                     </button>
 
-                    <div className="w-px h-5 bg-white/10"></div>
+                    <div className="w-px h-5 bg-contrast/10"></div>
 
                     {selectedRows.length > 0 && (
                         <>
@@ -924,7 +924,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                             <select
                                 onChange={(e) => { if (e.target.value) handleBulkCategory(e.target.value); e.target.value = ''; }}
                                 aria-label="Set category for selected rows"
-                                className="px-2 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-gray-300"
+                                className="px-2 py-1 rounded-lg text-xs bg-contrast/5 border border-contrast/10 text-gray-300"
                                 defaultValue=""
                             >
                                 <option value="" disabled>Set Category</option>
@@ -935,7 +935,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                                 <select
                                     onChange={(e) => handleBulkProject(e.target.value || null)}
                                     aria-label="Set project for selected rows"
-                                    className="px-2 py-1 rounded-lg text-xs bg-white/5 border border-white/10 text-gray-300"
+                                    className="px-2 py-1 rounded-lg text-xs bg-contrast/5 border border-contrast/10 text-gray-300"
                                     defaultValue=""
                                 >
                                     <option value="">Set Project</option>
@@ -954,7 +954,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
 
                     <button
                         onClick={() => setShowAnalysis(!showAnalysis)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${showAnalysis ? 'bg-[#8B0000]/20 border-[#8B0000]/50 text-[#DC143C]' : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${showAnalysis ? 'bg-[#8B0000]/20 border-[#8B0000]/50 text-[#DC143C]' : 'bg-contrast/5 border-contrast/10 text-gray-300 hover:bg-contrast/10'}`}
                     >
                         <i aria-hidden="true" className="fas fa-chart-bar mr-1"></i>Analysis
                     </button>
@@ -968,14 +968,14 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
 
             {/* Analysis Panel */}
             {showAnalysis && (
-                <div className="bg-surface-panel/90 border border-white/[0.08] rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-surface-panel/90 border border-contrast/[0.08] rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <h3 className="text-xs font-semibold text-gray-400 capitalize mb-2">Summary</h3>
                         <div className="space-y-1 text-sm">
-                            <div className="flex justify-between"><span className="text-gray-400">Total Rows</span><span className="text-white font-mono">{rowData.length}</span></div>
+                            <div className="flex justify-between"><span className="text-gray-400">Total Rows</span><span className="text-ink font-mono">{rowData.length}</span></div>
                             <div className="flex justify-between"><span className="text-gray-400">Saved</span><span className="text-green-400 font-mono">{rowData.filter(r => r.id).length}</span></div>
                             <div className="flex justify-between"><span className="text-gray-400">Unsaved</span><span className="text-yellow-400 font-mono">{unsavedCount}</span></div>
-                            <div className="flex justify-between border-t border-white/10 pt-1"><span className="text-gray-300 font-semibold">Total Amount</span><span className="text-white font-mono font-bold">KES {totalAmount.toLocaleString()}</span></div>
+                            <div className="flex justify-between border-t border-contrast/10 pt-1"><span className="text-gray-300 font-semibold">Total Amount</span><span className="text-ink font-mono font-bold">KES {totalAmount.toLocaleString()}</span></div>
                         </div>
                     </div>
                     <div>
@@ -984,7 +984,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                             {categoryBreakdown.map(([cat, data]) => (
                                 <div key={cat} className="flex justify-between">
                                     <span className="text-gray-300">{cat} <span className="text-gray-400">({data.count})</span></span>
-                                    <span className="text-white font-mono">{data.total.toLocaleString()}</span>
+                                    <span className="text-ink font-mono">{data.total.toLocaleString()}</span>
                                 </div>
                             ))}
                         </div>
@@ -995,7 +995,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                             {paymentBreakdown.map(([method, data]) => (
                                 <div key={method} className="flex justify-between">
                                     <span className="text-gray-300">{method} <span className="text-gray-400">({data.count})</span></span>
-                                    <span className="text-white font-mono">{data.total.toLocaleString()}</span>
+                                    <span className="text-ink font-mono">{data.total.toLocaleString()}</span>
                                 </div>
                             ))}
                         </div>
@@ -1007,7 +1007,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
             <div
                 ref={gridContainerRef}
                 tabIndex={0}
-                className="w-full overflow-hidden rounded-xl border border-white/10 focus:outline-none focus:ring-1 focus:ring-red-800/50"
+                className="w-full overflow-hidden rounded-xl border border-contrast/10 focus:outline-none focus:ring-1 focus:ring-red-800/50"
                 style={{ height: 550, minHeight: 400 }}
             >
                 <AgGridReact
@@ -1071,9 +1071,9 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                                 </p>
                             </div>
                         )}
-                        <div className="max-h-60 overflow-auto rounded-lg border border-white/10">
+                        <div className="max-h-60 overflow-auto rounded-lg border border-contrast/10">
                             <table className="w-full text-xs">
-                                <thead className="bg-black/30 text-gray-400">
+                                <thead className="bg-contrast/5 text-gray-400">
                                     <tr>
                                         <th className="px-3 py-2 text-left">Title</th>
                                         <th className="px-3 py-2 text-right">Amount</th>
@@ -1082,7 +1082,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                                         <th className="px-3 py-2 text-left">Payment</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-white/5">
+                                <tbody className="divide-y divide-contrast/5">
                                     {pastePreview.rows.slice(0, 20).map((r, i) => (
                                         <tr key={i} className="text-gray-300">
                                             <td className="px-3 py-1.5">{r.title || <span className="text-red-400">empty</span>}</td>
@@ -1155,7 +1155,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                                         <button
                                             onClick={() => receiptInputRef.current?.click()}
                                             disabled={receiptAnalyzing}
-                                            className="px-4 py-3 rounded-xl border-2 border-dashed border-white/20 text-gray-400 hover:border-[#DC143C] hover:text-[#DC143C] transition-all w-full text-center disabled:opacity-50"
+                                            className="px-4 py-3 rounded-xl border-2 border-dashed border-contrast/20 text-gray-400 hover:border-[#DC143C] hover:text-[#DC143C] transition-all w-full text-center disabled:opacity-50"
                                         >
                                             {receiptAnalyzing ? (
                                                 <><i aria-hidden="true" className="fas fa-spinner fa-spin mr-2"></i>Analyzing receipt...</>
@@ -1164,11 +1164,11 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                                             )}
                                         </button>
                                         {!receiptAnalyzing && ((receiptVerifyRow.project_id || defaultProjectId) ? (
-                                            <button ref={chooseUploadedLink} type="button" onClick={() => setChoosingUploaded(true)} className="mt-3 text-sm text-[#DC143C] hover:text-white">
+                                            <button ref={chooseUploadedLink} type="button" onClick={() => setChoosingUploaded(true)} className="mt-3 text-sm text-[#DC143C] hover:text-ink">
                                                 <i aria-hidden="true" className="fas fa-folder-open mr-1.5" />Or use a file already uploaded
                                             </button>
                                         ) : (
-                                            <p className="mt-3 text-xs text-white/50">To use a file already uploaded, choose this row&apos;s project first: the files come from it.</p>
+                                            <p className="mt-3 text-xs text-ink/50">To use a file already uploaded, choose this row&apos;s project first: the files come from it.</p>
                                         ))}
                                     </>
                                 )}
@@ -1194,9 +1194,9 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                                         ['Reference', receiptData.extracted?.reference_number, 'reference_number'],
                                         ['Payment', receiptData.extracted?.payment_method, 'payment_method'],
                                     ].map(([label, value, field]) => (
-                                        <div key={field} className="bg-white/5 rounded-lg p-2">
+                                        <div key={field} className="bg-contrast/5 rounded-lg p-2">
                                             <span className="text-gray-400 block">{label}</span>
-                                            <span className="text-white">{value || <span className="text-gray-400">—</span>}</span>
+                                            <span className="text-ink">{value || <span className="text-gray-400">—</span>}</span>
                                             {value && receiptVerifyRow[field] && receiptVerifyRow[field] !== String(value) && (
                                                 <span className="block text-yellow-400 text-[10px] mt-0.5">
                                                     Current: {receiptVerifyRow[field]}
@@ -1205,7 +1205,7 @@ export default function ExpenseSheet({ expenses, projects = [], defaultProjectId
                                         </div>
                                     ))}
                                 </div>
-                                <div className="p-2 bg-white/5 rounded-lg">
+                                <div className="p-2 bg-contrast/5 rounded-lg">
                                     <span className="text-gray-400 text-xs block mb-1">Raw OCR Text</span>
                                     <p className="text-gray-300 text-xs max-h-24 overflow-y-auto font-mono whitespace-pre-wrap">{receiptData.raw}</p>
                                 </div>

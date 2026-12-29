@@ -111,7 +111,7 @@ export default function ZoneFormModal({ show, onClose, zone = null, projectId = 
                             className="flex-1"
                         />
                         {currency && (
-                            <span className="inline-flex items-center px-3 rounded-xl border border-white/10 bg-white/5 text-gray-400 text-sm">{currency}</span>
+                            <span className="inline-flex items-center px-3 rounded-xl border border-contrast/10 bg-contrast/5 text-gray-400 text-sm">{currency}</span>
                         )}
                     </div>
                     <p id="zone-budget-hint" className="text-xs text-gray-400 mt-1">Expenses put in this zone count against it.</p>

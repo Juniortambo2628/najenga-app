@@ -17,12 +17,12 @@ function Section({ title, icon, href, linkLabel, children }) {
     return (
         <section>
             <div className="mb-3 flex items-center justify-between gap-3">
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
                     <i aria-hidden="true" className={`fas ${icon} text-xs text-rose-300`} />
                     {title}
                 </h3>
                 {href && (
-                    <Link href={href} className="text-sm text-[#DC143C] hover:text-white">
+                    <Link href={href} className="text-sm text-[#DC143C] hover:text-ink">
                         {linkLabel}
                     </Link>
                 )}
@@ -105,15 +105,15 @@ export default function ZoneShow({ zone, plan = null, planZones = [], pins = [],
 
                     <Section title="Milestones" icon="fa-flag" href={route('timeline')} linkLabel="Timeline">
                         {milestones.length === 0 ? (
-                            <p className="text-sm text-white/50">No milestones in this zone yet. Pick this zone when adding or editing one.</p>
+                            <p className="text-sm text-ink/50">No milestones in this zone yet. Pick this zone when adding or editing one.</p>
                         ) : (
                             <ul className="space-y-2">
                                 {milestones.map((m) => (
                                     <li key={m.id}>
-                                        <Link href={route('timeline.show', m.id)} className="flex items-center gap-3 rounded-xl bg-white/5 p-3 transition hover:bg-white/10">
+                                        <Link href={route('timeline.show', m.id)} className="flex items-center gap-3 rounded-xl bg-contrast/5 p-3 transition hover:bg-contrast/10">
                                             <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-medium text-white">{m.title}</span>
-                                                <span className="text-xs text-white/45">
+                                                <span className="block truncate text-sm font-medium text-ink">{m.title}</span>
+                                                <span className="text-xs text-ink/45">
                                                     {[shortDate(m.start_date), m.end_date && shortDate(m.end_date)].filter(Boolean).join(' – ')}
                                                     {m.checkpoints > 0 && ` · ${m.checkpoints_signed} of ${m.checkpoints} checkpoints signed off`}
                                                     {m.payment_amount > 0 && ` · ${formatCurrency(m.payment_amount, currency)} ${m.payment_released ? 'released' : 'stage payment'}`}
@@ -129,14 +129,14 @@ export default function ZoneShow({ zone, plan = null, planZones = [], pins = [],
 
                     <Section title="Open to-dos" icon="fa-list-check" href={route('tasks.index')} linkLabel="All to-dos">
                         {tasks.length === 0 ? (
-                            <p className="text-sm text-white/50">No open to-dos in this zone.</p>
+                            <p className="text-sm text-ink/50">No open to-dos in this zone.</p>
                         ) : (
                             <ul className="space-y-2">
                                 {tasks.map((task) => (
                                     <li key={task.id}>
-                                        <Link href={route('tasks.index', { task: task.id })} className="flex items-center gap-3 rounded-xl bg-white/5 p-3 transition hover:bg-white/10">
-                                            <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">{task.title}</span>
-                                            {task.due_on && <span className="shrink-0 text-xs text-white/45">{shortDate(task.due_on)}</span>}
+                                        <Link href={route('tasks.index', { task: task.id })} className="flex items-center gap-3 rounded-xl bg-contrast/5 p-3 transition hover:bg-contrast/10">
+                                            <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{task.title}</span>
+                                            {task.due_on && <span className="shrink-0 text-xs text-ink/45">{shortDate(task.due_on)}</span>}
                                         </Link>
                                     </li>
                                 ))}
@@ -146,11 +146,11 @@ export default function ZoneShow({ zone, plan = null, planZones = [], pins = [],
 
                     <Section title="Latest photos" icon="fa-images" href={route('photos')} linkLabel="All photos">
                         {photos.length === 0 ? (
-                            <p className="text-sm text-white/50">No photos in this zone yet.</p>
+                            <p className="text-sm text-ink/50">No photos in this zone yet.</p>
                         ) : (
                             <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
                                 {photos.map((photo) => (
-                                    <Link key={photo.id} href={route('photos.show', photo.id)} className="aspect-square overflow-hidden rounded-xl bg-white/5">
+                                    <Link key={photo.id} href={route('photos.show', photo.id)} className="aspect-square overflow-hidden rounded-xl bg-contrast/5">
                                         {photo.thumb_url && <img loading="lazy" decoding="async" src={photo.thumb_url} alt={photo.title} className="h-full w-full object-cover" />}
                                     </Link>
                                 ))}
@@ -161,16 +161,16 @@ export default function ZoneShow({ zone, plan = null, planZones = [], pins = [],
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                         <Section title="Latest expenses" icon="fa-receipt" href={route('expenses')} linkLabel="All expenses">
                             {expenses.length === 0 ? (
-                                <p className="text-sm text-white/50">No expenses in this zone yet.</p>
+                                <p className="text-sm text-ink/50">No expenses in this zone yet.</p>
                             ) : (
                                 <ul className="space-y-3">
                                     {expenses.map((expense) => (
                                         <li key={expense.id} className="flex items-center justify-between gap-3">
                                             <Link href={route('expenses.show', expense.id)} className="min-w-0">
-                                                <span className="block truncate text-sm font-medium text-white hover:underline">{titleCase(expense.title)}</span>
-                                                <span className="text-xs text-white/45">{expense.date}</span>
+                                                <span className="block truncate text-sm font-medium text-ink hover:underline">{titleCase(expense.title)}</span>
+                                                <span className="text-xs text-ink/45">{expense.date}</span>
                                             </Link>
-                                            <span className="shrink-0 font-mono text-sm text-white">{formatCurrency(expense.amount, expense.currency || currency)}</span>
+                                            <span className="shrink-0 font-mono text-sm text-ink">{formatCurrency(expense.amount, expense.currency || currency)}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -179,15 +179,15 @@ export default function ZoneShow({ zone, plan = null, planZones = [], pins = [],
 
                         <Section title="Latest documents" icon="fa-file-alt" href={route('documents')} linkLabel="All documents">
                             {documents.length === 0 ? (
-                                <p className="text-sm text-white/50">No documents in this zone yet.</p>
+                                <p className="text-sm text-ink/50">No documents in this zone yet.</p>
                             ) : (
                                 <ul className="space-y-2">
                                     {documents.map((doc) => (
                                         <li key={doc.id}>
-                                            <Link href={route('documents.show', doc.id)} className="flex items-center gap-3 rounded-xl bg-white/5 p-2.5 transition hover:bg-white/10">
+                                            <Link href={route('documents.show', doc.id)} className="flex items-center gap-3 rounded-xl bg-contrast/5 p-2.5 transition hover:bg-contrast/10">
                                                 <i aria-hidden="true" className="fas fa-file-lines w-5 text-center text-rose-300" />
-                                                <span className="min-w-0 flex-1 truncate text-sm text-white">{doc.title}</span>
-                                                {doc.category && <span className="text-xs text-white/40">{doc.category}</span>}
+                                                <span className="min-w-0 flex-1 truncate text-sm text-ink">{doc.title}</span>
+                                                {doc.category && <span className="text-xs text-ink/40">{doc.category}</span>}
                                             </Link>
                                         </li>
                                     ))}

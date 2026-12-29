@@ -101,7 +101,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                     <section>
                         <header className="mb-6 flex items-center justify-between">
                             <div>
-                                <h2 className="text-lg font-bold text-white">
+                                <h2 className="text-lg font-bold text-ink">
                                     Authenticator App
                                 </h2>
                                 <p className="text-sm text-gray-400 mt-1">
@@ -143,7 +143,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                         {pending && !isEnabled && (
                             <div className="space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="p-4 bg-white/5 border border-white/10 rounded-xl">
+                                    <div className="p-4 bg-contrast/5 border border-contrast/10 rounded-xl">
                                         {qr ? (
                                             <div
                                                 className="bg-white rounded-lg p-3 w-fit mx-auto"
@@ -162,7 +162,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                                             <p className="text-sm text-gray-400 mb-2">
                                                 Or enter this key manually:
                                             </p>
-                                            <code className="block break-all px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm">
+                                            <code className="block break-all px-3 py-2 bg-contrast/5 border border-contrast/10 rounded-lg text-ink text-sm">
                                                 {secret || '...'}
                                             </code>
                                         </div>
@@ -218,7 +218,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                                 <button
                                     type="button"
                                     onClick={() => setShowCodes((v) => !v)}
-                                    className="px-5 py-2.5 rounded-xl bg-white/10 text-white text-sm font-medium hover:bg-white/15 transition"
+                                    className="px-5 py-2.5 rounded-xl bg-contrast/10 text-ink text-sm font-medium hover:bg-contrast/15 transition"
                                 >
                                     {showCodes
                                         ? 'Hide recovery codes'
@@ -228,7 +228,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                                     type="button"
                                     onClick={regenerate}
                                     disabled={processing}
-                                    className="px-5 py-2.5 rounded-xl bg-white/10 text-white text-sm font-medium hover:bg-white/15 transition disabled:opacity-50"
+                                    className="px-5 py-2.5 rounded-xl bg-contrast/10 text-ink text-sm font-medium hover:bg-contrast/15 transition disabled:opacity-50"
                                 >
                                     Regenerate recovery codes
                                 </button>
@@ -247,7 +247,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                     {isEnabled && showCodes && (
                         <section>
                             <header className="mb-4">
-                                <h2 className="text-lg font-bold text-white">
+                                <h2 className="text-lg font-bold text-ink">
                                     Recovery Codes
                                 </h2>
                                 <p className="text-sm text-gray-400 mt-1">
@@ -260,7 +260,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                                 {(codes || []).map((recoveryCode) => (
                                     <code
                                         key={recoveryCode}
-                                        className="px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-sm text-center"
+                                        className="px-3 py-2 bg-contrast/5 border border-contrast/10 rounded-lg text-ink text-sm text-center"
                                     >
                                         {recoveryCode}
                                     </code>
@@ -278,7 +278,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                                         (codes || []).join('\n')
                                     )
                                 }
-                                className="px-5 py-2.5 rounded-xl bg-white/10 text-white text-sm font-medium hover:bg-white/15 transition"
+                                className="px-5 py-2.5 rounded-xl bg-contrast/10 text-ink text-sm font-medium hover:bg-contrast/15 transition"
                             >
                                 Copy all codes
                             </button>
@@ -288,7 +288,7 @@ export default function TwoFactor({ enabled, pending: initialPending, setup = nu
                     <div>
                         <Link
                             href={route('settings')}
-                            className="text-sm text-gray-400 hover:text-white transition"
+                            className="text-sm text-gray-400 hover:text-ink transition"
                         >
                             &larr; Back to settings
                         </Link>

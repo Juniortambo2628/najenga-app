@@ -74,14 +74,14 @@ function TaskRow({ task, today, onToggle, onOpen, onEdit, onDelete, toggling, is
     const late = !done && task.due_on && task.due_on < today;
 
     return (
-        <li className={`flex items-start gap-3 bg-surface-panel/90 border border-white/[0.08] rounded-2xl p-4 hover:border-white/20 transition ${isSelected ? 'opacity-75' : ''}`}>
+        <li className={`flex items-start gap-3 bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-4 hover:border-contrast/20 transition ${isSelected ? 'opacity-75' : ''}`}>
             {selectable && (
                 <input
                     type="checkbox"
                     checked={isSelected}
                     onChange={() => onSelect(task.id)}
                     aria-label={`Select ${task.title}`}
-                    className="mt-1 rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                    className="mt-1 rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                 />
             )}
             <button
@@ -91,14 +91,14 @@ function TaskRow({ task, today, onToggle, onOpen, onEdit, onDelete, toggling, is
                 aria-pressed={done}
                 aria-label={done ? `Open "${task.title}" again` : `Tick off "${task.title}"`}
                 className={`mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border transition focus:outline-none focus:ring-2 focus:ring-[#DC143C] disabled:cursor-default ${
-                    done ? 'border-green-500 bg-green-500/20 text-green-400' : 'border-white/30 text-transparent hover:border-white/60 hover:text-white/40'
+                    done ? 'border-green-500 bg-green-500/20 text-green-400' : 'border-contrast/30 text-transparent hover:border-contrast/60 hover:text-ink/40'
                 }`}
             >
                 <i aria-hidden="true" className="fas fa-check text-[11px]" />
             </button>
 
             <div className="min-w-0 flex-1">
-                <button type="button" onClick={() => onOpen(task)} className={`text-left font-medium hover:text-red-400 transition ${done ? 'text-gray-400 line-through' : 'text-white'}`}>
+                <button type="button" onClick={() => onOpen(task)} className={`text-left font-medium hover:text-red-400 transition ${done ? 'text-gray-400 line-through' : 'text-ink'}`}>
                     {task.title}
                 </button>
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-400">
@@ -123,7 +123,7 @@ function TaskRow({ task, today, onToggle, onOpen, onEdit, onDelete, toggling, is
 
             {task.can.update && (
                 <div className="flex items-center gap-1">
-                    <button type="button" onClick={() => onEdit(task)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition" aria-label={`Edit "${task.title}"`}>
+                    <button type="button" onClick={() => onEdit(task)} className="p-2 text-gray-400 hover:text-ink hover:bg-contrast/10 rounded-lg transition" aria-label={`Edit "${task.title}"`}>
                         <i aria-hidden="true" className="fas fa-pen text-sm" />
                     </button>
                     <button type="button" onClick={() => onDelete(task)} className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition" aria-label={`Delete "${task.title}"`}>
@@ -145,7 +145,7 @@ function SuggestionRow({ suggestion, today, projects, defaultProjectId, onAccept
                 <i className={`fas ${KIND_ICONS[suggestion.kind] || 'fa-wand-magic-sparkles'} text-sm`} />
             </span>
             <div className="min-w-0 flex-1">
-                <p className="font-medium text-white">{suggestion.title}</p>
+                <p className="font-medium text-ink">{suggestion.title}</p>
                 <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-400">
                     {suggestion.due_on && (
                         <span><i aria-hidden="true" className="fas fa-calendar mr-1.5" />{dueLabel(suggestion.due_on, today)}{suggestion.due_time ? ` · ${suggestion.due_time.slice(0, 5)}` : ''}</span>
@@ -317,9 +317,9 @@ export default function TasksIndex({ tasks = [], projects = [], members = {}, zo
             >
                 {/* Found in uploads (a ticket's flights, a quotation's last day): said on the list itself, not only under Suggested. */}
                 {group !== 'suggested' && scopedSuggestions.length > 0 && (
-                    <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                    <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-contrast/10 bg-contrast/[0.03] p-4">
                         <i aria-hidden="true" className="fas fa-wand-magic-sparkles text-amber-300" />
-                        <p className="min-w-0 basis-52 grow text-sm text-white/70">
+                        <p className="min-w-0 basis-52 grow text-sm text-ink/70">
                             {scopedSuggestions.length === 1 ? '1 to-do was found in your uploads and is waiting to be added or dismissed.' : `${scopedSuggestions.length} to-dos were found in your uploads and are waiting to be added or dismissed.`}
                         </p>
                         <Button type="button" onClick={() => { setGroup('suggested'); clear(); }}>
@@ -475,7 +475,7 @@ export default function TasksIndex({ tasks = [], projects = [], members = {}, zo
                             {viewing.creator_name && <span>Added by {viewing.creator_name}</span>}
                         </div>
                         {viewing.notes && <p className="whitespace-pre-line text-gray-300 mb-4">{viewing.notes}</p>}
-                        <div className="border-t border-white/10 pt-5">
+                        <div className="border-t border-contrast/10 pt-5">
                             <CommentsSection type="task" id={viewing.id} projectId={viewing.project_id} />
                         </div>
                     </div>

@@ -82,7 +82,7 @@ export default function ReportShow({ report, recipients = 0, can = {} }) {
             >
                 <div className="space-y-8">
                     {writing && (
-                        <p role="status" className="rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white/70">
+                        <p role="status" className="rounded-xl border border-contrast/10 bg-contrast/5 p-3 text-sm text-ink/70">
                             <i aria-hidden="true" className="fas fa-spinner fa-spin mr-2" />Claude is writing the week up from the facts below. It appears here when it's done, usually within a minute.
                         </p>
                     )}
@@ -96,17 +96,17 @@ export default function ReportShow({ report, recipients = 0, can = {} }) {
                         const text = summary?.zones?.[zone.key];
                         return (
                             <section key={zone.key}>
-                                <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+                                <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
                                     <i aria-hidden="true" className="fas fa-border-all text-xs text-rose-300" />
                                     {zone.name}
                                 </h3>
                                 {text && <p className="mt-1.5 text-sm leading-relaxed text-gray-300">{text}</p>}
                                 {lines.length > 0 ? (
-                                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-white/60">
+                                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink/60">
                                         {lines.map((line) => <li key={line}>{line}</li>)}
                                     </ul>
                                 ) : (
-                                    !text && <p className="mt-1.5 text-sm text-white/50">A quiet week.</p>
+                                    !text && <p className="mt-1.5 text-sm text-ink/50">A quiet week.</p>
                                 )}
                             </section>
                         );

@@ -59,7 +59,7 @@ function DetailsTab({ expense, editing, formData, setFormData, errors, setErrors
                         <p className="mt-1 text-sm text-gray-300 whitespace-pre-wrap">{expense.description}</p>
                     </div>
                 )}
-                <div className="grid grid-cols-2 gap-5 pt-2 border-t border-white/10">
+                <div className="grid grid-cols-2 gap-5 pt-2">
                     <DetailRow label="Status" value={expense?.status} />
                     <DetailRow label="Created" value={formatDate(expense?.created_at)} />
                 </div>
@@ -138,9 +138,9 @@ function DetailsTab({ expense, editing, formData, setFormData, errors, setErrors
             </div>
             <div>
                 <InputLabel htmlFor="ed-description" value="Description" />
-                <textarea id="ed-description" value={formData.description} onChange={handleChange('description')} rows={3} className="mt-1 block w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000]/50 resize-none" />
+                <textarea id="ed-description" value={formData.description} onChange={handleChange('description')} rows={3} className="mt-1 block w-full bg-contrast/5 border border-contrast/10 rounded-xl px-4 py-3 text-sm text-ink placeholder-gray-400 focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000]/50 resize-none" />
             </div>
-            <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
+            <div className="flex justify-end gap-3 pt-4">
                 <Button variant="secondary" type="button" onClick={onCancel}>Cancel</Button>
                 <Button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Changes'}</Button>
             </div>
@@ -223,13 +223,13 @@ function ReceiptTab({ expense, onReceiptUpdate }) {
     return (
         <div className="space-y-5">
             {expense.project_id && (
-                <button ref={chooseLink} type="button" onClick={() => setChoosing(true)} className="text-sm text-[#DC143C] hover:text-white">
+                <button ref={chooseLink} type="button" onClick={() => setChoosing(true)} className="text-sm text-[#DC143C] hover:text-ink">
                     <i aria-hidden="true" className="fas fa-folder-open mr-1.5" />{previewUrl ? 'Use another file already uploaded' : 'Use a file already uploaded'}
                 </button>
             )}
             {previewUrl ? (
                 <div className="space-y-4">
-                    <div className="rounded-xl overflow-hidden border border-white/10 bg-black/50 flex items-center justify-center min-h-[200px] sm:min-h-[300px]">
+                    <div className="rounded-xl overflow-hidden border border-contrast/10 bg-contrast/5 flex items-center justify-center min-h-[200px] sm:min-h-[300px]">
                         {previewUrl.endsWith('.pdf') ? (
                             <iframe src={previewUrl} className="w-full h-[400px]" title="Receipt" />
                         ) : (
@@ -252,14 +252,14 @@ function ReceiptTab({ expense, onReceiptUpdate }) {
             ) : (
                 <div
                     {...getRootProps()}
-                    className={`border-2 border-dashed rounded-xl p-6 sm:p-10 text-center cursor-pointer transition-colors duration-300 ${isDragActive ? 'border-[#8B0000] bg-[#8B0000]/10' : 'border-white/20 hover:border-[#8B0000]/50 hover:bg-white/5'}`}
+                    className={`border-2 border-dashed rounded-xl p-6 sm:p-10 text-center cursor-pointer transition-colors duration-300 ${isDragActive ? 'border-[#8B0000] bg-[#8B0000]/10' : 'border-contrast/20 hover:border-[#8B0000]/50 hover:bg-contrast/5'}`}
                 >
                     <input {...getInputProps()} />
                     <div className="flex flex-col items-center gap-3">
-                        <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center">
-                            <i aria-hidden="true" className={`fas ${uploading ? 'fa-spinner fa-spin' : 'fa-cloud-upload-alt'} text-2xl text-white/40`}></i>
+                        <div className="w-14 h-14 rounded-full bg-contrast/5 flex items-center justify-center">
+                            <i aria-hidden="true" className={`fas ${uploading ? 'fa-spinner fa-spin' : 'fa-cloud-upload-alt'} text-2xl text-ink/40`}></i>
                         </div>
-                        <p className="text-white font-medium">
+                        <p className="text-ink font-medium">
                             {uploading ? 'Uploading...' : isDragActive ? 'Drop receipt here...' : 'Drag & drop a receipt, or click to select'}
                         </p>
                         <p className="text-gray-400 text-xs">JPG, PNG, WebP, or PDF — max 10MB</p>
@@ -303,8 +303,8 @@ function ActivityTab({ expense }) {
     return (
         <div className="space-y-3">
             {logs.map((log, i) => (
-                <div key={log.id || i} className="flex gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div key={log.id || i} className="flex gap-3 p-3 rounded-xl bg-contrast/[0.03] border border-contrast/5">
+                    <div className="w-8 h-8 rounded-full bg-contrast/5 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <i aria-hidden="true" className="fas fa-pen text-[10px] text-gray-400"></i>
                     </div>
                     <div className="min-w-0">

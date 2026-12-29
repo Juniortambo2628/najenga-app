@@ -108,20 +108,20 @@ export default function SearchIndex({ query = '', type = null, results = [], tot
                             <a
                                 key={`${r.type}-${r.id}`}
                                 href={r.url}
-                                className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 transition hover:border-rose-500/30 hover:bg-white/[0.04] block"
+                                className="overflow-hidden rounded-2xl border border-contrast/10 bg-black/40 transition hover:border-rose-500/30 hover:bg-contrast/[0.04] block"
                             >
-                                <div className="aspect-video bg-white/5 relative overflow-hidden flex items-center justify-center">
+                                <div className="aspect-video bg-contrast/5 relative overflow-hidden flex items-center justify-center">
                                     {r.thumb_url ? (
                                         <img loading="lazy" decoding="async" src={r.thumb_url} alt={r.title} className="w-full h-full object-cover" />
                                     ) : (
                                         <i className={`fas ${TYPES.find((t) => t.value === r.type)?.icon} text-gray-400 text-3xl`} aria-hidden="true"></i>
                                     )}
-                                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] capitalize font-bold bg-black/60 text-white border border-white/10">
+                                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] capitalize font-bold bg-black/60 text-white border border-contrast/10">
                                         {TYPE_LABELS[r.type] || r.type}
                                     </span>
                                 </div>
                                 <div className="p-4">
-                                    <h3 className="text-white font-semibold truncate mb-1">{r.title}</h3>
+                                    <h3 className="text-ink font-semibold truncate mb-1">{r.title}</h3>
                                     {r.subtitle && <p className="text-gray-400 text-sm truncate mb-2">{r.subtitle}</p>}
                                     <div className="flex items-center justify-between text-xs text-gray-400">
                                         <span>{r.date}</span>

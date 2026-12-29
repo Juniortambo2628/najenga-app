@@ -72,8 +72,8 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="bg-surface-panel/90 border border-white/[0.08] rounded-2xl p-6">
-                        <h2 className="text-lg font-semibold text-white mb-4 flex items-center">
+                    <div className="bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-6">
+                        <h2 className="text-lg font-semibold text-ink mb-4 flex items-center">
                             <i aria-hidden="true" className="fab fa-whatsapp text-green-400 text-xl mr-2"></i>
                             Configuration
                         </h2>
@@ -89,8 +89,8 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                             </dl>
                         </div>
 
-                        <div className="mt-5 p-3 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300 leading-relaxed">
-                            <p className="font-semibold text-white mb-1">Setup steps</p>
+                        <div className="mt-5 p-3 rounded-lg bg-contrast/5 border border-contrast/10 text-xs text-gray-300 leading-relaxed">
+                            <p className="font-semibold text-ink mb-1">Setup steps</p>
                             <ol className="list-decimal ml-4 space-y-1">
                                 <li>Create a Meta App with the "Connect with customers through WhatsApp" use case.</li>
                                 <li>Copy Phone Number ID + generate a permanent System User token.</li>
@@ -101,8 +101,8 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                         </div>
                     </div>
 
-                    <div className="bg-surface-panel/90 border border-white/[0.08] rounded-2xl p-6">
-                        <h2 className="text-lg font-semibold text-white mb-4">
+                    <div className="bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-6">
+                        <h2 className="text-lg font-semibold text-ink mb-4">
                             <i aria-hidden="true" className="fas fa-paper-plane text-blue-400 mr-2"></i>
                             Test send
                         </h2>
@@ -117,7 +117,7 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                                     onChange={(e) => setPhone(e.target.value)}
                                     required
                                     placeholder="+2547XXXXXXXX"
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-white/30"
+                                    className="w-full bg-contrast/5 border border-contrast/10 rounded-lg px-3 py-2 text-ink placeholder-gray-400 focus:outline-none focus:border-contrast/30"
                                 />
                             </div>
                             <div>
@@ -129,7 +129,7 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                                     onChange={(e) => setMessage(e.target.value)}
                                     rows={4}
                                     required
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-white/30"
+                                    className="w-full bg-contrast/5 border border-contrast/10 rounded-lg px-3 py-2 text-ink placeholder-gray-400 focus:outline-none focus:border-contrast/30"
                                 />
                             </div>
                             <button
@@ -168,8 +168,8 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                     </div>
                 </div>
 
-                <div className="bg-surface-panel/90 border border-white/[0.08] rounded-2xl p-6">
-                    <h2 className="text-lg font-semibold text-white mb-1 flex items-center">
+                <div className="bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-6">
+                    <h2 className="text-lg font-semibold text-ink mb-1 flex items-center">
                         <i aria-hidden="true" className="fas fa-satellite-dish text-purple-300 mr-2"></i>
                         Recent webhook deliveries
                     </h2>
@@ -191,7 +191,7 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
-                                <thead className="text-left text-gray-400 border-b border-white/10">
+                                <thead className="text-left text-gray-400 border-b border-contrast/10">
                                     <tr>
                                         <th className="hidden md:table-cell py-2 pr-3">#</th>
                                         <th className="py-2 pr-3">Received</th>
@@ -203,7 +203,7 @@ export default function Settings({ config = {}, diagnostics = [] }) {
                                 </thead>
                                 <tbody className="text-gray-200">
                                     {diagnostics.map((e) => (
-                                        <tr key={e.id} className="border-b border-white/5 align-top">
+                                        <tr key={e.id} className="border-b border-contrast/5 align-top">
                                             <td className="hidden md:table-cell py-2 pr-3 font-mono text-xs text-gray-400">{e.id}</td>
                                             <td className="py-2 pr-3 text-xs text-gray-300">
                                                 {e.received_at ? formatDateTime(e.received_at) : '—'}
@@ -264,7 +264,7 @@ function Row({ k, v, mono }) {
     return (
         <div className="flex justify-between gap-3">
             <dt className="text-gray-400">{k}</dt>
-            <dd className={`text-white text-right break-all ${mono ? 'font-mono text-xs' : ''}`}>{v}</dd>
+            <dd className={`text-ink text-right break-all ${mono ? 'font-mono text-xs' : ''}`}>{v}</dd>
         </div>
     );
 }

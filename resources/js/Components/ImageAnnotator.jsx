@@ -41,7 +41,7 @@ function AnnotationPopup() {
     };
 
     return (
-        <div className="absolute top-4 right-4 bg-white/95 backdrop-blur shadow-2xl rounded-xl p-4 w-72 border border-gray-100/20 z-50 animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="absolute top-4 right-4 bg-white/95 backdrop-blur shadow-2xl rounded-xl p-4 w-72 border border-black/10 z-50 animate-in fade-in slide-in-from-top-4 duration-200">
             <div className="flex justify-between items-center mb-3">
                 <h3 className="font-bold text-sm text-gray-900">Annotation Details</h3>
                 <button onClick={() => anno.cancelSelected ? anno.cancelSelected() : anno.setSelected(undefined)} aria-label="Close" className="text-gray-400 hover:text-gray-600 transition-colors">
@@ -50,7 +50,7 @@ function AnnotationPopup() {
             </div>
             
             <textarea
-                className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm text-gray-900 focus:ring-2 focus:ring-[#8B0000] focus:border-transparent outline-none resize-none mb-4 transition-all placeholder:text-gray-400"
+                className="w-full bg-gray-50 border border-black/10 rounded-lg p-3 text-sm text-gray-900 focus:ring-2 focus:ring-[#8B0000] focus:border-transparent outline-none resize-none mb-4 transition-all placeholder:text-gray-400"
                 rows={3}
                 placeholder="Add a label or comment..."
                 aria-label="Annotation label or comment"
@@ -59,7 +59,7 @@ function AnnotationPopup() {
                 autoFocus
             />
             
-            <div className="flex justify-between items-center pt-2 border-t border-gray-100">
+            <div className="flex justify-between items-center pt-2 border-t border-black/10">
                 <button 
                     onClick={() => anno.removeAnnotation(selected[0])}
                     className="text-xs font-semibold text-red-500 hover:text-red-700 flex items-center gap-1 px-2 py-1.5 rounded hover:bg-red-50 transition-colors"
@@ -89,10 +89,10 @@ function AnnotationToolbar() {
     };
 
     return (
-        <div className="absolute top-4 left-4 z-10 flex gap-2 p-1 bg-white/90 backdrop-blur-sm shadow-md rounded-lg border border-gray-200">
+        <div className="absolute top-4 left-4 z-10 flex gap-2 p-1 bg-white/90 backdrop-blur-sm shadow-md rounded-lg border border-black/10">
             <button 
                 onClick={() => handleTool('rectangle')}
-                className={`p-2 rounded transition-colors ${tool === 'rectangle' ? 'bg-blue-100 text-blue-600' : 'text-gray-600 hover:bg-gray-100'}`}
+                className={`p-2 rounded transition-colors ${tool === 'rectangle' ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:bg-black/5'}`}
                 title="Rectangle Tool"
             >
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -101,7 +101,7 @@ function AnnotationToolbar() {
             </button>
             <button 
                 onClick={() => handleTool('polygon')}
-                className={`p-2 rounded transition-colors ${tool === 'polygon' ? 'bg-blue-100 text-blue-600' : 'text-gray-600 hover:bg-gray-100'}`}
+                className={`p-2 rounded transition-colors ${tool === 'polygon' ? 'bg-blue-50 text-blue-600' : 'text-gray-600 hover:bg-black/5'}`}
                 title="Polygon Tool"
             >
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

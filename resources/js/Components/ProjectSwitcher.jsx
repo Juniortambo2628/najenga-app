@@ -4,7 +4,7 @@ import { Menu, MenuButton, MenuItem, MenuItems, MenuSeparator } from '@headlessu
 import SharePanel, { RoleBadge } from '@/Components/SharePanel';
 import useActiveProjectId from '@/Hooks/useActiveProjectId';
 
-const itemClass = 'flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-gray-300 data-[focus]:bg-white/5 data-[focus]:text-white';
+const itemClass = 'flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-gray-300 data-[focus]:bg-contrast/5 data-[focus]:text-ink';
 
 /**
  * The navbar's project switcher: which project every page shows ("All
@@ -25,7 +25,7 @@ export default function ProjectSwitcher() {
             <Menu as="div" data-tour="project-switcher" className="relative min-w-0">
                 <MenuButton
                     aria-label={`Project: ${active ? active.name : 'All projects'}. Change project`}
-                    className="flex min-w-0 max-w-[8.5rem] items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-sm text-gray-200 transition hover:border-white/20 hover:text-white sm:max-w-[16rem]"
+                    className="flex min-w-0 max-w-[8.5rem] items-center gap-2 rounded-lg border border-contrast/10 bg-contrast/5 px-2.5 py-1.5 text-sm text-gray-200 transition hover:border-contrast/20 hover:text-ink sm:max-w-[16rem]"
                 >
                     <i aria-hidden="true" className="fas fa-diagram-project text-xs text-[#DC143C]" />
                     <span className="truncate">{active ? active.name : 'All projects'}</span>
@@ -33,7 +33,7 @@ export default function ProjectSwitcher() {
                 </MenuButton>
                 <MenuItems
                     anchor="bottom start"
-                    className="z-50 mt-1 w-72 overflow-hidden rounded-xl border border-white/[0.08] bg-surface-overlay py-1 shadow-2xl focus:outline-none"
+                    className="z-50 mt-1 w-72 overflow-hidden rounded-xl border border-contrast/[0.08] bg-surface-overlay py-1 shadow-2xl focus:outline-none"
                 >
                     <MenuItem>
                         <button type="button" onClick={() => setActiveId(null)} className={itemClass}>
@@ -59,7 +59,7 @@ export default function ProjectSwitcher() {
                     </div>
                     {active && (
                         <>
-                            <MenuSeparator className="my-1 h-px bg-white/10" />
+                            <MenuSeparator className="my-1 h-px bg-contrast/10" />
                             <MenuItem>
                                 <Link href={route('overview')} className={itemClass}>
                                     <i aria-hidden="true" className="fas fa-compass w-4 text-gray-400" />

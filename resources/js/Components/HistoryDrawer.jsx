@@ -80,17 +80,17 @@ export default function HistoryDrawer({ show, onClose }) {
         <Dialog open={show} onClose={onClose} className="relative z-50">
             <div className="fixed inset-0 bg-black/50" aria-hidden="true" />
             <div className="fixed inset-0 flex justify-end">
-                <DialogPanel className="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-surface-overlay shadow-2xl">
-                    <div className="shrink-0 space-y-3 border-b border-white/10 px-4 py-3">
+                <DialogPanel className="flex h-full w-full max-w-md flex-col okjt-dialog bg-surface">
+                    <div className="shrink-0 space-y-3 px-4 py-3">
                         <div className="flex items-center gap-2">
                             <i aria-hidden="true" className="fas fa-clock-rotate-left text-[#DC143C]" />
-                            <DialogTitle className="flex-1 text-lg font-semibold text-white">Version history</DialogTitle>
-                            <button type="button" onClick={onClose} aria-label="Close version history" className="rounded-lg p-1.5 text-gray-400 hover:bg-white/10 hover:text-white">
+                            <DialogTitle className="flex-1 text-lg font-semibold text-ink">Version history</DialogTitle>
+                            <button type="button" onClick={onClose} aria-label="Close version history" className="rounded-lg p-1.5 text-gray-400 hover:bg-contrast/10 hover:text-ink">
                                 <i aria-hidden="true" className="fas fa-xmark" />
                             </button>
                         </div>
                         {page && (
-                            <div role="radiogroup" aria-label="Show changes for" className="grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/5 p-1 text-xs">
+                            <div role="radiogroup" aria-label="Show changes for" className="grid grid-cols-2 gap-1 rounded-xl border border-contrast/10 bg-contrast/5 p-1 text-xs">
                                 {[
                                     { value: 'page', label: page.label },
                                     { value: 'all', label: 'All pages' },
@@ -101,7 +101,7 @@ export default function HistoryDrawer({ show, onClose }) {
                                         role="radio"
                                         aria-checked={scope === option.value}
                                         onClick={() => setScope(option.value)}
-                                        className={`rounded-lg px-3 py-1.5 font-medium transition ${scope === option.value ? 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-white' : 'text-gray-400 hover:text-white'}`}
+                                        className={`rounded-lg px-3 py-1.5 font-medium transition ${scope === option.value ? 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-white' : 'text-gray-400 hover:text-ink'}`}
                                     >
                                         {option.label}
                                     </button>
@@ -116,11 +116,11 @@ export default function HistoryDrawer({ show, onClose }) {
                         ) : state.status === 'error' && state.versions.length === 0 ? (
                             <div className="space-y-2 py-10 text-center">
                                 <p className="text-sm text-gray-400">Couldn&apos;t load the history.</p>
-                                <button type="button" onClick={() => load(1)} className="text-sm text-[#DC143C] hover:text-white">Try again</button>
+                                <button type="button" onClick={() => load(1)} className="text-sm text-[#DC143C] hover:text-ink">Try again</button>
                             </div>
                         ) : state.versions.length === 0 ? (
                             <div className="space-y-1 py-12 text-center">
-                                <i aria-hidden="true" className="fas fa-clock-rotate-left text-3xl text-white/10" />
+                                <i aria-hidden="true" className="fas fa-clock-rotate-left text-3xl text-ink/10" />
                                 <p className="text-sm text-gray-400">No changes recorded {scope === 'page' ? 'on this page ' : ''}yet.</p>
                                 <p className="text-xs text-gray-400">Every save from now on can be restored here.</p>
                             </div>
@@ -139,7 +139,7 @@ export default function HistoryDrawer({ show, onClose }) {
                                     type="button"
                                     onClick={() => load(state.nextPage)}
                                     disabled={state.status === 'more'}
-                                    className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-gray-300 hover:bg-white/5 hover:text-white disabled:opacity-50"
+                                    className="rounded-lg border border-contrast/10 px-3 py-1.5 text-xs text-gray-300 hover:bg-contrast/5 hover:text-ink disabled:opacity-50"
                                 >
                                     {state.status === 'more' ? 'Loading…' : 'Load older changes'}
                                 </button>

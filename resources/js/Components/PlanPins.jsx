@@ -30,7 +30,7 @@ export function pinHref(pin) {
 export function PinMarker({ pin, selected = false, onSelect }) {
     const meta = pinMeta(pin);
     const style = { left: `${pin.x * 100}%`, top: `${pin.y * 100}%` };
-    const classes = `absolute flex h-7 w-7 -translate-x-1/2 -translate-y-full items-center justify-center rounded-full rounded-bl-none border-2 border-white text-xs text-white shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${meta.bg} ${selected ? 'ring-2 ring-[#DC143C] scale-110' : ''}`;
+    const classes = `absolute flex h-7 w-7 -translate-x-1/2 -translate-y-full items-center justify-center rounded-full rounded-bl-none border-2 border-white text-xs text-ink shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${meta.bg} ${selected ? 'ring-2 ring-[#DC143C] scale-110' : ''}`;
     const label = `${meta.label}: ${pinText(pin)}`;
     const icon = <i aria-hidden="true" className={`fas ${meta.icon}`} />;
 
@@ -54,17 +54,17 @@ export function PinRow({ pin, roomName, selected = false, onSelect }) {
     const meta = pinMeta(pin);
     const body = (
         <>
-            <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] text-white ${meta.bg}`}>
+            <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] text-ink ${meta.bg}`}>
                 <i className={`fas ${meta.icon}`} />
             </span>
             <span className="min-w-0 flex-1">
-                <span className={`block truncate text-sm font-medium ${pin.resolved ? 'text-white/50 line-through' : 'text-white'}`}>{pinText(pin)}</span>
-                <span className="block truncate text-xs text-white/45">{[meta.label, roomName].filter(Boolean).join(' · ')}</span>
+                <span className={`block truncate text-sm font-medium ${pin.resolved ? 'text-ink/50 line-through' : 'text-ink'}`}>{pinText(pin)}</span>
+                <span className="block truncate text-xs text-ink/45">{[meta.label, roomName].filter(Boolean).join(' · ')}</span>
             </span>
         </>
     );
-    const base = 'flex w-full items-center gap-3 rounded-xl bg-white/5 p-3 text-left transition';
-    const classes = `${base} ${selected ? 'bg-white/10' : 'hover:bg-white/10'}`;
+    const base = 'flex w-full items-center gap-3 rounded-xl bg-contrast/5 p-3 text-left transition';
+    const classes = `${base} ${selected ? 'bg-contrast/10' : 'hover:bg-contrast/10'}`;
     if (onSelect) {
         return <button type="button" onClick={() => onSelect(pin.id)} className={classes}>{body}</button>;
     }

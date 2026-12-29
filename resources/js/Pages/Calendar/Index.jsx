@@ -30,7 +30,7 @@ const KIND_ICONS = { meeting: 'fa-people-group', site_visit: 'fa-helmet-safety',
 const ITEM_STYLES = {
     event: 'bg-[#8B0000]/30 text-red-200 border-l-2 border-[#DC143C]',
     task: 'bg-yellow-500/10 text-yellow-300 border-l-2 border-yellow-500',
-    taskDone: 'bg-white/5 text-gray-400 line-through border-l-2 border-white/20',
+    taskDone: 'bg-contrast/5 text-gray-400 line-through border-l-2 border-contrast/20',
     phase: 'bg-purple-500/10 text-purple-300 border-l-2 border-purple-500',
 };
 
@@ -230,7 +230,7 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                 }}
             >
                 {google.available && (
-                    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm">
+                    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-contrast/10 bg-contrast/[0.03] px-4 py-3 text-sm">
                         <i aria-hidden="true" className="fab fa-google text-gray-400" />
                         {google.account ? (
                             <span className={google.account.error ? 'text-amber-300' : 'text-gray-300'}>
@@ -239,19 +239,19 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                         ) : (
                             <span className="text-gray-400">See these in Google Calendar, and change them there too.</span>
                         )}
-                        <Link href={route('settings', { section: 'google' })} className="ml-auto text-gray-300 underline-offset-2 hover:text-white hover:underline">
+                        <Link href={route('settings', { section: 'google' })} className="ml-auto text-gray-300 underline-offset-2 hover:text-ink hover:underline">
                             {google.account ? 'Google settings' : 'Connect Google Calendar'}
                         </Link>
                     </div>
                 )}
 
                 {/* The month, from a tablet up */}
-                <div className="hidden md:block bg-surface-panel/90 border border-white/[0.08] rounded-2xl overflow-hidden">
-                    <div className="grid grid-cols-7 border-b border-white/10">
+                <div className="hidden md:block bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl overflow-hidden">
+                    <div className="grid grid-cols-7 border-b border-contrast/10">
                         {WEEKDAYS.map((d) => <div key={d} className="px-3 py-2 text-xs font-medium text-gray-400">{d}</div>)}
                     </div>
                     {weeks.map((week) => (
-                        <div key={week[0]} className="grid grid-cols-7 border-b border-white/5 last:border-b-0">
+                        <div key={week[0]} className="grid grid-cols-7 border-b border-contrast/5 last:border-b-0">
                             {week.map((date) => {
                                 const entries = days[date] || [];
                                 const outside = !date.startsWith(month);
@@ -261,7 +261,7 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                                         type="button"
                                         onClick={() => setOpenDay(date)}
                                         aria-label={`${dayTitle(date)}${entries.length ? `, ${entries.length} item${entries.length > 1 ? 's' : ''}` : ''}`}
-                                        className={`min-h-[7rem] border-r border-white/5 last:border-r-0 p-2 text-left align-top transition hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#DC143C] ${outside ? 'bg-black/20' : ''}`}
+                                        className={`min-h-[7rem] border-r border-contrast/5 last:border-r-0 p-2 text-left align-top transition hover:bg-contrast/5 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#DC143C] ${outside ? 'bg-black/20' : ''}`}
                                     >
                                         <span className={`mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-xs ${
                                             date === today ? 'bg-[#DC143C] font-bold text-white' : outside ? 'text-gray-400' : 'text-gray-300'
@@ -292,8 +292,8 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                         <ul className="space-y-3">
                             {daysWithItems.map((date) => (
                                 <li key={date}>
-                                    <button type="button" onClick={() => setOpenDay(date)} className="w-full text-left bg-surface-panel/90 border border-white/[0.08] rounded-2xl p-4 hover:border-white/20 transition">
-                                        <span className={`block text-sm font-semibold ${date === today ? 'text-[#DC143C]' : 'text-white'}`}>{dayTitle(date)}</span>
+                                    <button type="button" onClick={() => setOpenDay(date)} className="w-full text-left bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-4 hover:border-contrast/20 transition">
+                                        <span className={`block text-sm font-semibold ${date === today ? 'text-[#DC143C]' : 'text-ink'}`}>{dayTitle(date)}</span>
                                         <span className="mt-2 block space-y-1">
                                             {days[date].map((entry) => <DayItem key={entry.id} entry={entry} />)}
                                         </span>
@@ -322,7 +322,7 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                         ) : (
                             <ul className="space-y-3">
                                 {dayEntries.map((entry) => (
-                                    <li key={entry.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                                    <li key={entry.id} className="rounded-xl border border-contrast/10 bg-contrast/[0.03] p-4">
                                         {entry.type === 'event' ? (
                                             <EventDetails
                                                 event={entry.item}
@@ -334,13 +334,13 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                                         ) : entry.type === 'phase' ? (
                                             <div>
                                                 <p className="text-xs font-medium text-purple-300"><i aria-hidden="true" className="fas fa-flag mr-1.5" />Timeline phase · {entry.item.project_name}</p>
-                                                <Link href={route('timeline.show', entry.item.id)} className="mt-1 block font-medium text-white hover:text-red-400 transition">{entry.item.title}</Link>
+                                                <Link href={route('timeline.show', entry.item.id)} className="mt-1 block font-medium text-ink hover:text-red-400 transition">{entry.item.title}</Link>
                                                 <p className="mt-1 text-sm text-gray-400">{formatDate(entry.item.start)} – {formatDate(entry.item.end)}</p>
                                             </div>
                                         ) : (
                                             <div>
                                                 <p className="text-xs font-medium text-yellow-300"><i aria-hidden="true" className="fas fa-list-check mr-1.5" />To-do{entry.item.time ? ` · due ${entry.item.time}` : ''} · {entry.item.project_name}</p>
-                                                <Link href={route('tasks.index', { task: entry.item.id })} className={`mt-1 block font-medium hover:text-red-400 transition ${entry.type === 'taskDone' ? 'text-gray-400 line-through' : 'text-white'}`}>{entry.item.title}</Link>
+                                                <Link href={route('tasks.index', { task: entry.item.id })} className={`mt-1 block font-medium hover:text-red-400 transition ${entry.type === 'taskDone' ? 'text-gray-400 line-through' : 'text-ink'}`}>{entry.item.title}</Link>
                                                 {entry.item.assignee_name && <p className="mt-1 text-sm text-gray-400"><i aria-hidden="true" className="fas fa-user mr-1.5" />{entry.item.assignee_name}</p>}
                                             </div>
                                         )}
@@ -413,7 +413,7 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                         )}
                     </div>
                     <label className="flex items-center gap-2 text-sm text-gray-300">
-                        <input type="checkbox" checked={form.data.all_day} onChange={(e) => form.setData('all_day', e.target.checked)} className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]" />
+                        <input type="checkbox" checked={form.data.all_day} onChange={(e) => form.setData('all_day', e.target.checked)} className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]" />
                         All day
                     </label>
                     <div>
@@ -428,8 +428,8 @@ export default function CalendarIndex({ month, today, range, events = [], tasks 
                         ) : (
                             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                 {people.map((person) => (
-                                    <label key={person.id} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-gray-200">
-                                        <input type="checkbox" checked={form.data.attendee_ids.includes(person.id)} onChange={() => toggleAttendee(person.id)} className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]" />
+                                    <label key={person.id} className="flex items-center gap-2 rounded-xl border border-contrast/10 bg-contrast/[0.03] px-3 py-2 text-sm text-gray-200">
+                                        <input type="checkbox" checked={form.data.attendee_ids.includes(person.id)} onChange={() => toggleAttendee(person.id)} className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]" />
                                         {person.name}
                                     </label>
                                 ))}
@@ -461,7 +461,7 @@ function EventDetails({ event, onRespond, responding, onEdit, onCancel }) {
                 <i aria-hidden="true" className={`fas ${KIND_ICONS[event.kind] || 'fa-calendar'} mr-1.5`} />
                 {KIND_LABELS[event.kind] || 'Event'}{event.project_name ? ` · ${event.project_name}` : ''}
             </p>
-            <p className="mt-1 font-medium text-white">{event.title}</p>
+            <p className="mt-1 font-medium text-ink">{event.title}</p>
             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-400">
                 <span><i aria-hidden="true" className="fas fa-clock mr-1.5" />{event.all_day ? 'All day' : `${event.start_time}${event.end_time ? `–${event.end_time}` : ''}`}</span>
                 {event.location && <span><i aria-hidden="true" className="fas fa-location-dot mr-1.5" />{event.location}</span>}
@@ -471,7 +471,7 @@ function EventDetails({ event, onRespond, responding, onEdit, onCancel }) {
             {event.attendees.length > 0 && (
                 <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Who's invited">
                     {event.attendees.map((a) => (
-                        <li key={a.id} className={`rounded-full px-2.5 py-0.5 text-xs ${a.response === 'accepted' ? 'bg-green-500/10 text-green-400' : a.response === 'declined' ? 'bg-red-500/10 text-red-400 line-through' : 'bg-white/5 text-gray-400'}`}>
+                        <li key={a.id} className={`rounded-full px-2.5 py-0.5 text-xs ${a.response === 'accepted' ? 'bg-green-500/10 text-green-400' : a.response === 'declined' ? 'bg-red-500/10 text-red-400 line-through' : 'bg-contrast/5 text-gray-400'}`}>
                             {a.name}{a.response === 'tentative' ? ' (maybe)' : ''}
                         </li>
                     ))}
@@ -485,17 +485,17 @@ function EventDetails({ event, onRespond, responding, onEdit, onCancel }) {
                         onClick={() => onRespond(r.value)}
                         disabled={responding}
                         aria-pressed={event.my_response === r.value}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${event.my_response === r.value ? 'bg-white/15 text-white' : 'text-gray-400 hover:bg-white/10 hover:text-white'}`}
+                        className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${event.my_response === r.value ? 'bg-contrast/15 text-ink' : 'text-gray-400 hover:bg-contrast/10 hover:text-ink'}`}
                     >
                         <i aria-hidden="true" className={`fas ${r.icon} mr-1`} />{r.label}
                     </button>
                 ))}
-                <a href={route('events.ics', event.id)} className="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 transition hover:bg-white/10 hover:text-white">
+                <a href={route('events.ics', event.id)} className="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 transition hover:bg-contrast/10 hover:text-ink">
                     <i aria-hidden="true" className="fas fa-calendar-plus mr-1" />Add to my calendar
                 </a>
                 {event.can_update && (
                     <>
-                        <button type="button" onClick={onEdit} className="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 transition hover:bg-white/10 hover:text-white">
+                        <button type="button" onClick={onEdit} className="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 transition hover:bg-contrast/10 hover:text-ink">
                             <i aria-hidden="true" className="fas fa-pen mr-1" />Change
                         </button>
                         <button type="button" onClick={onCancel} className="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 transition hover:bg-red-500/10 hover:text-red-400">

@@ -45,7 +45,7 @@ export default function DeleteUserForm({ className = '' }) {
     return (
         <section className={`space-y-6 ${className}`}>
             <header>
-                <h2 className="text-lg font-medium text-white">
+                <h2 className="text-lg font-medium text-ink">
                     Delete Account
                 </h2>
                 <p className="mt-1 text-sm text-gray-400">

@@ -50,13 +50,13 @@ export default function TwoFactorAuthenticationForm({ twoFactor }) {
 
     return (
         <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-contrast/5 border border-contrast/10 rounded-xl">
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
                         <i aria-hidden="true" className="fas fa-mobile-alt text-blue-400"></i>
                     </div>
                     <div>
-                        <p className="text-white font-medium text-sm">Authenticator App</p>
+                        <p className="text-ink font-medium text-sm">Authenticator App</p>
                         <p className="text-gray-400 text-xs">Use an authenticator app to generate one-time codes</p>
                     </div>
                 </div>
@@ -81,9 +81,9 @@ export default function TwoFactorAuthenticationForm({ twoFactor }) {
             </div>
 
             {pending && (
-                <div className="p-4 bg-white/5 border border-blue-500/20 rounded-xl space-y-4">
+                <div className="p-4 bg-contrast/5 border border-blue-500/20 rounded-xl space-y-4">
                     <div>
-                        <p className="text-sm text-white font-medium">Scan this QR with your authenticator app</p>
+                        <p className="text-sm text-ink font-medium">Scan this QR with your authenticator app</p>
                         <p className="text-xs text-gray-400 mt-1">
                             Google Authenticator, 1Password, Authy, Bitwarden — any TOTP app works.
                         </p>
@@ -95,7 +95,7 @@ export default function TwoFactorAuthenticationForm({ twoFactor }) {
                         />
                         <div className="flex-1 space-y-2 min-w-0">
                             <p className="text-xs text-gray-400">Can't scan? Enter this key manually:</p>
-                            <code className="block text-xs bg-black/40 border border-white/10 rounded px-2 py-1 text-white break-all">
+                            <code className="block text-xs bg-black/40 border border-contrast/10 rounded px-2 py-1 text-white break-all">
                                 {pending.secret}
                             </code>
                         </div>
@@ -120,7 +120,7 @@ export default function TwoFactorAuthenticationForm({ twoFactor }) {
                             <button
                                 type="button"
                                 onClick={() => cancelPending.run()}
-                                className="text-xs text-gray-400 hover:text-white underline"
+                                className="text-xs text-gray-400 hover:text-ink underline"
                             >
                                 Cancel
                             </button>
@@ -129,13 +129,13 @@ export default function TwoFactorAuthenticationForm({ twoFactor }) {
                 </div>
             )}
 
-            <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-contrast/5 border border-contrast/10 rounded-xl">
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
                         <i aria-hidden="true" className="fas fa-key text-green-400"></i>
                     </div>
                     <div>
-                        <p className="text-white font-medium text-sm">Recovery Codes</p>
+                        <p className="text-ink font-medium text-sm">Recovery Codes</p>
                         <p className="text-gray-400 text-xs">Store recovery codes in a safe place if you lose access</p>
                     </div>
                 </div>
@@ -149,18 +149,18 @@ export default function TwoFactorAuthenticationForm({ twoFactor }) {
                         </Button>
                     </div>
                 ) : (
-                    <span className="px-3 py-1 rounded-lg bg-white/5 text-gray-400 text-xs font-medium border border-white/10">
+                    <span className="px-3 py-1 rounded-lg bg-contrast/5 text-gray-400 text-xs font-medium border border-contrast/10">
                         Unavailable
                     </span>
                 )}
             </div>
 
             {enabled && showingCodes && recoveryCodes.length > 0 && (
-                <div className="p-4 bg-black/40 border border-white/10 rounded-xl">
+                <div className="p-4 bg-black/40 border border-contrast/10 rounded-xl">
                     <p className="text-xs text-gray-400 mb-2">Each code can be used once. Store them somewhere safe.</p>
-                    <ul className="grid grid-cols-2 gap-1 font-mono text-sm text-white">
+                    <ul className="grid grid-cols-2 gap-1 font-mono text-sm text-ink">
                         {recoveryCodes.map((c) => (
-                            <li key={c} className="px-2 py-1 bg-white/5 rounded">{c}</li>
+                            <li key={c} className="px-2 py-1 bg-contrast/5 rounded">{c}</li>
                         ))}
                     </ul>
                 </div>

@@ -172,7 +172,7 @@ function AddPlanModal({ show, onClose, projects, projectId }) {
                             type="button"
                             onClick={() => setChoosing(true)}
                             aria-describedby={errors.document_id || errors.photo_id ? 'plan-drawing-error' : undefined}
-                            className="text-sm text-[#DC143C] hover:text-white"
+                            className="text-sm text-[#DC143C] hover:text-ink"
                         >
                             <i aria-hidden="true" className="fas fa-folder-open mr-1.5" />Or use a file already uploaded
                         </button>
@@ -191,14 +191,14 @@ function PlanGrid({ plans }) {
                 <Link
                     key={plan.id}
                     href={route('floor-plans.show', plan.id)}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] group flex flex-col gap-4 p-5 transition hover:border-rose-300/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                    className="rounded-2xl border border-contrast/10 bg-contrast/[0.03] group flex flex-col gap-4 p-5 transition hover:border-rose-300/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
                 >
                     <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white">
                         {plan.image_url && <img loading="lazy" decoding="async" src={plan.image_url} alt="" className="h-full w-full object-contain" />}
                     </div>
                     <div className="min-w-0">
-                        <h3 className="truncate text-lg font-semibold text-white group-hover:text-rose-100">{plan.title}</h3>
-                        <p className="text-sm text-white/50">{`${plan.rooms.length} room${plan.rooms.length === 1 ? '' : 's'}`}</p>
+                        <h3 className="truncate text-lg font-semibold text-ink group-hover:text-rose-100">{plan.title}</h3>
+                        <p className="text-sm text-ink/50">{`${plan.rooms.length} room${plan.rooms.length === 1 ? '' : 's'}`}</p>
                     </div>
                 </Link>
             ))}
@@ -243,7 +243,7 @@ export default function FloorPlansIndex({ plans = [], projects = [] }) {
                     <div className="space-y-8">
                         {projects.map((p) => ({ project: p, plans: shown.filter((plan) => plan.project_id === p.id) })).filter((g) => g.plans.length > 0).map(({ project: p, plans: own }) => (
                             <section key={p.id}>
-                                <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-white">
+                                <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-ink">
                                     <i aria-hidden="true" className="fas fa-diagram-project text-sm text-rose-300" />
                                     {p.name}
                                 </h2>

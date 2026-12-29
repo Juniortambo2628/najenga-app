@@ -32,7 +32,7 @@ function Stack({ people, max, size, label }) {
                 <Avatar key={person.id} person={person} size={size} title={`${person.name} · ${pageLabel(person.page)}`} />
             ))}
             {more > 0 && (
-                <span className={`inline-flex ${size} items-center justify-center rounded-full border-2 border-[#0b0c0d] bg-white/10 font-semibold text-gray-200`}>+{more}</span>
+                <span className={`inline-flex ${size} items-center justify-center rounded-full border-2 border-[#0b0c0d] bg-contrast/10 font-semibold text-gray-200`}>+{more}</span>
             )}
             <span className="sr-only">
                 {people.map((p) => `${p.name} (${pageLabel(p.page)})`).join(', ')}

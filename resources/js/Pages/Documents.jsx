@@ -297,7 +297,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                         <button
                             onClick={() => setCurrentFolderId(null)}
                             className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
-                                currentFolderId === null ? 'bg-[#8B0000]/20 text-[#DC143C] font-semibold' : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                currentFolderId === null ? 'bg-[#8B0000]/20 text-[#DC143C] font-semibold' : 'text-gray-400 hover:text-ink hover:bg-contrast/5'
                             }`}
                         >
                             <i aria-hidden="true" className="fas fa-home text-xs"></i> All Documents
@@ -308,7 +308,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                 <button
                                     onClick={() => setCurrentFolderId(crumb.id)}
                                     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
-                                        currentFolderId === crumb.id ? 'bg-[#8B0000]/20 text-[#DC143C] font-semibold' : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                        currentFolderId === crumb.id ? 'bg-[#8B0000]/20 text-[#DC143C] font-semibold' : 'text-gray-400 hover:text-ink hover:bg-contrast/5'
                                     }`}
                                 >
                                     <i aria-hidden="true" className="fas fa-folder text-xs"></i> {crumb.name}
@@ -331,22 +331,22 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                         onClear={() => { setSearchQuery(''); setTypeFilter('all'); }}
                     />
                 ) : viewMode === 'list' ? (
-                    <div className="bg-black/50 border border-white/10 rounded-2xl overflow-hidden" onContextMenu={(e) => e.preventDefault()}>
-                        <div className="divide-y divide-white/5">
+                    <div className="bg-black/50 border border-contrast/10 rounded-2xl overflow-hidden" onContextMenu={(e) => e.preventDefault()}>
+                        <div className="divide-y divide-contrast/5">
                             {/* Folder rows */}
                             {currentSubfolders.map((folder) => (
                                 <div 
                                     key={`folder-${folder.id}`}
-                                    className="flex items-center justify-between p-4 transition group cursor-pointer border-l-4 border-transparent hover:bg-white/5 hover:border-amber-500/50"
+                                    className="flex items-center justify-between p-4 transition group cursor-pointer border-l-4 border-transparent hover:bg-contrast/5 hover:border-amber-500/50"
                                     onDoubleClick={() => setCurrentFolderId(folder.id)}
                                 >
                                     <div className="flex items-center gap-4">
                                         <div className="w-6 h-6 mr-2"></div>
                                         <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
-                                            <i aria-hidden="true" className="fas fa-folder text-white text-xl"></i>
+                                            <i aria-hidden="true" className="fas fa-folder text-ink text-xl"></i>
                                         </div>
                                         <div>
-                                            <h3 className="text-white font-medium group-hover:text-amber-400 transition">{folder.name}</h3>
+                                            <h3 className="text-ink font-medium group-hover:text-amber-400 transition">{folder.name}</h3>
                                             <p className="text-gray-400 text-xs">Folder</p>
                                         </div>
                                     </div>
@@ -365,7 +365,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                     key={doc.id} 
                                     id={`doc-${doc.id}`}
                                     className={`flex items-center justify-between p-4 transition group cursor-pointer border-l-4
-                                        ${isSelected(doc.id) ? 'bg-white/5 border-[#DC143C]' : highlightedDoc === String(doc.id) ? 'bg-amber-500/10 border-amber-400/70 ring-1 ring-inset ring-amber-400/50' : 'border-transparent hover:bg-white/5 hover:border-white/10'}
+                                        ${isSelected(doc.id) ? 'bg-contrast/5 border-[#DC143C]' : highlightedDoc === String(doc.id) ? 'bg-amber-500/10 border-amber-400/70 ring-1 ring-inset ring-amber-400/50' : 'border-transparent hover:bg-contrast/5 hover:border-contrast/10'}
                                     `}
                                     onClick={(e) => toggleSelection(doc.id, e.ctrlKey || e.metaKey)}
                                     onContextMenu={(e) => handleContextMenu(e, doc)}
@@ -381,7 +381,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                                 ${isSelected(doc.id) ? 'bg-[#DC143C] border-[#DC143C]' : 'border-gray-400 bg-transparent'}
                                             `}
                                         >
-                                            {isSelected(doc.id) && <i aria-hidden="true" className="fas fa-check text-white text-xs"></i>}
+                                            {isSelected(doc.id) && <i aria-hidden="true" className="fas fa-check text-ink text-xs"></i>}
                                         </button>
 
                                         <div className="w-12 h-12 rounded-lg bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] flex items-center justify-center shadow-lg group-hover:scale-105 transition">
@@ -390,23 +390,23 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                                 doc.document_type === 'quote' ? 'fa-file-signature' :
                                                 doc.document_type === 'plan' ? 'fa-ruler-combined' :
                                                 'fa-file-alt'
-                                            } text-white text-xl`}></i>
+                                            } text-ink text-xl`}></i>
                                         </div>
                                         <div>
-                                            <h3 className="text-white font-medium group-hover:text-[#DC143C] transition">
+                                            <h3 className="text-ink font-medium group-hover:text-[#DC143C] transition">
                                                 <Link href={route('documents.show', doc.id)} onClick={(e) => e.stopPropagation()}>
                                                     {doc.title}
                                                 </Link>
                                             </h3>
                                             <p className="text-gray-400 text-sm">
-                                                <span className="bg-white/10 px-2 py-0.5 rounded text-xs mr-2 text-gray-300">{doc.document_type}</span>
+                                                <span className="bg-contrast/10 px-2 py-0.5 rounded text-xs mr-2 text-gray-300">{doc.document_type}</span>
                                                 {doc.project_name}
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-6">
                                         <span className="text-gray-400 text-sm hidden md:block">{doc.document_date}</span>
-                                        <button aria-label={`Download ${doc.title}`} className="p-2 rounded-lg text-gray-400 hover:bg-white/10 hover:text-white transition">
+                                        <button aria-label={`Download ${doc.title}`} className="p-2 rounded-lg text-gray-400 hover:bg-contrast/10 hover:text-ink transition">
                                             <i aria-hidden="true" className="fas fa-download"></i>
                                         </button>
                                     </div>
@@ -420,17 +420,17 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                          {currentSubfolders.map((folder) => (
                             <div 
                                 key={`folder-${folder.id}`}
-                                className="relative group bg-black/40 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-amber-500/30 aspect-[4/5] flex flex-col cursor-pointer"
+                                className="relative group bg-black/40 border border-contrast/10 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-amber-500/30 aspect-[4/5] flex flex-col cursor-pointer"
                                 onDoubleClick={() => setCurrentFolderId(folder.id)}
                             >
-                                <div className="flex-1 overflow-hidden bg-white/5 relative flex flex-col items-center justify-center gap-3 group-hover:scale-105 transition duration-500">
+                                <div className="flex-1 overflow-hidden bg-contrast/5 relative flex flex-col items-center justify-center gap-3 group-hover:scale-105 transition duration-500">
                                     <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-xl">
-                                        <i aria-hidden="true" className="fas fa-folder-open text-4xl text-white"></i>
+                                        <i aria-hidden="true" className="fas fa-folder-open text-4xl text-ink"></i>
                                     </div>
                                     <span className="text-[11px] capitalize text-gray-400 font-bold">Folder</span>
                                 </div>
-                                <div className="p-4 bg-black/20 border-t border-white/5 flex items-center justify-between">
-                                    <h3 className="text-white font-semibold truncate group-hover:text-amber-400 transition" title={folder.name}>
+                                <div className="p-4 bg-black/20 border-t border-contrast/5 flex items-center justify-between">
+                                    <h3 className="text-ink font-semibold truncate group-hover:text-amber-400 transition" title={folder.name}>
                                         {folder.name}
                                     </h3>
                                     <button
@@ -453,7 +453,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                              return (
                                 <div 
                                     key={doc.id}
-                                    className={`relative group bg-black/40 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-[#8B0000]/50 aspect-[4/5] flex flex-col
+                                    className={`relative group bg-black/40 border border-contrast/10 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-[#8B0000]/50 aspect-[4/5] flex flex-col
                                         ${isSelected(doc.id) ? 'ring-2 ring-[#DC143C] border-[#DC143C]' : ''}
                                     `}
                                     onClick={(e) => toggleSelection(doc.id, e.ctrlKey || e.metaKey)}
@@ -461,7 +461,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                     onDoubleClick={() => setPreviewDoc(doc)}
                                 >
                                     {/* Thumbnail Area */}
-                                    <div className="flex-1 overflow-hidden bg-white/5 relative flex items-center justify-center">
+                                    <div className="flex-1 overflow-hidden bg-contrast/5 relative flex items-center justify-center">
                                          {isImage ? (
                                             <img loading="lazy" decoding="async" 
                                                 src={doc.thumb_url || `/storage/${doc.file_path.split('/').map(seg => encodeURIComponent(seg)).join('/')}`}
@@ -481,7 +481,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                                     error={
                                                         <div className="flex flex-col items-center justify-center h-full gap-3">
                                                              <div className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl bg-gradient-to-br from-red-500 to-red-700">
-                                                                 <i aria-hidden="true" className="fas fa-file-pdf text-3xl text-white"></i>
+                                                                 <i aria-hidden="true" className="fas fa-file-pdf text-3xl text-ink"></i>
                                                              </div>
                                                              <span className="text-[11px] capitalize text-gray-600 font-bold">PDF</span>
                                                         </div>
@@ -502,7 +502,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                                  `}>
                                                      <i aria-hidden="true" className={`fas ${
                                                          isExcel ? 'fa-file-excel' : isDoc ? 'fa-file-word' : 'fa-file-alt'
-                                                     } text-3xl text-white`}></i>
+                                                     } text-3xl text-ink`}></i>
                                                  </div>
                                                  <span className="text-[11px] capitalize text-gray-400 font-bold">
                                                      {doc.file_path.split('.').pop()}
@@ -517,16 +517,16 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                             aria-pressed={isSelected(doc.id)}
                                             aria-label={`Select ${doc.title}`}
                                             className={`absolute top-4 right-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition shadow-lg
-                                            ${isSelected(doc.id) ? 'bg-[#DC143C] border-[#DC143C]' : 'bg-black/40 border-white/50 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'}
+                                            ${isSelected(doc.id) ? 'bg-[#DC143C] border-[#DC143C]' : 'bg-black/40 border-contrast/50 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'}
                                         `}>
-                                            {isSelected(doc.id) && <i aria-hidden="true" className="fas fa-check text-white text-xs"></i>}
+                                            {isSelected(doc.id) && <i aria-hidden="true" className="fas fa-check text-ink text-xs"></i>}
                                         </button>
 
                                         {/* Quick Actions Overlay */}
                                         <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform bg-gradient-to-t from-black via-black/80 to-transparent flex justify-center gap-4">
                                             <button 
                                                 onClick={(e) => { e.stopPropagation(); setPreviewDoc(doc); }}
-                                                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#8B0000] text-white transition flex items-center justify-center"
+                                                className="w-10 h-10 rounded-full bg-contrast/10 hover:bg-[#8B0000] text-ink transition flex items-center justify-center"
                                                 title="Preview"
                                             >
                                                 <i aria-hidden="true" className="fas fa-eye"></i>
@@ -536,7 +536,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                                     e.stopPropagation(); 
                                                     download(doc.file_path, doc.original_name || 'download');
                                                 }}
-                                                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#8B0000] text-white transition flex items-center justify-center"
+                                                className="w-10 h-10 rounded-full bg-contrast/10 hover:bg-[#8B0000] text-ink transition flex items-center justify-center"
                                                 title="Download"
                                             >
                                                 <i aria-hidden="true" className="fas fa-download"></i>
@@ -545,8 +545,8 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                     </div>
 
                                     {/* Info Area */}
-                                    <div className="p-4 bg-black/20 border-t border-white/5">
-                                        <h3 className="text-white font-semibold truncate group-hover:text-[#DC143C] transition" title={doc.title}>
+                                    <div className="p-4 bg-black/20 border-t border-contrast/5">
+                                        <h3 className="text-ink font-semibold truncate group-hover:text-[#DC143C] transition" title={doc.title}>
                                             {doc.title}
                                         </h3>
                                         <div className="flex justify-between items-center mt-1">
@@ -577,7 +577,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
             >
                 <div className="flex flex-col lg:flex-row h-full overflow-hidden">
                     {/* Content Area */}
-                    <div className="flex-1 bg-black/20 flex flex-col items-center justify-center relative overflow-hidden">
+                    <div className="flex-1 bg-contrast/5 flex flex-col items-center justify-center relative overflow-hidden">
                         {previewDoc && (() => {
                             const fp = previewDoc.file_path.toLowerCase();
                             const fileUrl = `/storage/${previewDoc.file_path.split('/').map(segment => encodeURIComponent(segment)).join('/')}`;
@@ -604,7 +604,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                             if (isText) {
                                 return (
                                     <div className="w-full h-full overflow-auto p-6">
-                                        <pre className="text-gray-300 text-sm font-mono whitespace-pre-wrap bg-black/30 rounded-xl p-4 border border-white/10">
+                                        <pre className="text-gray-300 text-sm font-mono whitespace-pre-wrap bg-paper rounded-xl p-4 border border-contrast/10">
                                             Loading...
                                         </pre>
                                     </div>
@@ -612,7 +612,7 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                             }
                             return (
                                 <div className="text-center p-8">
-                                    <div className="w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4">
+                                    <div className="w-20 h-20 rounded-2xl bg-contrast/5 flex items-center justify-center mx-auto mb-4">
                                         <i aria-hidden="true" className="fas fa-file text-4xl text-gray-400"></i>
                                     </div>
                                     <p className="text-gray-400 mb-4 font-medium">Preview not available for this file type.</p>
@@ -630,9 +630,9 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                     </div>
  
                      {/* Sidebar Area */}
-                     <div className="w-full lg:w-96 bg-black/40 border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col h-1/2 lg:h-full overflow-hidden">
-                        <div className="p-6 border-b border-white/10 shrink-0">
-                            <h3 className="text-lg font-bold text-white mb-4">Details</h3>
+                     <div className="w-full lg:w-96 flex flex-col h-1/2 lg:h-full overflow-hidden">
+                        <div className="p-6 shrink-0">
+                            <h3 className="text-lg font-bold text-ink mb-4">Details</h3>
                             <div className="space-y-4">
                                 <div>
                                     <label htmlFor="documents-title" className="text-gray-400 text-xs capitalize block mb-1">Title</label>
@@ -642,13 +642,13 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                         onChange={(e) => setPreviewDoc(prev => ({...prev, title: e.target.value}))}
                                         onBlur={() => canEditRecord(previewDoc) && updateTitle.run(previewDoc)}
                                         readOnly={!canEditRecord(previewDoc)}
-                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:border-[#8B0000] read-only:opacity-70"
+                                        className="w-full bg-contrast/5 border border-contrast/10 rounded-lg px-3 py-2 text-ink text-sm focus:border-[#8B0000] read-only:opacity-70"
                                     />
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
                                         <span className="text-gray-400 text-xs capitalize block mb-1">Type</span>
-                                        <span className="text-gray-300 text-xs font-mono bg-white/5 px-2 py-1 rounded inline-block">{previewDoc?.document_type}</span>
+                                        <span className="text-gray-300 text-xs font-mono bg-contrast/5 px-2 py-1 rounded inline-block">{previewDoc?.document_type}</span>
                                     </div>
                                     <div>
                                         <span className="text-gray-400 text-xs capitalize block mb-1">Date</span>

@@ -14,10 +14,10 @@ const mentionStyle = {
     input: {
         margin: 0,
         padding: '12px 48px 12px 16px',
-        border: '1px solid rgba(255,255,255,0.1)',
+        border: '1px solid color-mix(in srgb, var(--color-contrast) 12%, transparent)',
         borderRadius: '12px',
-        backgroundColor: 'rgba(0,0,0,0.4)',
-        color: '#fff',
+        backgroundColor: 'color-mix(in srgb, var(--color-contrast) 5%, transparent)',
+        color: 'var(--color-ink)',
         outline: 'none',
         minHeight: '48px',
         maxHeight: '128px',
@@ -31,8 +31,8 @@ const mentionStyle = {
     },
     suggestions: {
         list: {
-            backgroundColor: '#1a1a1a',
-            border: '1px solid rgba(255,255,255,0.15)',
+            backgroundColor: 'var(--color-surface)',
+            border: '1px solid color-mix(in srgb, var(--color-contrast) 15%, transparent)',
             borderRadius: '12px',
             overflow: 'hidden',
             boxShadow: '0 10px 40px rgba(0,0,0,0.6)',
@@ -41,13 +41,13 @@ const mentionStyle = {
         },
         item: {
             padding: '10px 14px',
-            color: '#d1d5db',
+            color: 'var(--color-ink)',
             fontSize: '13px',
             transition: 'all 0.15s',
-            borderBottom: '1px solid rgba(255,255,255,0.05)',
+            borderBottom: '1px solid color-mix(in srgb, var(--color-contrast) 6%, transparent)',
             '&focused': {
-                backgroundColor: 'rgba(139,0,0,0.3)',
-                color: '#fff',
+                backgroundColor: 'rgba(139,0,0,0.12)',
+                color: 'var(--color-ink)',
             },
         },
     },
@@ -187,7 +187,7 @@ export default function CommentsSection({ type, id, projectId }) {
         const isEditing = editingComment?.id === comment.id;
 
         return (
-            <div className={`group ${isReply ? 'ml-8 mt-3 bg-white/5' : 'bg-white/5'} p-4 rounded-xl border border-white/5 transition-all hover:border-white/10`}>
+            <div className={`group ${isReply ? 'ml-8 mt-3 bg-contrast/5' : 'bg-contrast/5'} p-4 rounded-xl border border-contrast/5 transition-all hover:border-contrast/10`}>
                 <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center text-white text-xs font-bold uppercase">
@@ -205,7 +205,7 @@ export default function CommentsSection({ type, id, projectId }) {
                             {!isReply && (
                                 <button 
                                     onClick={() => { setReplyTo(comment); setNewComment(''); }}
-                                    className="text-xs text-gray-400 hover:text-white flex items-center gap-1"
+                                    className="text-xs text-gray-400 hover:text-ink flex items-center gap-1"
                                 >
                                     <i aria-hidden="true" className="fas fa-reply scale-75"></i> Reply
                                 </button>
@@ -252,7 +252,7 @@ export default function CommentsSection({ type, id, projectId }) {
                             <button 
                                 type="button" 
                                 onClick={() => setEditingComment(null)}
-                                className="text-xs text-gray-400 hover:text-white"
+                                className="text-xs text-gray-400 hover:text-ink"
                             >
                                 Cancel
                             </button>
@@ -281,21 +281,21 @@ export default function CommentsSection({ type, id, projectId }) {
     };
 
     return (
-        <div className="flex flex-col h-full bg-[#111] rounded-2xl border border-white/10 overflow-hidden">
-            <div className="p-4 border-b border-white/10 flex justify-between items-center bg-black/40">
-                <h3 className="text-white font-bold flex items-center gap-2">
+        <div className="flex flex-col h-full bg-paper rounded-2xl border border-contrast/10 overflow-hidden">
+            <div className="p-4 flex justify-between items-center">
+                <h3 className="text-ink font-bold flex items-center gap-2">
                     <i aria-hidden="true" className="fas fa-comments text-[#8B0000]"></i>
                     Activity Feed
                 </h3>
-                <span className="text-xs text-gray-400 bg-white/5 px-2 py-1 rounded-full border border-white/5">
+                <span className="text-xs text-gray-400 bg-contrast/5 px-2 py-1 rounded-full border border-contrast/5">
                     {comments.length} items
                 </span>
             </div>
 
             {/* Scrollable Area */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+            <div tabIndex={0} role="region" aria-label="Comments" className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
                 {comments.length === 0 && !loading && (
-                    <div className="flex flex-col items-center justify-center h-40 opacity-30 grayscale">
+                    <div className="flex flex-col items-center justify-center h-40 text-gray-400">
                         <i aria-hidden="true" className="fas fa-comment-slash text-4xl mb-2"></i>
                         <p className="text-sm font-medium">No activity yet</p>
                     </div>
@@ -306,7 +306,7 @@ export default function CommentsSection({ type, id, projectId }) {
             </div>
 
             {/* Form Area */}
-            <div className="p-4 bg-black/60 border-t border-white/10">
+            <div className="p-4">
                 {replyTo && (
                     <div className="flex justify-between items-center bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2 mb-3">
                         <span className="text-xs text-amber-500">
@@ -353,7 +353,7 @@ export default function CommentsSection({ type, id, projectId }) {
                         type="submit" 
                         disabled={loading || !newComment.trim()}
                         aria-label="Post comment"
-                        className="absolute right-2 bottom-2 text-gray-400 hover:text-white bg-[#8B0000] hover:bg-[#DC143C] w-8 h-8 rounded-lg flex items-center justify-center disabled:opacity-30 disabled:hover:bg-[#8B0000] transition-all z-10"
+                        className="absolute right-2 bottom-2 text-white bg-[#8B0000] hover:bg-[#DC143C] w-8 h-8 rounded-lg flex items-center justify-center disabled:opacity-30 disabled:hover:bg-[#8B0000] transition-all z-10"
                     >
                         <i aria-hidden="true" className={`fas ${loading ? 'fa-spinner fa-spin' : 'fa-paper-plane'} scale-90`}></i>
                     </button>

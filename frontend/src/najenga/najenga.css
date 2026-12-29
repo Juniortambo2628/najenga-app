@@ -88,7 +88,7 @@
   .admin-theme :where(input)[type="url"],
   .admin-theme textarea,
   .admin-theme select {
-    @apply bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-400 transition-all duration-200;
+    @apply bg-contrast/5 border border-contrast/10 rounded-xl px-4 py-3 text-sm text-ink placeholder-gray-400 transition-all duration-200;
     @apply focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000]/50;
   }
 }
@@ -461,3 +461,27 @@
     text-decoration: none !important;
   }
 }
+
+/* Dialogs are white with dark words (kit 0.56). The pages in resources/js
+   write their greys and status colours pale, for the dark dashboard: inside a
+   dialog the same names are the dark end of each family. Whites are the
+   theme's own (text-ink, bg-contrast/5), so they turn by themselves. Outside
+   any layer, after the palette, so these win. */
+.admin-theme .okjt-dialog {
+  color-scheme: light;
+  --color-gray-100: #111827; --color-gray-200: #1f2937; --color-gray-300: #374151; --color-gray-400: #4b5563; --color-gray-500: #4b5563;
+  --color-amber-100: #78350f; --color-amber-200: #92400e; --color-amber-300: #92400e; --color-amber-400: #b45309;
+  --color-blue-100: #1e3a8a; --color-blue-200: #1e40af; --color-blue-300: #1e40af; --color-blue-400: #1d4ed8;
+  --color-cyan-100: #164e63; --color-cyan-200: #155e75; --color-cyan-300: #155e75; --color-cyan-400: #0e7490;
+  --color-emerald-100: #064e3b; --color-emerald-200: #065f46; --color-emerald-300: #065f46; --color-emerald-400: #047857;
+  --color-green-100: #14532d; --color-green-200: #166534; --color-green-300: #166534; --color-green-400: #15803d;
+  --color-orange-100: #7c2d12; --color-orange-200: #9a3412; --color-orange-300: #9a3412; --color-orange-400: #c2410c;
+  --color-pink-100: #831843; --color-pink-200: #9d174d; --color-pink-300: #9d174d; --color-pink-400: #be185d;
+  --color-purple-100: #581c87; --color-purple-200: #6b21a8; --color-purple-300: #6b21a8; --color-purple-400: #7e22ce;
+  --color-red-100: #7f1d1d; --color-red-200: #991b1b; --color-red-300: #991b1b; --color-red-400: #b91c1c;
+  --color-rose-100: #881337; --color-rose-200: #9f1239; --color-rose-300: #9f1239; --color-rose-400: #be123c;
+  --color-sky-100: #0c4a6e; --color-sky-200: #075985; --color-sky-300: #075985; --color-sky-400: #0369a1;
+  --color-yellow-100: #713f12; --color-yellow-200: #854d0e; --color-yellow-300: #854d0e; --color-yellow-400: #a16207;
+}
+.admin-theme .okjt-dialog select { color-scheme: light; }
+.admin-theme .okjt-dialog select option { background-color: #ffffff; color: var(--color-ink); }
