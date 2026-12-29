@@ -29,5 +29,6 @@ describe('dialogs are white with dark words (kit 0.56)', () => {
         for (const name of ['gray', 'red', 'amber', 'emerald', 'green', 'blue']) {
             for (const step of [200, 300, 400]) expect(block).toContain(`--color-${name}-${step}:`);
         }
+        expect(css).toContain('.admin-theme .okjt-dialog select.appearance-none { background-image:');
     });
 });

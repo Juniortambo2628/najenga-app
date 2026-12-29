@@ -484,4 +484,6 @@
   --color-yellow-100: #713f12; --color-yellow-200: #854d0e; --color-yellow-300: #854d0e; --color-yellow-400: #a16207;
 }
 .admin-theme .okjt-dialog select { color-scheme: light; }
+/* The drop-down's arrow, dark: the field draws it pale for the dashboard. */
+.admin-theme .okjt-dialog select.appearance-none { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234B5563'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); }
 .admin-theme .okjt-dialog select option { background-color: #ffffff; color: var(--color-ink); }
