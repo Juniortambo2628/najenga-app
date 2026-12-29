@@ -26,13 +26,13 @@ function ReceiptDrop({ onFile, uploading }) {
     return (
         <div
             {...getRootProps()}
-            className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-10 text-center transition-colors fit:h-full ${isDragActive ? 'border-[#8B0000] bg-[#8B0000]/10' : 'border-white/20 hover:border-[#8B0000]/50 hover:bg-white/5'}`}
+            className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-10 text-center transition-colors fit:h-full ${isDragActive ? 'border-[#8B0000] bg-[#8B0000]/10' : 'border-contrast/20 hover:border-[#8B0000]/50 hover:bg-contrast/5'}`}
         >
             <input {...getInputProps()} aria-label="Receipt file" />
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/5">
-                <i aria-hidden="true" className={`fas ${uploading ? 'fa-spinner fa-spin' : 'fa-cloud-upload-alt'} text-2xl text-white/40`} />
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-contrast/5">
+                <i aria-hidden="true" className={`fas ${uploading ? 'fa-spinner fa-spin' : 'fa-cloud-upload-alt'} text-2xl text-ink/40`} />
             </span>
-            <p className="font-medium text-white">{uploading ? 'Uploading…' : isDragActive ? 'Drop the receipt here…' : 'Drag & drop a receipt, or click to choose one'}</p>
+            <p className="font-medium text-ink">{uploading ? 'Uploading…' : isDragActive ? 'Drop the receipt here…' : 'Drag & drop a receipt, or click to choose one'}</p>
             <p className="text-xs text-gray-400">JPG, PNG, WebP or PDF, up to 10MB</p>
         </div>
     );
@@ -106,7 +106,7 @@ export default function Show({ expense, can = {} }) {
                     icon: 'fa-file-invoice',
                     actions: can.update && receiptUrl && (
                         <div className="flex shrink-0 gap-2">
-                            <label className="cursor-pointer rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white transition hover:bg-white/10">
+                            <label className="cursor-pointer rounded-lg border border-contrast/10 bg-contrast/5 px-3 py-1.5 text-xs text-ink transition hover:bg-contrast/10">
                                 <i aria-hidden="true" className="fas fa-exchange-alt mr-1" />
                                 Replace
                                 <input
@@ -154,7 +154,7 @@ export default function Show({ expense, can = {} }) {
                     <div className="space-y-3 fit:h-full">
                         <ReceiptDrop onFile={(file) => upload.run(file)} uploading={upload.pending} />
                         {expense.project_id && (
-                            <button type="button" onClick={() => setChoosing(true)} className="text-sm text-[#DC143C] hover:text-white">
+                            <button type="button" onClick={() => setChoosing(true)} className="text-sm text-[#DC143C] hover:text-ink">
                                 <i aria-hidden="true" className="fas fa-folder-open mr-1.5" />Or use a file already uploaded
                             </button>
                         )}

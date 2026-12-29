@@ -35,9 +35,9 @@ function BarChart({ data, labelKey, valueKey, maxBars = 10 }) {
                 <div key={i}>
                     <div className="flex justify-between text-sm mb-1">
                         <span className="text-gray-400">{item[labelKey]}</span>
-                        <span className="text-white font-mono text-xs">{typeof item[valueKey] === 'number' && item[valueKey] > 100 ? formatCurrency(item[valueKey]) : item[valueKey]}</span>
+                        <span className="text-ink font-mono text-xs">{typeof item[valueKey] === 'number' && item[valueKey] > 100 ? formatCurrency(item[valueKey]) : item[valueKey]}</span>
                     </div>
-                    <div className="h-2 bg-white/[0.06] rounded-full overflow-hidden">
+                    <div className="h-2 bg-contrast/[0.06] rounded-full overflow-hidden">
                         <div
                             className="h-full bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)] rounded-full transition-all duration-700"
                             style={{ width: `${(item[valueKey] / maxVal) * 100}%` }}
@@ -77,7 +77,7 @@ function DonutChart({ data, labelKey, valueKey }) {
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
-                        <div className="text-white font-bold text-lg">{data.length}</div>
+                        <div className="text-ink font-bold text-lg">{data.length}</div>
                         <div className="text-gray-400 text-[11px] capitalize">items</div>
                     </div>
                 </div>
@@ -87,7 +87,7 @@ function DonutChart({ data, labelKey, valueKey }) {
                     <div key={i} className="flex items-center gap-2 text-sm">
                         <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }} />
                         <span className="min-w-0 text-gray-400 truncate">{item[labelKey]}</span>
-                        <span className="shrink-0 text-white font-mono text-xs ml-auto">{item[valueKey]}</span>
+                        <span className="shrink-0 text-ink font-mono text-xs ml-auto">{item[valueKey]}</span>
                     </div>
                 ))}
             </div>
@@ -106,7 +106,7 @@ function TrendChart({ data }) {
                 const h = Math.max((month.total / maxVal) * maxH, 4);
                 return (
                     <div key={i} className="min-w-0 flex-1 flex flex-col items-center justify-end group relative" style={{ height: maxH }}>
-                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-overlay text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition whitespace-nowrap z-10 pointer-events-none">
+                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-overlay text-ink text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition whitespace-nowrap z-10 pointer-events-none">
                             {formatCurrency(month.total)}
                         </div>
                         <div
@@ -125,12 +125,12 @@ function InsightCard({ insight }) {
     return (
         <div className={`border rounded-xl p-4 ${INSIGHT_COLORS[insight.severity] || INSIGHT_COLORS.info}`}>
             <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-contrast/5 flex items-center justify-center flex-shrink-0">
                     <i aria-hidden="true" className={`fas ${insight.icon} text-sm ${insight.severity === 'warning' ? 'text-yellow-400' : insight.severity === 'success' ? 'text-green-400' : 'text-blue-400'}`}></i>
                 </div>
                 <div className="min-w-0">
                     <h3 className="text-gray-400 text-xs capitalize mb-0.5">{insight.title}</h3>
-                    <p className="text-white font-bold">{insight.value}</p>
+                    <p className="text-ink font-bold">{insight.value}</p>
                     <p className="text-gray-400 text-xs mt-0.5 truncate">{insight.detail}</p>
                 </div>
             </div>
@@ -144,14 +144,14 @@ function ProjectBudgetBar({ project }) {
     const isWarning = project.budget_used_percentage > 80;
 
     return (
-        <div className="bg-surface-panel/90 border border-white/[0.08] rounded-xl p-4 hover:border-white/20 transition">
+        <div className="bg-surface-panel/90 border border-contrast/[0.08] rounded-xl p-4 hover:border-contrast/20 transition">
             <div className="flex justify-between items-center mb-2">
-                <h3 className="text-white font-medium text-sm truncate">{project.name}</h3>
+                <h3 className="text-ink font-medium text-sm truncate">{project.name}</h3>
                 <span className={`text-xs font-bold ${isOver ? 'text-red-400' : isWarning ? 'text-yellow-400' : 'text-green-400'}`}>
                     {project.budget_used_percentage}%
                 </span>
             </div>
-            <div className="h-2 bg-white/[0.06] rounded-full overflow-hidden mb-2">
+            <div className="h-2 bg-contrast/[0.06] rounded-full overflow-hidden mb-2">
                 <div
                     className={`h-full rounded-full transition-all duration-700 ${isOver ? 'bg-red-500' : isWarning ? 'bg-yellow-500' : 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)]'}`}
                     style={{ width: `${pct}%` }}
@@ -174,7 +174,7 @@ function ProjectBudgetBar({ project }) {
 function Chart({ title, empty, children }) {
     return (
         <section>
-            <h3 className="mb-4 text-base font-semibold text-white">{title}</h3>
+            <h3 className="mb-4 text-base font-semibold text-ink">{title}</h3>
             {empty ? <p className="py-6 text-center text-sm text-gray-400">{empty}</p> : children}
         </section>
     );

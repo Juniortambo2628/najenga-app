@@ -62,7 +62,7 @@ export default function LinkWhatsAppForm({ whatsapp = {} }) {
     return (
         <div>
             <header className="mb-6">
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                <h2 className="text-lg font-bold text-ink flex items-center gap-2">
                     <i aria-hidden="true" className="fab fa-whatsapp text-green-400"></i>
                     WhatsApp Number
                 </h2>
@@ -74,7 +74,7 @@ export default function LinkWhatsAppForm({ whatsapp = {} }) {
             {stage === 'linked' && (
                 <div className="p-4 bg-green-500/10 border border-green-500/20 rounded-xl flex items-center justify-between">
                     <div>
-                        <p className="text-white font-medium text-sm">
+                        <p className="text-ink font-medium text-sm">
                             Linked: <span className="font-mono">+{wa_id}</span>
                         </p>
                         <p className="text-gray-400 text-xs mt-1">
@@ -104,7 +104,7 @@ export default function LinkWhatsAppForm({ whatsapp = {} }) {
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="+2547XXXXXXXX"
                             required
-                            className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-white/30"
+                            className="flex-1 bg-contrast/5 border border-contrast/10 rounded-lg px-3 py-2 text-ink placeholder-gray-400 focus:outline-none focus:border-contrast/30"
                         />
                         <button
                             type="submit"
@@ -127,7 +127,7 @@ export default function LinkWhatsAppForm({ whatsapp = {} }) {
                                 onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
                                 placeholder="6-digit code"
                                 required
-                                className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-400 tracking-widest text-center font-mono focus:outline-none focus:border-white/30"
+                                className="flex-1 bg-contrast/5 border border-contrast/10 rounded-lg px-3 py-2 text-ink placeholder-gray-400 tracking-widest text-center font-mono focus:outline-none focus:border-contrast/30"
                             />
                             <button
                                 type="submit"
@@ -141,7 +141,7 @@ export default function LinkWhatsAppForm({ whatsapp = {} }) {
 
                     {stage === 'sent' && maskedPhone && (
                         <p className="text-xs text-gray-400">
-                            We sent a 6-digit code to <span className="text-white font-mono">{maskedPhone}</span>. It expires in 10 minutes.
+                            We sent a 6-digit code to <span className="text-ink font-mono">{maskedPhone}</span>. It expires in 10 minutes.
                         </p>
                     )}
                 </div>

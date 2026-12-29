@@ -245,7 +245,7 @@ export default function Photos({ photos = [], projects = [] }) {
 
                 {/* Timeline Grouping Options */}
                 {viewMode === 'timeline' && (
-                    <div className="flex bg-black/50 border border-white/10 rounded-xl p-1 mb-6 w-fit animate-in fade-in slide-in-from-left-2">
+                    <div className="flex bg-black/50 border border-contrast/10 rounded-xl p-1 mb-6 w-fit animate-in fade-in slide-in-from-left-2">
                         {['day', 'week', 'month', 'year'].map(g => (
                             <button 
                                 key={g}
@@ -335,16 +335,16 @@ export default function Photos({ photos = [], projects = [] }) {
             >
                 <div className="flex flex-col lg:flex-row h-full overflow-hidden">
                     {/* Image Area */}
-                    <div className="flex-1 bg-black/20 flex flex-col items-center justify-center relative overflow-hidden">
+                    <div className="flex-1 bg-contrast/5 flex flex-col items-center justify-center relative overflow-hidden">
                         {previewPhoto && (
                             <ImageAnnotator resource={previewPhoto} type="photo" />
                         )}
                     </div>
  
                     {/* Sidebar Area */}
-                    <div className="w-full lg:w-96 bg-black/40 border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col h-1/2 lg:h-full overflow-hidden">
-                        <div className="p-6 border-b border-white/10 shrink-0">
-                            <h3 className="text-lg font-bold text-white mb-4">Details</h3>
+                    <div className="w-full lg:w-96 flex flex-col h-1/2 lg:h-full overflow-hidden">
+                        <div className="p-6 shrink-0">
+                            <h3 className="text-lg font-bold text-ink mb-4">Details</h3>
                             
                             {/* Editable Fields */}
                             <div className="space-y-4">
@@ -358,7 +358,7 @@ export default function Photos({ photos = [], projects = [] }) {
                                             setPreviewPhoto(prev => ({...prev, title: newTitle}));
                                         }}
                                         onBlur={() => updatePhoto.run(previewPhoto.id, { title: previewPhoto.title })}
-                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:border-[#8B0000]"
+                                        className="w-full bg-contrast/5 border border-contrast/10 rounded-lg px-3 py-2 text-ink text-sm focus:border-[#8B0000]"
                                     />
                                 </div>
                                 
@@ -372,7 +372,7 @@ export default function Photos({ photos = [], projects = [] }) {
                                             onChange={(e) => setPreviewPhoto(prev => ({...prev, location: e.target.value}))}
                                             onBlur={() => updatePhoto.run(previewPhoto.id, { location: previewPhoto.location })}
                                             placeholder="Add location..."
-                                            className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-3 py-2 text-white text-sm focus:border-[#8B0000]"
+                                            className="w-full bg-contrast/5 border border-contrast/10 rounded-lg pl-8 pr-3 py-2 text-ink text-sm focus:border-[#8B0000]"
                                         />
                                     </div>
                                 </div>

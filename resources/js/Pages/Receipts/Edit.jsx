@@ -74,14 +74,14 @@ export default function Edit({ receipt }) {
                     id="needs_verification"
                     checked={data.needs_verification}
                     onChange={(e) => setData('needs_verification', e.target.checked)}
-                    className="rounded border-white/20 bg-white/5 text-[#8B0000] focus:ring-[#8B0000]"
+                    className="rounded border-contrast/20 bg-contrast/5 text-[#8B0000] focus:ring-[#8B0000]"
                 />
                 <label htmlFor="needs_verification" className="text-sm text-gray-300">
                     Needs manual verification
                 </label>
             </div>
 
-            <div className="border-t border-white/10 pt-4 mt-4">
+            <div className="border-t border-contrast/10 pt-4 mt-4">
                 <h3 className="text-sm font-medium text-gray-400 mb-2">Receipt Details</h3>
                 <dl className="grid grid-cols-2 gap-3 text-sm">
                     <dt className="text-gray-400">Expense:</dt>

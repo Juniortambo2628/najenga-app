@@ -31,7 +31,7 @@ export default function UpdateProfileInformation({
     return (
         <section className={className}>
             <header className="mb-6">
-                <h2 className="text-lg font-bold text-white">Profile Information</h2>
+                <h2 className="text-lg font-bold text-ink">Profile Information</h2>
                 <p className="text-sm text-gray-400 mt-1">Update your account's profile information and email address.</p>
             </header>
 

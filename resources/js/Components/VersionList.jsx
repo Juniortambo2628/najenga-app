@@ -30,7 +30,7 @@ function Change({ change }) {
 }
 
 const restoreButton =
-    'inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2 py-1 text-xs text-gray-300 transition hover:bg-white/5 hover:text-white disabled:opacity-50';
+    'inline-flex items-center gap-1.5 rounded-lg border border-contrast/10 px-2 py-1 text-xs text-gray-300 transition hover:bg-contrast/5 hover:text-ink disabled:opacity-50';
 
 function Version({ version, showType, canRestore, onRestore, restoring }) {
     const who = version.user?.name || 'Someone';
@@ -42,9 +42,9 @@ function Version({ version, showType, canRestore, onRestore, restoring }) {
             </span>
             <div className="min-w-0 flex-1 space-y-1">
                 <p className="text-sm leading-snug text-gray-300">
-                    <span className="font-medium text-white">{who}</span> {EVENT_WORDS[version.event] || version.event}{' '}
+                    <span className="font-medium text-ink">{who}</span> {EVENT_WORDS[version.event] || version.event}{' '}
                     {showType && <span>{TYPE_WORDS[version.type] || version.type} </span>}
-                    <span className="font-medium text-white">{version.label || `#${version.record_id}`}</span>
+                    <span className="font-medium text-ink">{version.label || `#${version.record_id}`}</span>
                 </p>
                 <p className="text-[11px] text-gray-400">
                     <time dateTime={version.at} title={format(when, 'd MMM yyyy, HH:mm')}>{formatDistanceToNow(when, { addSuffix: true })}</time>
@@ -92,11 +92,11 @@ export default function VersionList({ versions, showType = true, canRestore = ()
                 return (
                     <li key={version.id}>
                         {header && (
-                            <h3 className="sticky top-0 z-10 bg-surface-overlay/95 pb-1 pt-3 text-[11px] font-bold capitalize text-gray-400 backdrop-blur">
+                            <h3 className="sticky top-0 z-10 bg-surface pb-1 pt-3 text-[11px] font-bold capitalize text-gray-400">
                                 {header}
                             </h3>
                         )}
-                        <ul className="divide-y divide-white/5">
+                        <ul className="divide-y divide-contrast/5">
                             <Version
                                 version={version}
                                 showType={showType}

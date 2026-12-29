@@ -82,6 +82,8 @@ export default {
         },
       },
     },
+    // Dialogs are white in both (kit 0.56); their quietest words a little darker, to read on it (5.5:1).
+    dialog: { colors: { muted: '#74665C' } },
     // The dashboard is dark: the values its Tailwind 3 pages wrote by hand
     // (#0b0c0d page, #141516 panels, white text at falling strengths, the
     // brand reds), as the kit's tokens.

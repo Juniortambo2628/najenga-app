@@ -45,21 +45,21 @@ function TimelineItem({ item, isSelected, onToggle }) {
         <div className="relative flex gap-3 sm:gap-6">
             <div className="flex flex-col items-center">
                 <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 z-10 bg-gradient-to-r ${config.color}`}>
-                    <i aria-hidden="true" className={`fas ${config.icon} text-white`}></i>
+                    <i aria-hidden="true" className={`fas ${config.icon} text-ink`}></i>
                 </div>
             </div>
 
-            <div className="min-w-0 flex-1 bg-surface-panel/90 border border-white/[0.08] rounded-2xl p-4 sm:p-6 hover:border-white/20 transition">
+            <div className="min-w-0 flex-1 bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-4 sm:p-6 hover:border-contrast/20 transition">
                 <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
                     <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
                         {item.type === 'milestone' ? (
-                            <Link href={`/timeline/${item.id}`} className="break-words text-xl font-semibold text-white hover:text-red-400 transition">
+                            <Link href={`/timeline/${item.id}`} className="break-words text-xl font-semibold text-ink hover:text-red-400 transition">
                                 {item.title}
                             </Link>
                         ) : (
-                            <h3 className="break-words text-xl font-semibold text-white">{titleCase(item.title)}</h3>
+                            <h3 className="break-words text-xl font-semibold text-ink">{titleCase(item.title)}</h3>
                         )}
-                        <span className={`text-[11px] capitalize font-bold px-2 py-0.5 rounded-full bg-white/5 ${config.textColor}`}>
+                        <span className={`text-[11px] capitalize font-bold px-2 py-0.5 rounded-full bg-contrast/5 ${config.textColor}`}>
                             {item.type}
                         </span>
                     </div>
@@ -71,7 +71,7 @@ function TimelineItem({ item, isSelected, onToggle }) {
                                 checked={isSelected}
                                 onChange={() => onToggle(item.id, true)}
                                 aria-label={`Select ${item.title}`}
-                                className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                                className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                             />
                         )}
                     </div>
@@ -100,14 +100,14 @@ function TimelineItem({ item, isSelected, onToggle }) {
                             <span className={`font-mono font-medium ${config.textColor}`}>
                                 {formatCurrency(item.amount)}
                             </span>
-                            {item.category && <span className="bg-white/10 px-2 py-0.5 rounded text-xs">{item.category}</span>}
+                            {item.category && <span className="bg-contrast/10 px-2 py-0.5 rounded text-xs">{item.category}</span>}
                         </>
                     )}
                     {item.type === 'photo' && item.location && (
                         <span><i aria-hidden="true" className="fas fa-map-marker-alt mr-2"></i>{item.location}</span>
                     )}
                     {item.type === 'document' && item.document_type && (
-                        <span className="bg-white/10 px-2 py-0.5 rounded text-xs">{item.document_type}</span>
+                        <span className="bg-contrast/10 px-2 py-0.5 rounded text-xs">{item.document_type}</span>
                     )}
                 </div>
             </div>
@@ -318,17 +318,17 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                     ) : (
                         <div className="space-y-3">
                             {currentItems.map((expense) => (
-                                <div key={expense.id} className="bg-surface-panel/90 border border-white/[0.08] rounded-2xl p-5 flex items-center justify-between hover:border-yellow-500/30 transition">
+                                <div key={expense.id} className="bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-5 flex items-center justify-between hover:border-yellow-500/30 transition">
                                     <div className="flex items-center gap-4">
                                         <div className="w-10 h-10 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center">
-                                            <i aria-hidden="true" className="fas fa-receipt text-white text-sm"></i>
+                                            <i aria-hidden="true" className="fas fa-receipt text-ink text-sm"></i>
                                         </div>
                                         <div>
-                                            <h3 className="text-white font-medium">{titleCase(expense.title)}</h3>
+                                            <h3 className="text-ink font-medium">{titleCase(expense.title)}</h3>
                                             <div className="flex items-center gap-3 text-sm text-gray-400">
                                                 <span>{expense.date}</span>
                                                 <span>{expense.project_name}</span>
-                                                {expense.category && <span className="bg-white/10 px-2 py-0.5 rounded text-xs">{expense.category}</span>}
+                                                {expense.category && <span className="bg-contrast/10 px-2 py-0.5 rounded text-xs">{expense.category}</span>}
                                             </div>
                                         </div>
                                     </div>
@@ -346,8 +346,8 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                     ) : (
                         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                             {currentItems.map((photo) => (
-                                <div key={photo.id} className="bg-surface-panel/90 border border-white/[0.08] rounded-2xl overflow-hidden hover:border-cyan-500/30 transition group">
-                                    <div className="aspect-square bg-white/5 flex items-center justify-center overflow-hidden">
+                                <div key={photo.id} className="bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl overflow-hidden hover:border-cyan-500/30 transition group">
+                                    <div className="aspect-square bg-contrast/5 flex items-center justify-center overflow-hidden">
                                         {photo.file_path ? (
                                             <img loading="lazy" decoding="async" 
                                                 src={`/storage/${photo.file_path.split('/').map((s) => encodeURIComponent(s)).join('/')}`}
@@ -359,7 +359,7 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                                         )}
                                     </div>
                                     <div className="p-3">
-                                        <h3 className="text-white text-sm font-medium truncate">{photo.title}</h3>
+                                        <h3 className="text-ink text-sm font-medium truncate">{photo.title}</h3>
                                         <div className="flex items-center justify-between mt-1">
                                             <span className="text-gray-400 text-xs">{photo.date}</span>
                                             {photo.project_name && <span className="text-gray-400 text-[10px] truncate max-w-[100px]">{photo.project_name}</span>}
@@ -376,17 +376,17 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                     ) : (
                         <div className="space-y-3">
                             {currentItems.map((doc) => (
-                                <div key={doc.id} className="bg-surface-panel/90 border border-white/[0.08] rounded-2xl p-5 flex items-center justify-between hover:border-purple-500/30 transition">
+                                <div key={doc.id} className="bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-5 flex items-center justify-between hover:border-purple-500/30 transition">
                                     <div className="flex items-center gap-4">
                                         <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
-                                            <i aria-hidden="true" className="fas fa-file-alt text-white text-sm"></i>
+                                            <i aria-hidden="true" className="fas fa-file-alt text-ink text-sm"></i>
                                         </div>
                                         <div>
-                                            <h3 className="text-white font-medium">{doc.title}</h3>
+                                            <h3 className="text-ink font-medium">{doc.title}</h3>
                                             <div className="flex items-center gap-3 text-sm text-gray-400">
                                                 <span>{doc.date}</span>
                                                 <span>{doc.project_name}</span>
-                                                {doc.document_type && <span className="bg-white/10 px-2 py-0.5 rounded text-xs">{doc.document_type}</span>}
+                                                {doc.document_type && <span className="bg-contrast/10 px-2 py-0.5 rounded text-xs">{doc.document_type}</span>}
                                             </div>
                                         </div>
                                     </div>
@@ -396,7 +396,7 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                                                 href={`/storage/${doc.file_path.split('/').map((s) => encodeURIComponent(s)).join('/')}`}
                                                 download
                                                 aria-label={`Download ${doc.title || 'document'}`}
-                                                className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition"
+                                                className="p-2 text-gray-400 hover:text-ink hover:bg-contrast/10 rounded-lg transition"
                                             >
                                                 <i aria-hidden="true" className="fas fa-download"></i>
                                             </a>
@@ -438,7 +438,7 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                             value={data.description}
                             onChange={(e) => setData('description', e.target.value)}
                             rows={3}
-                            className="mt-1 block w-full px-4 py-2.5 bg-white/[0.06] border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[rgb(139,0,0)] focus:border-transparent resize-none"
+                            className="mt-1 block w-full px-4 py-2.5 bg-contrast/[0.06] border border-contrast/10 rounded-xl text-ink placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[rgb(139,0,0)] focus:border-transparent resize-none"
                             placeholder="Describe this milestone"
                         />
                         <InputError id="timeline-description-error" message={errors.description} className="mt-1" />

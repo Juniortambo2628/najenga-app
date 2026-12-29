@@ -16,7 +16,7 @@ export function NavbarTitle({ heading, hero }) {
   // The page's hero is the kit's: it shows its own compact title.
   if (hero?.kit) return null;
   if (!hero) {
-    return <span className="text-white font-semibold hidden md:block truncate">{heading}</span>;
+    return <span className="text-ink font-semibold hidden md:block truncate">{heading}</span>;
   }
   return (
     <AnimatePresence initial={false}>
@@ -32,15 +32,15 @@ export function NavbarTitle({ heading, hero }) {
           <div className="min-w-0 leading-tight">
             {hero.parent && (
               <p className="hidden sm:block text-[11px] text-gray-400 truncate">
-                {hero.parent.href ? <Link href={hero.parent.href} className="hover:text-white transition">{hero.parent.label}</Link> : hero.parent.label}
+                {hero.parent.href ? <Link href={hero.parent.href} className="hover:text-ink transition">{hero.parent.label}</Link> : hero.parent.label}
               </p>
             )}
-            <p className="text-white font-semibold truncate">{heading}</p>
+            <p className="text-ink font-semibold truncate">{heading}</p>
           </div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="hidden md:inline text-xs text-gray-400 hover:text-white whitespace-nowrap transition"
+            className="hidden md:inline text-xs text-gray-400 hover:text-ink whitespace-nowrap transition"
             title="Back to top"
           >
             <i aria-hidden="true" className="fas fa-arrow-up mr-1"></i>Top

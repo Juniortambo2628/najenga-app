@@ -24,7 +24,7 @@ const LEGEND = ['done', 'partial', 'started', 'unchecked', 'none'];
 export function PlanLegend() {
     const tones = { done: roomTone({ counts: { checkpoints: 1, checkpoints_signed: 1 } }), partial: roomTone({ counts: { checkpoints: 2, checkpoints_signed: 1 } }), started: roomTone({ counts: { checkpoints: 1, checkpoints_signed: 0 } }), unchecked: roomTone({ counts: {} }), none: roomTone(null) };
     return (
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/60">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/60">
             {LEGEND.map((key) => (
                 <li key={key} className="flex items-center gap-1.5">
                     <span aria-hidden="true" className="inline-block h-3 w-3 rounded-sm border" style={{ background: tones[key].fill, borderColor: tones[key].stroke }} />

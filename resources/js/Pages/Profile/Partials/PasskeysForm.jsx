@@ -56,13 +56,13 @@ export default function PasskeysForm({ passkeys = [] }) {
 
     return (
         <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-contrast/5 border border-contrast/10 rounded-xl">
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
                         <i aria-hidden="true" className="fas fa-fingerprint text-purple-400"></i>
                     </div>
                     <div>
-                        <p className="text-white font-medium text-sm">Passkeys</p>
+                        <p className="text-ink font-medium text-sm">Passkeys</p>
                         <p className="text-gray-400 text-xs">Use biometrics or security keys to sign in</p>
                     </div>
                 </div>
@@ -71,7 +71,7 @@ export default function PasskeysForm({ passkeys = [] }) {
                         Add passkey
                     </Button>
                 ) : (
-                    <span className="px-3 py-1 rounded-lg bg-white/5 text-gray-400 text-xs font-medium border border-white/10">
+                    <span className="px-3 py-1 rounded-lg bg-contrast/5 text-gray-400 text-xs font-medium border border-contrast/10">
                         Browser doesn't support
                     </span>
                 )}
@@ -80,7 +80,7 @@ export default function PasskeysForm({ passkeys = [] }) {
             {adding && (
                 <form
                     onSubmit={addPasskey}
-                    className="p-4 bg-white/5 border border-purple-500/20 rounded-xl space-y-3"
+                    className="p-4 bg-contrast/5 border border-purple-500/20 rounded-xl space-y-3"
                 >
                     <div>
                         <InputLabel htmlFor="passkey-name" value="Name this passkey" />
@@ -103,7 +103,7 @@ export default function PasskeysForm({ passkeys = [] }) {
                         <Button type="submit" disabled={busy}>
                             {busy ? 'Waiting for browser…' : 'Create'}
                         </Button>
-                        <button type="button" onClick={cancel} className="text-xs text-gray-400 hover:text-white underline">
+                        <button type="button" onClick={cancel} className="text-xs text-gray-400 hover:text-ink underline">
                             Cancel
                         </button>
                     </div>
@@ -111,12 +111,12 @@ export default function PasskeysForm({ passkeys = [] }) {
             )}
 
             {passkeys.length > 0 && (
-                <div className="p-4 bg-black/40 border border-white/10 rounded-xl">
-                    <ul className="divide-y divide-white/10">
+                <div className="p-4 bg-black/40 border border-contrast/10 rounded-xl">
+                    <ul className="divide-y divide-contrast/10">
                         {passkeys.map((p) => (
                             <li key={p.id} className="py-3 flex items-center justify-between gap-3">
                                 <div className="min-w-0">
-                                    <p className="text-white text-sm font-medium truncate">{p.name}</p>
+                                    <p className="text-ink text-sm font-medium truncate">{p.name}</p>
                                     <p className="text-xs text-gray-400">
                                         Added {relativeDate(p.created_at)} · Last used {relativeDate(p.last_used_at)}
                                     </p>

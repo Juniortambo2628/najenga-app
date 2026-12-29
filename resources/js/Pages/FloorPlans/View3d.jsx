@@ -15,13 +15,13 @@ const hex = (n) => `#${n.toString(16).padStart(6, '0')}`;
 function ZoneProgress({ zone, progress, rooms, selected, onSelect }) {
     const percent = progress === null ? null : Math.round(progress * 100);
     return (
-        <div className={`rounded-xl p-3 transition ${selected ? 'bg-white/10' : 'bg-white/5 hover:bg-white/10'}`}>
+        <div className={`rounded-xl p-3 transition ${selected ? 'bg-contrast/10' : 'bg-contrast/5 hover:bg-contrast/10'}`}>
             <div className="mb-1.5 flex items-baseline justify-between gap-2 text-xs">
-                <button type="button" onClick={onSelect} aria-pressed={selected} className="flex min-w-0 items-center gap-2 rounded text-left text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60">
+                <button type="button" onClick={onSelect} aria-pressed={selected} className="flex min-w-0 items-center gap-2 rounded text-left text-sm font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60">
                     <span aria-hidden="true" className="inline-block h-3 w-3 shrink-0 rounded-sm" style={{ background: hex(progressColour(progress)) }} />
                     <span className="truncate">{zone.name}</span>
                 </button>
-                <span className="shrink-0 text-white/50">{percent === null ? 'Nothing to measure' : `${percent}%`}</span>
+                <span className="shrink-0 text-ink/50">{percent === null ? 'Nothing to measure' : `${percent}%`}</span>
             </div>
             {percent !== null && (
                 <div
@@ -30,12 +30,12 @@ function ZoneProgress({ zone, progress, rooms, selected, onSelect }) {
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-valuenow={percent}
-                    className="h-2 overflow-hidden rounded-full bg-white/10"
+                    className="h-2 overflow-hidden rounded-full bg-contrast/10"
                 >
                     <div className="h-full rounded-full" style={{ width: `${percent}%`, background: hex(progressColour(progress)) }} />
                 </div>
             )}
-            {rooms.length > 0 && <p className="mt-1.5 truncate text-xs text-white/45">{rooms.join(', ')}</p>}
+            {rooms.length > 0 && <p className="mt-1.5 truncate text-xs text-ink/45">{rooms.join(', ')}</p>}
         </div>
     );
 }
@@ -116,7 +116,7 @@ export default function FloorPlanView3d({ plan, floors = [], zones = [], range }
                     content: (
                         <div className="space-y-2">
                             {zoneRows.length === 0 && (
-                                <p className="text-sm text-white/50">No room on this plan is in a zone yet. Put the rooms in zones on the plan to see them rise.</p>
+                                <p className="text-sm text-ink/50">No room on this plan is in a zone yet. Put the rooms in zones on the plan to see them rise.</p>
                             )}
                             {zoneRows.map((row) => (
                                 <ZoneProgress
@@ -145,7 +145,7 @@ export default function FloorPlanView3d({ plan, floors = [], zones = [], range }
                                     type="button"
                                     onClick={() => { setStacked(m.value); setSelectedKey(null); }}
                                     aria-pressed={stacked === m.value}
-                                    className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm transition ${stacked === m.value ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'}`}
+                                    className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm transition ${stacked === m.value ? 'bg-contrast/10 text-ink' : 'text-gray-400 hover:bg-contrast/5 hover:text-gray-200'}`}
                                 >
                                     <i aria-hidden="true" className={`fas ${m.icon} text-xs`} />{m.label}
                                 </button>
@@ -159,14 +159,14 @@ export default function FloorPlanView3d({ plan, floors = [], zones = [], range }
                                 <PlanScene plan={plan} floors={shownFloors} zones={zones} date={date} selectedKey={selectedKey} onPick={pick} />
                             </div>
                         </Suspense>
-                        <p aria-hidden="true" className="pointer-events-none absolute bottom-2 left-3 text-[11px] text-white/50">Drag to turn, scroll or pinch to zoom, click a room to pick it</p>
+                        <p aria-hidden="true" className="pointer-events-none absolute bottom-2 left-3 text-[11px] text-ink/50">Drag to turn, scroll or pinch to zoom, click a room to pick it</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
                         <Button type="button" onClick={play} aria-pressed={playing}>
                             <i aria-hidden="true" className={`fas ${playing ? 'fa-pause' : 'fa-play'} mr-2`} />{playing ? 'Pause' : 'Play'}
                         </Button>
                         <label htmlFor="plan-3d-date" className="sr-only">Date</label>
-                        <span aria-hidden="true" className="w-24 shrink-0 text-sm text-white/70">{formatDate(date)}</span>
+                        <span aria-hidden="true" className="w-24 shrink-0 text-sm text-ink/70">{formatDate(date)}</span>
                         <input
                             id="plan-3d-date"
                             type="range"

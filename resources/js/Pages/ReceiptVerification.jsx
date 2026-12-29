@@ -131,17 +131,17 @@ function SuggestedToDos({ suggestions, onAdd, onDismiss, isPending }) {
                     <li key={s.id} className="flex items-start gap-3 rounded-lg bg-black/30 p-2.5">
                         <i aria-hidden="true" className={`fas ${SUGGESTION_ICONS[s.kind] || 'fa-list-check'} text-amber-300 mt-0.5`}></i>
                         <div className="min-w-0 flex-1">
-                            <p className="text-sm text-white">{s.title}</p>
+                            <p className="text-sm text-ink">{s.title}</p>
                             {s.due_on && <p className="text-xs text-gray-400">{formatDate(s.due_on)}{s.due_time ? ` · ${s.due_time.slice(0, 5)}` : ''}</p>}
                         </div>
                         {s.settled ? (
                             <span className="text-xs text-gray-400">{s.settled === 'add' ? 'Added' : 'Dismissed'}</span>
                         ) : (
                             <div className="flex gap-1">
-                                <button type="button" onClick={() => onAdd(s)} disabled={isPending(s.id)} className="rounded-lg px-2 py-1 text-xs font-medium text-white bg-white/10 hover:bg-white/20 transition disabled:opacity-50">
+                                <button type="button" onClick={() => onAdd(s)} disabled={isPending(s.id)} className="rounded-lg px-2 py-1 text-xs font-medium text-ink bg-contrast/10 hover:bg-contrast/20 transition disabled:opacity-50">
                                     {s.as_event && s.due_on ? 'Add to calendar' : 'Add'}
                                 </button>
-                                <button type="button" onClick={() => onDismiss(s)} disabled={isPending(s.id)} aria-label={`Dismiss "${s.title}"`} className="rounded-lg px-2 py-1 text-xs text-gray-400 hover:text-white hover:bg-white/10 transition disabled:opacity-50">
+                                <button type="button" onClick={() => onDismiss(s)} disabled={isPending(s.id)} aria-label={`Dismiss "${s.title}"`} className="rounded-lg px-2 py-1 text-xs text-gray-400 hover:text-ink hover:bg-contrast/10 transition disabled:opacity-50">
                                     <i aria-hidden="true" className="fas fa-times"></i>
                                 </button>
                             </div>
@@ -581,7 +581,7 @@ export default function ReceiptVerification({ projects = [] }) {
                     {/* Left: Upload + Queue */}
                     <div className="space-y-4">
                         {/* Upload Zone */}
-                        <div className="bg-black/50 border border-white/10 rounded-2xl p-6 backdrop-blur-sm min-h-[200px] flex flex-col items-center justify-center relative overflow-hidden focus-within:ring-2 focus-within:ring-rose-400">
+                        <div className="bg-black/50 border border-contrast/10 rounded-2xl p-6 backdrop-blur-sm min-h-[200px] flex flex-col items-center justify-center relative overflow-hidden focus-within:ring-2 focus-within:ring-rose-400">
                             <div className="text-center text-gray-400">
                                 <i aria-hidden="true" className="fas fa-cloud-upload-alt text-5xl mb-3 text-gray-400"></i>
                                 <p className="text-sm">Click or drag to upload receipts</p>
@@ -597,11 +597,11 @@ export default function ReceiptVerification({ projects = [] }) {
                             />
                         </div>
                         {defaultProjectId ? (
-                            <button type="button" onClick={() => setChoosingUploaded(true)} className="text-sm text-[#DC143C] hover:text-white">
+                            <button type="button" onClick={() => setChoosingUploaded(true)} className="text-sm text-[#DC143C] hover:text-ink">
                                 <i aria-hidden="true" className="fas fa-folder-open mr-1.5" />Or use files already uploaded
                             </button>
                         ) : (
-                            <p className="text-xs text-white/50">To use files already uploaded, pick the project in the switcher: the files come from it.</p>
+                            <p className="text-xs text-ink/50">To use files already uploaded, pick the project in the switcher: the files come from it.</p>
                         )}
                         {defaultProjectId && (
                             <UploadedFilePicker
@@ -650,12 +650,12 @@ export default function ReceiptVerification({ projects = [] }) {
                                     onClick={() => entry.status !== 'pending' && selectEntry(idx)}
                                     className={`p-3 rounded-xl border cursor-pointer transition text-sm flex items-center gap-3 ${
                                         currentIndex === idx
-                                            ? 'bg-white/10 border-white/20'
-                                            : 'bg-black/30 border-white/5 hover:bg-white/5'
+                                            ? 'bg-contrast/10 border-contrast/20'
+                                            : 'bg-black/30 border-contrast/5 hover:bg-contrast/5'
                                     }`}
                                 >
                                     {entryIsPdf(entry) ? (
-                                        <span aria-hidden="true" className="w-10 h-10 rounded bg-white/5 flex items-center justify-center flex-shrink-0">
+                                        <span aria-hidden="true" className="w-10 h-10 rounded bg-contrast/5 flex items-center justify-center flex-shrink-0">
                                             <i className="fas fa-file-pdf text-gray-400"></i>
                                         </span>
                                     ) : (
@@ -667,7 +667,7 @@ export default function ReceiptVerification({ projects = [] }) {
                                         aria-current={currentIndex === idx ? 'true' : undefined}
                                         className="flex-1 min-w-0 text-left disabled:cursor-default"
                                     >
-                                        <span className="block text-white truncate text-xs">{entryName(entry)}{entry.uploaded && <span className="text-white/45"> (already uploaded)</span>}</span>
+                                        <span className="block text-ink truncate text-xs">{entryName(entry)}{entry.uploaded && <span className="text-ink/45"> (already uploaded)</span>}</span>
                                         <span className={`block text-xs ${
                                             entry.status === 'saved' || entry.status === 'filed' ? 'text-green-400' :
                                             entry.status === 'ready' ? 'text-blue-400' :
@@ -701,7 +701,7 @@ export default function ReceiptVerification({ projects = [] }) {
                     <div className="space-y-4">
                         {currentIndex >= 0 && queue[currentIndex] ? (
                             <>
-                                <div className="bg-black/50 border border-white/10 rounded-2xl p-4 backdrop-blur-sm">
+                                <div className="bg-black/50 border border-contrast/10 rounded-2xl p-4 backdrop-blur-sm">
                                     {entryIsPdf(queue[currentIndex]) ? (
                                         <iframe src={queue[currentIndex].preview} className="w-full h-[400px] rounded-lg" title="Receipt PDF" />
                                     ) : (
@@ -746,7 +746,7 @@ export default function ReceiptVerification({ projects = [] }) {
                                 )}
                             </>
                         ) : (
-                            <div className="bg-black/50 border border-white/10 rounded-2xl p-8 backdrop-blur-sm flex items-center justify-center min-h-[400px]">
+                            <div className="bg-black/50 border border-contrast/10 rounded-2xl p-8 backdrop-blur-sm flex items-center justify-center min-h-[400px]">
                                 <div className="text-center text-gray-400">
                                     <i aria-hidden="true" className="fas fa-image text-4xl mb-3"></i>
                                     <p>Select a receipt to preview</p>
@@ -756,8 +756,8 @@ export default function ReceiptVerification({ projects = [] }) {
                     </div>
 
                     {/* Right: Edit Form */}
-                    <div className="bg-black/40 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                        <h2 className="text-lg font-bold text-white mb-4 border-b border-white/10 pb-3">Extracted Details</h2>
+                    <div className="bg-black/40 border border-contrast/10 rounded-2xl p-6 backdrop-blur-sm">
+                        <h2 className="text-lg font-bold text-ink mb-4 border-b border-contrast/10 pb-3">Extracted Details</h2>
 
                         {currentIndex < 0 || !queue[currentIndex] || queue[currentIndex].status === 'pending' ? (
                             <div className="text-center text-gray-400 py-8">
@@ -791,7 +791,7 @@ export default function ReceiptVerification({ projects = [] }) {
                                         {current.formData?.reference_number} ({money(current.formData?.amount)}) is also in {current.duplicateOf}, so it won't be saved twice.
                                     </p>
                                 </div>
-                                <div className="flex justify-end pt-3 border-t border-white/10">
+                                <div className="flex justify-end pt-3 border-t border-contrast/10">
                                     <Button variant="secondary" type="button" onClick={() => keepDuplicate(current)}>
                                         Save it as well
                                     </Button>
@@ -822,13 +822,13 @@ export default function ReceiptVerification({ projects = [] }) {
                                     ].filter(([, value]) => value).map(([label, value]) => (
                                         <div key={label}>
                                             <dt className="text-xs text-gray-400">{label}</dt>
-                                            <dd className="text-white break-words">{value}</dd>
+                                            <dd className="text-ink break-words">{value}</dd>
                                         </div>
                                     ))}
                                 </dl>
 
                                 {current.document.items?.length > 0 && (
-                                    <ul className="text-xs text-gray-400 space-y-1 border-t border-white/10 pt-2">
+                                    <ul className="text-xs text-gray-400 space-y-1 border-t border-contrast/10 pt-2">
                                         {current.document.items.map((item, i) => (
                                             <li key={i} className="flex justify-between gap-2">
                                                 <span className="truncate">{item.quantity ? `${item.quantity} × ` : ''}{item.description}</span>
@@ -874,7 +874,7 @@ export default function ReceiptVerification({ projects = [] }) {
                                     </>
                                 )}
 
-                                <div className="flex justify-end gap-2 pt-3 border-t border-white/10">
+                                <div className="flex justify-end gap-2 pt-3 border-t border-contrast/10">
                                     <Button variant={current.uploaded ? undefined : 'secondary'} type="button" onClick={() => recordDocumentAsExpense(current)}>
                                         It's paid: record as expense
                                     </Button>
@@ -1088,7 +1088,7 @@ export default function ReceiptVerification({ projects = [] }) {
                                     </label>
                                 )}
 
-                                <div className="flex justify-end gap-2 pt-3 border-t border-white/10">
+                                <div className="flex justify-end gap-2 pt-3 border-t border-contrast/10">
                                     <Button variant="secondary"
                                         type="button"
                                         onClick={() => { setCurrentIndex(-1); setCurrentFileId(null); }}

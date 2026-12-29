@@ -6,8 +6,8 @@ export default function PhotoCard({ photo, selected, highlighted = false, onTogg
     return (
         <div
             id={`photo-${photo.id}`}
-            className={`relative aspect-square rounded-xl overflow-hidden bg-white/[0.06] group cursor-pointer transition-all duration-200 ${
-                selected ? 'ring-2 ring-[#DC143C] ring-offset-2 ring-offset-black' : highlighted ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-black' : 'hover:ring-1 hover:ring-white/20'
+            className={`relative aspect-square rounded-xl overflow-hidden bg-contrast/[0.06] group cursor-pointer transition-all duration-200 ${
+                selected ? 'ring-2 ring-[#DC143C] ring-offset-2 ring-offset-black' : highlighted ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-black' : 'hover:ring-1 hover:ring-contrast/20'
             }`}
             onClick={(e) => onToggle(e.metaKey || e.ctrlKey)}
             onContextMenu={onContextMenu}
@@ -41,15 +41,15 @@ export default function PhotoCard({ photo, selected, highlighted = false, onTogg
                 className={`absolute top-2 left-2 w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all ${
                 selected
                     ? 'bg-[#DC143C] border-[#DC143C]'
-                    : 'border-white/40 bg-black/30 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
+                    : 'border-contrast/40 bg-black/30 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
             }`}>
-                {selected && <i aria-hidden="true" className="fas fa-check text-white text-[10px]"></i>}
+                {selected && <i aria-hidden="true" className="fas fa-check text-ink text-[10px]"></i>}
             </button>
 
             {/* Hover overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200">
                 <div className="absolute bottom-0 left-0 right-0 p-3">
-                    <p className="text-white text-sm font-medium truncate">
+                    <p className="text-ink text-sm font-medium truncate">
                         <Link href={route('photos.show', photo.id)} onClick={(e) => e.stopPropagation()}>
                             {photo.title}
                         </Link>

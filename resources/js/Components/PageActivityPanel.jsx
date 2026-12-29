@@ -14,7 +14,7 @@ export const ACTIVITY_PANEL_PAGES = [...Object.keys(PAGE_TYPES), 'Dashboard'];
 const LATEST = 5;
 
 const button =
-    'inline-flex w-full items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-sm text-gray-300 transition hover:bg-white/5 hover:text-white';
+    'inline-flex w-full items-center gap-2 rounded-xl border border-contrast/10 px-3 py-2 text-sm text-gray-300 transition hover:bg-contrast/5 hover:text-ink';
 
 /**
  * The default side panel: who else is on this page, the latest changes to

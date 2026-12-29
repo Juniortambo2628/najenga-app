@@ -119,7 +119,7 @@ export default function Messages() {
                                     if (e.key === 'Enter' && !e.shiftKey) handleSend(e);
                                 }}
                                 placeholder="Write a message… (Shift+Enter for a new line)"
-                                className="max-h-40 min-h-[2.75rem] flex-1 resize-y rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-gray-400 focus:border-[#8B0000] focus:outline-none"
+                                className="max-h-40 min-h-[2.75rem] flex-1 resize-y rounded-xl border border-contrast/10 bg-contrast/5 px-4 py-2.5 text-sm text-ink placeholder-gray-400 focus:border-[#8B0000] focus:outline-none"
                             />
                             <Button type="submit" disabled={!newMessage.trim() || send.pending}>
                                 <i aria-hidden="true" className="fas fa-paper-plane" />

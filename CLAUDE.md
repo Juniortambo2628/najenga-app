@@ -48,6 +48,12 @@ As in Mkreativity, in Najenga's own red and near-black:
   and the toolbar shows its actions (`selection` with `label`). Form pages save
   from it (`ResourceFormPage form`). Dialogs keep their own Save.
 - Quick information opens in a dialog (an expense's details), not a new page.
+- Dialogs are white with dark words on the dark dashboard (Kevin, 29 December
+  2026; the kit's look), with no lines between their header, body, columns and
+  buttons. What can appear in one is written with the theme's names, which turn
+  by themselves: `text-ink`, `bg-contrast/5`, `border-contrast/10`, never
+  `text-white/70` or `bg-white/5`. Greys and status colours turn in
+  `.admin-theme .okjt-dialog` (`najenga.css`).
 - Buttons are the kit's two (filled and outlined, `controls: 'pill'`), statuses
   are `StatusBadge` (the kit's `Badge`). No capitals, no shadows on cards.
 - The glass colours are at the top of `frontend/src/najenga/najenga.css`.

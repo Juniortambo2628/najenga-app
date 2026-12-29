@@ -10,7 +10,7 @@ const VARIANTS = {
     primary: { variant: 'secondary' },
     secondary: { variant: 'primary' },
     danger: { variant: 'danger' },
-    ghost: { variant: 'primary', className: '!border-transparent !bg-transparent hover:!bg-white/5' },
+    ghost: { variant: 'primary', className: '!border-transparent !bg-transparent hover:!bg-contrast/5' },
 };
 
 /**

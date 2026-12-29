@@ -154,7 +154,7 @@ export default function Index({ users }) {
                             <option value="suspended">Suspended</option>
                         </SelectInput>
                     </div>
-                    <div className="bg-white/5 rounded-xl p-4 border border-white/5">
+                    <div className="bg-contrast/5 rounded-xl p-4 border border-contrast/5">
                         <h3 className="text-sm font-medium text-gray-300 mb-2">Role Permissions</h3>
                         <div className="space-y-2 text-xs text-gray-400">
                             {form.role === 'admin' && <p>Full access to all features, user management, and settings.</p>}
@@ -215,14 +215,14 @@ export default function Index({ users }) {
             >
                     <table className="w-full text-left">
                         <thead className="sticky top-0 z-10 bg-[var(--okjt-glass-solid)]">
-                            <tr className="border-b border-white/10">
+                            <tr className="border-b border-contrast/10">
                                 <th className="px-4 py-2.5 w-10">
                                     <input
                                         type="checkbox"
                                         checked={selectedCount === filteredUsers.length && filteredUsers.length > 0}
                                         aria-label="Select all users"
                                         onChange={() => selectedCount === filteredUsers.length ? deselectAll() : selectAll(filteredUsers.map(u => u.id))}
-                                        className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                                        className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                                     />
                                 </th>
                                 <th className="px-4 py-2.5 text-gray-400 text-xs font-medium">User</th>
@@ -234,14 +234,14 @@ export default function Index({ users }) {
                         </thead>
                         <tbody>
                             {filteredUsers.map((user) => (
-                                <tr key={user.id} className={`border-b border-white/5 hover:bg-white/5 transition ${isSelected(user.id) ? 'bg-white/5' : ''}`}>
+                                <tr key={user.id} className={`border-b border-contrast/5 hover:bg-contrast/5 transition ${isSelected(user.id) ? 'bg-contrast/5' : ''}`}>
                                     <td className="px-4 py-2.5">
                                         <input
                                             type="checkbox"
                                             checked={isSelected(user.id)}
                                             onChange={() => toggleSelection(user.id, true)}
                                             aria-label={`Select ${user.name}`}
-                                            className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                                            className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                                         />
                                     </td>
                                     <td className="px-4 py-2.5">
@@ -250,7 +250,7 @@ export default function Index({ users }) {
                                                 {user.first_name?.[0]}{user.last_name?.[0]}
                                             </div>
                                             <div className="min-w-0">
-                                                <p className="text-white font-medium">
+                                                <p className="text-ink font-medium">
                                                     <Link href={route('users.show', user.id)} className="hover:text-[#DC143C] transition">
                                                         {user.first_name} {user.last_name}
                                                     </Link>

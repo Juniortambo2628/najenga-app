@@ -140,20 +140,20 @@ function TourCard({ step: kitStep, index, count, rect, next, back, finish }) {
                 aria-modal="true"
                 aria-labelledby="tour-title"
                 aria-describedby="tour-body"
-                className="fixed w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 bg-surface-overlay p-5 shadow-2xl"
+                className="fixed w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-contrast/10 bg-surface-overlay p-5 shadow-2xl"
                 style={cardStyle}
             >
                 <p className="mb-1 text-[11px] font-semibold capitalize text-gray-400">
                     {index + 1} of {steps.length}
                 </p>
-                <h2 id="tour-title" className="text-lg font-semibold text-white">{step.title}</h2>
+                <h2 id="tour-title" className="text-lg font-semibold text-ink">{step.title}</h2>
                 <p id="tour-body" className="mt-1.5 text-sm text-gray-300">{step.body}</p>
                 <div className="mt-4 flex items-center gap-2">
-                    <button type="button" onClick={finish} className="mr-auto text-sm text-gray-400 hover:text-white">
+                    <button type="button" onClick={finish} className="mr-auto text-sm text-gray-400 hover:text-ink">
                         Skip tour
                     </button>
                     {index > 0 && (
-                        <button type="button" onClick={back} className="rounded-xl border border-white/10 px-3 py-1.5 text-sm text-gray-200 hover:bg-white/5">
+                        <button type="button" onClick={back} className="rounded-xl border border-contrast/10 px-3 py-1.5 text-sm text-gray-200 hover:bg-contrast/5">
                             Back
                         </button>
                     )}

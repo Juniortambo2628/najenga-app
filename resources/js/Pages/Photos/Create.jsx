@@ -182,7 +182,7 @@ export default function Create({ projects = [], zones = [], uploadLimits = { max
                         onDragLeave={() => setDragging(false)}
                         onDrop={onDrop}
                         className={`border-2 border-dashed rounded-xl p-8 text-center transition ${
-                            dragging ? 'border-[#8B0000] bg-[#8B0000]/10' : 'border-white/20'
+                            dragging ? 'border-[#8B0000] bg-[#8B0000]/10' : 'border-contrast/20'
                         }`}
                     >
                         <i aria-hidden="true" className="fas fa-folder-open text-4xl text-gray-400 mb-3"></i>
@@ -237,7 +237,7 @@ export default function Create({ projects = [], zones = [], uploadLimits = { max
                 {items.length > 0 && phase !== 'done' && (
                     <div>
                         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                            <h3 className="text-white font-semibold">
+                            <h3 className="text-ink font-semibold">
                                 {items.length} photo{items.length !== 1 ? 's' : ''} in {folders.length} folder
                                 {folders.length !== 1 ? 's' : ''}
                             </h3>
@@ -249,7 +249,7 @@ export default function Create({ projects = [], zones = [], uploadLimits = { max
                             )}
                         </div>
 
-                        <div className="divide-y divide-white/10 border border-white/10 rounded-xl">
+                        <div className="divide-y divide-contrast/10 border border-contrast/10 rounded-xl">
                             {folders.map((folder) => (
                                 <div key={folder.path} className="p-3">
                                     <div className="flex flex-wrap items-center gap-3">
@@ -263,7 +263,7 @@ export default function Create({ projects = [], zones = [], uploadLimits = { max
                                                 aria-hidden="true"
                                                 className={`fas fa-chevron-${expanded[folder.path] ? 'down' : 'right'} text-gray-400 mr-2 text-xs`}
                                             ></i>
-                                            <span className="text-white break-all">{folder.path || '(no folder)'}</span>
+                                            <span className="text-ink break-all">{folder.path || '(no folder)'}</span>
                                             <span className="text-gray-400 text-sm ml-2">
                                                 {folder.files.length} · {folder.first ? folder.first.slice(0, 10) : 'no date'}
                                                 {folder.last && folder.last.slice(0, 10) !== folder.first?.slice(0, 10)
@@ -283,7 +283,7 @@ export default function Create({ projects = [], zones = [], uploadLimits = { max
                                                 onChange={(e) =>
                                                     setOverrides((o) => ({ ...o, [folder.path]: e.target.value }))
                                                 }
-                                                className="min-w-0 appearance-none bg-white/5 border border-white/20 rounded-lg px-2 py-1 text-white"
+                                                className="min-w-0 appearance-none bg-contrast/5 border border-contrast/20 rounded-lg px-2 py-1 text-ink"
                                                 aria-label={`Date for all photos in ${folder.path || 'this selection'}`}
                                             />
                                         </label>
@@ -318,7 +318,7 @@ export default function Create({ projects = [], zones = [], uploadLimits = { max
 
                 {(phase === 'uploading' || phase === 'done') && (
                     <div role="status" aria-live="polite">
-                        <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div className="h-2 bg-contrast/10 rounded-full overflow-hidden">
                             <div className="h-full bg-[#8B0000] transition-all" style={{ width: `${percent}%` }} />
                         </div>
                         <p className="text-gray-300 text-sm mt-2">

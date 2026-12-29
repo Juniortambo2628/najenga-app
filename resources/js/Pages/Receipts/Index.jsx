@@ -112,14 +112,14 @@ export default function Index({ receipts = [] }) {
             >
                     <table className="w-full text-left">
                         <thead className="sticky top-0 z-10 bg-[var(--okjt-glass-solid)]">
-                            <tr className="border-b border-white/10">
+                            <tr className="border-b border-contrast/10">
                                 <th className="px-4 py-2.5 w-10">
                                     <input
                                         type="checkbox"
                                         checked={allSelected}
                                         aria-label="Select all receipts"
                                         onChange={() => (allSelected ? deselectAll() : selectAll(filteredReceipts.map((r) => r.id)))}
-                                        className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                                        className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                                     />
                                 </th>
                                 <th className="hidden md:table-cell px-4 py-2.5 text-gray-400 text-xs font-medium">ID</th>
@@ -138,14 +138,14 @@ export default function Index({ receipts = [] }) {
                                 </tr>
                             ) : (
                                 filteredReceipts.map((receipt) => (
-                                    <tr key={receipt.id} className={`border-b border-white/5 hover:bg-white/5 transition ${isSelected(receipt.id) ? 'bg-white/5' : ''}`}>
+                                    <tr key={receipt.id} className={`border-b border-contrast/5 hover:bg-contrast/5 transition ${isSelected(receipt.id) ? 'bg-contrast/5' : ''}`}>
                                         <td className="px-4 py-2.5">
                                             <input
                                                 type="checkbox"
                                                 checked={isSelected(receipt.id)}
                                                 onChange={() => toggle(receipt.id, true)}
                                                 aria-label={`Select receipt #${receipt.id}`}
-                                                className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                                                className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                                             />
                                         </td>
                                         <td className="hidden md:table-cell px-4 py-2.5 text-gray-300 text-sm">#{receipt.id}</td>
@@ -156,7 +156,7 @@ export default function Index({ receipts = [] }) {
                                                     <i aria-hidden="true" className="fas fa-file-image text-sm"></i>
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <span className="block text-white text-sm font-medium hover:text-[#DC143C] transition break-all">
+                                                    <span className="block text-ink text-sm font-medium hover:text-[#DC143C] transition break-all">
                                                         <Link href={route('receipts.show', receipt.id)}>
                                                             {receipt.filename || 'Unknown'}
                                                         </Link>

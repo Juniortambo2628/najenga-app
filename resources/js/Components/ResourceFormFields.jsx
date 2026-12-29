@@ -89,7 +89,7 @@ function renderField(field, data, setData, errors, dependents = []) {
                             disabled={field.disabled}
                         />
                         {field.suffix && (
-                            <span className="inline-flex items-center px-3 rounded-xl border border-white/10 bg-white/5 text-gray-400 text-sm">{field.suffix}</span>
+                            <span className="inline-flex items-center px-3 rounded-xl border border-contrast/10 bg-contrast/5 text-gray-400 text-sm">{field.suffix}</span>
                         )}
                     </div>
                     {field.hint && <p id={hintId} className="text-xs text-gray-400 mt-1">{field.hint}</p>}

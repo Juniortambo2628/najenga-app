@@ -26,7 +26,7 @@ function BellButton({ open, toggle, unreadCount }) {
             onClick={toggle} 
             aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
             aria-expanded={open}
-            className="relative p-2 text-gray-400 hover:text-white transition rounded-full hover:bg-white/10"
+            className="relative p-2 text-gray-400 hover:text-ink transition rounded-full hover:bg-contrast/10"
         >
             <i aria-hidden="true" className="fas fa-bell text-xl"></i>
             {unreadCount > 0 && (
@@ -51,11 +51,11 @@ function BellPanel({ notifications: all, unreadCount, markRead, markAllRead: mar
     const markAllRead = () => markAll.run();
 
     return (
-        <div className="absolute right-0 mt-2 w-80 bg-surface-overlay border border-white/10 rounded-xl shadow-2xl overflow-hidden z-50">
-                <div className="p-4 border-b border-white/10 flex justify-between items-center">
-                    <h3 className="text-white font-bold">Notifications</h3>
+        <div className="absolute right-0 mt-2 w-80 bg-surface-overlay border border-contrast/10 rounded-xl shadow-2xl overflow-hidden z-50">
+                <div className="p-4 border-b border-contrast/10 flex justify-between items-center">
+                    <h3 className="text-ink font-bold">Notifications</h3>
                     {unreadCount > 0 && (
-                        <button onClick={markAllRead} className="text-xs text-gray-400 hover:text-white">
+                        <button onClick={markAllRead} className="text-xs text-gray-400 hover:text-ink">
                             Mark all read
                         </button>
                     )}
@@ -69,8 +69,8 @@ function BellPanel({ notifications: all, unreadCount, markRead, markAllRead: mar
                         </div>
                     ) : (
                         notifications.map(notification => (
-                            <div key={notification.id} className="p-4 border-b border-white/5 hover:bg-white/5 transition flex gap-3 relative group">
-                                <div className="w-8 h-8 rounded-full bg-white/10 flex-shrink-0 flex items-center justify-center text-xs text-white overflow-hidden">
+                            <div key={notification.id} className="p-4 border-b border-contrast/5 hover:bg-contrast/5 transition flex gap-3 relative group">
+                                <div className="w-8 h-8 rounded-full bg-contrast/10 flex-shrink-0 flex items-center justify-center text-xs text-ink overflow-hidden">
                                     {notification.data.user_avatar ? (
                                         <img loading="lazy" decoding="async"  src={notification.data.user_avatar} alt="" className="w-full h-full object-cover" />
                                     ) : (
@@ -83,7 +83,7 @@ function BellPanel({ notifications: all, unreadCount, markRead, markAllRead: mar
                                 </div>
                                 <button 
                                     onClick={() => markAsRead(notification.id)}
-                                    className="absolute top-2 right-2 text-gray-400 hover:text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition"
+                                    className="absolute top-2 right-2 text-gray-400 hover:text-ink opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition"
                                     title="Mark as read"
                                     aria-label="Mark as read"
                                 >

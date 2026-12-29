@@ -54,7 +54,7 @@ export default function FileUploadForm({ title, breadcrumbs, accept, hint, submi
             <div>
                 <InputLabel value={title} />
                 <div
-                    className="mt-2 border-2 border-dashed border-white/20 rounded-xl p-8 text-center hover:border-[#8B0000]/50 transition cursor-pointer"
+                    className="mt-2 border-2 border-dashed border-contrast/20 rounded-xl p-8 text-center hover:border-[#8B0000]/50 transition cursor-pointer"
                     onClick={() => fileInputRef.current?.click()}
                     {...buttonProps(() => fileInputRef.current?.click())}
                 >

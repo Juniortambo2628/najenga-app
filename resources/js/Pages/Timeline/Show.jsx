@@ -24,7 +24,7 @@ export function milestoneDays(start, end, today = new Date()) {
 
 /** How each checkpoint state shows: its icon, colour and words. */
 export const CHECKPOINT_STATES = {
-    pending: { icon: 'fa-circle', tone: 'text-white/30', label: 'To do' },
+    pending: { icon: 'fa-circle', tone: 'text-ink/30', label: 'To do' },
     done: { icon: 'fa-check', tone: 'text-amber-300', label: 'Done, waiting for sign-off' },
     signed_off: { icon: 'fa-check-double', tone: 'text-emerald-400', label: 'Signed off' },
 };
@@ -44,7 +44,7 @@ export function measurementLine(c) {
 export const PHOTO_VERDICTS = {
     looks_right: { icon: 'fa-circle-check', tone: 'text-emerald-300', label: 'The photo looks right' },
     doubt: { icon: 'fa-triangle-exclamation', tone: 'text-amber-300', label: 'Something in the photo may not match' },
-    cannot_tell: { icon: 'fa-circle-question', tone: 'text-white/60', label: "Can't tell from the photo" },
+    cannot_tell: { icon: 'fa-circle-question', tone: 'text-ink/60', label: "Can't tell from the photo" },
 };
 
 /** Mark a checkpoint done: a photo of the project as evidence (required where it asks for one), and a note. */
@@ -83,8 +83,8 @@ function CompleteModal({ checkpoint, photos, onClose }) {
                             Photo {checkpoint.requires_photo ? '(needed)' : '(optional)'}
                         </legend>
                         {photos.length === 0 ? (
-                            <p className="mt-2 text-sm text-white/50">
-                                This project has no photos yet. <Link href={route('photos.create')} className="text-[#DC143C] hover:text-white">Upload one</Link>, then come back.
+                            <p className="mt-2 text-sm text-ink/50">
+                                This project has no photos yet. <Link href={route('photos.create')} className="text-[#DC143C] hover:text-ink">Upload one</Link>, then come back.
                             </p>
                         ) : (
                             <div className="mt-2 grid max-h-72 grid-cols-4 gap-2 overflow-y-auto sm:grid-cols-5" role="radiogroup" aria-labelledby="checkpoint-photo-label" aria-describedby={errors.photo_id ? 'checkpoint-photo-error' : undefined}>
@@ -98,7 +98,7 @@ function CompleteModal({ checkpoint, photos, onClose }) {
                                             aria-checked={chosen}
                                             aria-label={photo.title || `Photo ${photo.id}`}
                                             onClick={() => setData('photo_id', chosen ? '' : photo.id)}
-                                            className={`aspect-square overflow-hidden rounded-xl bg-white/5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${chosen ? 'ring-2 ring-[#DC143C]' : 'opacity-80 hover:opacity-100'}`}
+                                            className={`aspect-square overflow-hidden rounded-xl bg-contrast/5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60 ${chosen ? 'ring-2 ring-[#DC143C]' : 'opacity-80 hover:opacity-100'}`}
                                         >
                                             {photo.thumb_url && <img loading="lazy" decoding="async" src={photo.thumb_url} alt="" className="h-full w-full object-cover" />}
                                         </button>
@@ -152,17 +152,17 @@ function Checkpoint({ checkpoint, can, onComplete, act }) {
     const measurement = measurementLine(checkpoint);
     const check = checkpoint.photo_check ?? {};
     const verdict = PHOTO_VERDICTS[check.verdict];
-    const iconButton = 'p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition';
+    const iconButton = 'p-2 text-gray-400 hover:text-ink hover:bg-contrast/10 rounded-lg transition';
 
     return (
-        <li className="flex gap-3 rounded-xl bg-white/5 p-3">
+        <li className="flex gap-3 rounded-xl bg-contrast/5 p-3">
             <i aria-hidden="true" className={`fas ${state.icon} mt-1 w-4 text-center text-sm ${state.tone}`} />
             <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start">
                 <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-medium text-white">{checkpoint.title}</span>
+                        <span className="text-sm font-medium text-ink">{checkpoint.title}</span>
                         {checkpoint.requires_photo && (
-                            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-white/60">
+                            <span className="rounded-full bg-contrast/10 px-2 py-0.5 text-[11px] text-ink/60">
                                 <i aria-hidden="true" className="fas fa-camera mr-1" />Needs a photo
                             </span>
                         )}
@@ -173,31 +173,31 @@ function Checkpoint({ checkpoint, can, onComplete, act }) {
                         {checkpoint.state === 'signed_off' && checkpoint.signed_off_by && ` by ${checkpoint.signed_off_by}, ${shortDate(checkpoint.signed_off_at)}`}
                     </p>
                     {measurement && (
-                        <p className={`mt-1 text-xs ${measurement.off ? 'font-semibold text-rose-300' : 'text-white/60'}`}>
+                        <p className={`mt-1 text-xs ${measurement.off ? 'font-semibold text-rose-300' : 'text-ink/60'}`}>
                             <i aria-hidden="true" className={`fas ${measurement.off ? 'fa-ruler-combined' : 'fa-ruler'} mr-1.5`} />{measurement.text}
                         </p>
                     )}
                     {checkpoint.note && <p className="mt-1 whitespace-pre-wrap text-sm text-gray-300">{checkpoint.note}</p>}
                     {checkpoint.photo && (
-                        <Link href={route('photos.show', checkpoint.photo.id)} className="mt-2 inline-block h-16 w-16 overflow-hidden rounded-lg bg-white/5">
+                        <Link href={route('photos.show', checkpoint.photo.id)} className="mt-2 inline-block h-16 w-16 overflow-hidden rounded-lg bg-contrast/5">
                             {checkpoint.photo.thumb_url && <img loading="lazy" decoding="async" src={checkpoint.photo.thumb_url} alt={checkpoint.photo.title || 'Evidence photo'} className="h-full w-full object-cover" />}
                         </Link>
                     )}
                     {checkpoint.photo && check.status === 'checking' && (
-                        <p role="status" className="mt-2 rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white/70"><i aria-hidden="true" className="fas fa-spinner fa-spin mr-2" />Claude is looking at the photo. What it sees appears here, usually within a minute.</p>
+                        <p role="status" className="mt-2 rounded-xl border border-contrast/10 bg-contrast/5 p-3 text-sm text-ink/70"><i aria-hidden="true" className="fas fa-spinner fa-spin mr-2" />Claude is looking at the photo. What it sees appears here, usually within a minute.</p>
                     )}
                     {checkpoint.photo && check.status === 'checked' && verdict && (
-                        <div className="mt-2 rounded-xl border border-white/10 bg-black/20 p-3">
+                        <div className="mt-2 rounded-xl border border-contrast/10 bg-black/20 p-3">
                             <p className={`text-xs font-semibold ${verdict.tone}`}><i aria-hidden="true" className={`fas ${verdict.icon} mr-1.5`} />{verdict.label}</p>
                             <p className="mt-0.5 text-xs text-gray-300">{check.note}</p>
-                            <p className="mt-1 text-[11px] text-white/45">Checked by Claude from the photo. A person still signs off.</p>
+                            <p className="mt-1 text-[11px] text-ink/45">Checked by Claude from the photo. A person still signs off.</p>
                         </div>
                     )}
                     {checkpoint.photo && check.status === 'failed' && check.note && (
                         <p role="alert" className="mt-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">{check.note}</p>
                     )}
                     {checkpoint.photo && can.check_photo && (can.update || can.sign_off) && check.status !== 'checking' && (
-                        <button type="button" onClick={() => act.checkPhoto.run(checkpoint)} disabled={act.checkPhoto.isPending(checkpoint.id)} className="mt-2 block text-sm text-[#DC143C] hover:text-white">
+                        <button type="button" onClick={() => act.checkPhoto.run(checkpoint)} disabled={act.checkPhoto.isPending(checkpoint.id)} className="mt-2 block text-sm text-[#DC143C] hover:text-ink">
                             <i aria-hidden="true" className="fas fa-wand-magic-sparkles mr-1.5" />{act.checkPhoto.isPending(checkpoint.id) ? 'Checking...' : check.status === 'checked' ? 'Check the photo again' : 'Check the photo with Claude'}
                         </button>
                     )}
@@ -237,11 +237,11 @@ function StagePayment({ payment, currency, canRelease, onRelease, releasing }) {
     const released = !!payment.released_at;
     const ready = !released && !payment.blocker;
     return (
-        <div className={`mb-4 flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center ${released ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-white/10 bg-white/5'}`}>
+        <div className={`mb-4 flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center ${released ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-contrast/10 bg-contrast/5'}`}>
             <i aria-hidden="true" className={`fas fa-money-bill-wave ${released ? 'text-emerald-400' : 'text-rose-300'}`} />
             <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-white">Stage payment: {formatCurrency(payment.amount, currency)}</p>
-                <p className="mt-0.5 text-xs text-white/60">
+                <p className="text-sm font-semibold text-ink">Stage payment: {formatCurrency(payment.amount, currency)}</p>
+                <p className="mt-0.5 text-xs text-ink/60">
                     {released
                         ? `Released${payment.released_by ? ` by ${payment.released_by}` : ''}, ${shortDate(payment.released_at)}.`
                         : ready
@@ -252,7 +252,7 @@ function StagePayment({ payment, currency, canRelease, onRelease, releasing }) {
                 </p>
             </div>
             {released && payment.expense_id && (
-                <Link href={route('expenses.show', payment.expense_id)} className="text-sm text-[#DC143C] hover:text-white">
+                <Link href={route('expenses.show', payment.expense_id)} className="text-sm text-[#DC143C] hover:text-ink">
                     See the expense
                 </Link>
             )}
@@ -275,7 +275,7 @@ function AddCheckpoint({ timelineId }) {
     };
 
     return (
-        <form onSubmit={submit} className="mt-4 space-y-3 border-t border-white/10 pt-4">
+        <form onSubmit={submit} className="mt-4 space-y-3 border-t border-contrast/10 pt-4">
             <div>
                 <InputLabel htmlFor="checkpoint-title" value="Add a checkpoint" />
                 <TextInput
@@ -306,7 +306,7 @@ function AddCheckpoint({ timelineId }) {
                         type="checkbox"
                         checked={data.requires_photo}
                         onChange={(e) => setData('requires_photo', e.target.checked)}
-                        className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                        className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                     />
                     Needs a photo
                 </label>
@@ -401,7 +401,7 @@ export default function Show({ timeline, checkpoints = [], photos = [], can = {}
                     />
                 )}
                 {checkpoints.length === 0 ? (
-                    <p className="text-sm text-white/50">
+                    <p className="text-sm text-ink/50">
                         No checkpoints yet. A checkpoint is what must be true before this milestone counts as done; the project&apos;s client signs each one off.
                     </p>
                 ) : (

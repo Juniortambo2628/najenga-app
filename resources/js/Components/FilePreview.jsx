@@ -30,11 +30,11 @@ export default function FilePreview({ url, mime, name = 'File', empty = { icon: 
 
     return (
         <div className="flex flex-col items-center gap-3 py-16 text-center fit:h-full fit:justify-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/5">
-                <i aria-hidden="true" className="fas fa-file text-3xl text-white/40" />
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-contrast/5">
+                <i aria-hidden="true" className="fas fa-file text-3xl text-ink/40" />
             </span>
             <p className="text-sm text-gray-400">This file can't be previewed here.</p>
-            <a href={url} download className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-white transition hover:bg-white/10">
+            <a href={url} download className="rounded-xl border border-contrast/10 bg-contrast/5 px-4 py-2 text-sm text-ink transition hover:bg-contrast/10">
                 <i aria-hidden="true" className="fas fa-download mr-2" />
                 Download
             </a>

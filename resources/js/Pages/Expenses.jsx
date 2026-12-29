@@ -297,7 +297,7 @@ export default function Expenses({ expenses = [], projects = [] }) {
                                             checked={selectedCount === filteredExpenses.length && filteredExpenses.length > 0}
                                             aria-label="Select all expenses"
                                             onChange={() => selectedCount === filteredExpenses.length ? deselectAll() : selectAll(filteredExpenses.map(e => e.id))}
-                                            className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                                            className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                                         />
                                     </th>
                                     <th className="px-4 py-2.5">Expense Details</th>
@@ -308,7 +308,7 @@ export default function Expenses({ expenses = [], projects = [] }) {
                                     <th className="hidden md:table-cell px-4 py-2.5 text-center">Receipt</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-white/5">
+                            <tbody className="divide-y divide-contrast/5">
                                 {filteredExpenses.length === 0 ? (
                                     <tr>
                                         <td colSpan="7" className="px-4 py-10 text-center text-gray-400">
@@ -317,18 +317,18 @@ export default function Expenses({ expenses = [], projects = [] }) {
                                     </tr>
                                 ) : (
                                     filteredExpenses.map((expense) => (
-                                        <tr key={expense.id} id={`expense-${expense.id}`} className={`hover:bg-white/5 transition cursor-pointer ${isSelected(expense.id) ? 'bg-white/5' : highlightedExpense === String(expense.id) ? 'bg-amber-500/10 ring-1 ring-inset ring-amber-400/50' : ''}`} onClick={() => handleView(expense)}>
+                                        <tr key={expense.id} id={`expense-${expense.id}`} className={`hover:bg-contrast/5 transition cursor-pointer ${isSelected(expense.id) ? 'bg-contrast/5' : highlightedExpense === String(expense.id) ? 'bg-amber-500/10 ring-1 ring-inset ring-amber-400/50' : ''}`} onClick={() => handleView(expense)}>
                                             <td className="px-4 py-2.5" onClick={(e) => e.stopPropagation()}>
                                                 <input
                                                     type="checkbox"
                                                     checked={isSelected(expense.id)}
                                                     onChange={() => toggleSelection(expense.id, true)}
                                                     aria-label={`Select ${expense.title || 'expense'}`}
-                                                    className="rounded border-gray-400 bg-white/5 text-[#DC143C] focus:ring-[#DC143C]"
+                                                    className="rounded border-gray-400 bg-contrast/5 text-[#DC143C] focus:ring-[#DC143C]"
                                                 />
                                             </td>
                                             <td className="px-4 py-2.5">
-                                                <span className="block text-white font-medium text-sm">{titleCase(expense.title)}</span>
+                                                <span className="block text-ink font-medium text-sm">{titleCase(expense.title)}</span>
                                                 {expense.purpose && (
                                                     <span className="block text-xs text-gray-400 mt-0.5 line-clamp-2 md:line-clamp-none">{expense.purpose}</span>
                                                 )}
@@ -347,7 +347,7 @@ export default function Expenses({ expenses = [], projects = [] }) {
                                                     <span className="text-gray-400">{expense.payment_method ? (PAYMENT_LABELS[expense.payment_method] || titleCase(expense.payment_method)) : '—'}</span>
                                                 </div>
                                             </td>
-                                            <td className="pl-2 pr-4 md:pl-4 py-2.5 text-right text-sm text-white font-mono font-medium whitespace-nowrap align-top md:align-middle">
+                                            <td className="pl-2 pr-4 md:pl-4 py-2.5 text-right text-sm text-ink font-mono font-medium whitespace-nowrap align-top md:align-middle">
                                                 KES {Number(expense.amount).toLocaleString()}
                                             </td>
                                             <td className="hidden md:table-cell px-4 py-2.5 text-center text-sm whitespace-nowrap">
@@ -423,7 +423,7 @@ export default function Expenses({ expenses = [], projects = [] }) {
                     id="bulk-project"
                     value={assignProjectId}
                     onChange={(e) => setAssignProjectId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-[#8B0000] cursor-pointer"
+                    className="w-full px-3 py-2 rounded-lg bg-contrast/5 border border-contrast/10 text-ink text-sm focus:outline-none focus:border-[#8B0000] cursor-pointer"
                 >
                     <option value="">No project</option>
                     {formProjects.map((p) => (

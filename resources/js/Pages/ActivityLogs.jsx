@@ -33,7 +33,7 @@ function Pages({ links }) {
                         href={link.url}
                         preserveScroll
                         aria-current={link.active ? 'page' : undefined}
-                        className={`rounded-md px-3 py-1 text-sm ${link.active ? 'bg-[rgb(139,0,0)] text-white' : 'text-gray-400 hover:bg-white/10'}`}
+                        className={`rounded-md px-3 py-1 text-sm ${link.active ? 'bg-[rgb(139,0,0)] text-white' : 'text-gray-400 hover:bg-contrast/10'}`}
                         dangerouslySetInnerHTML={{ __html: link.label }}
                     />
                 ) : (
@@ -87,14 +87,14 @@ export default function ActivityLogs({ tab = 'changes', changes, logs }) {
                         <div>
                             <table className="w-full text-left">
                                 <thead>
-                                    <tr className="border-b border-white/10 bg-white/5">
-                                        <th className="hidden md:table-cell px-4 py-2.5 text-xs font-semibold text-white">Date</th>
-                                        <th className="px-4 py-2.5 text-xs font-semibold text-white">Action</th>
-                                        <th className="px-4 py-2.5 text-xs font-semibold text-white">Description</th>
-                                        <th className="hidden md:table-cell px-4 py-2.5 text-xs font-semibold text-white">IP Address</th>
+                                    <tr className="border-b border-contrast/10 bg-contrast/5">
+                                        <th className="hidden md:table-cell px-4 py-2.5 text-xs font-semibold text-ink">Date</th>
+                                        <th className="px-4 py-2.5 text-xs font-semibold text-ink">Action</th>
+                                        <th className="px-4 py-2.5 text-xs font-semibold text-ink">Description</th>
+                                        <th className="hidden md:table-cell px-4 py-2.5 text-xs font-semibold text-ink">IP Address</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-white/5">
+                                <tbody className="divide-y divide-contrast/5">
                                     {logs.data.length === 0 ? (
                                         <tr>
                                             <td colSpan="4" className="px-4 py-10 text-center italic text-gray-400">
@@ -103,7 +103,7 @@ export default function ActivityLogs({ tab = 'changes', changes, logs }) {
                                         </tr>
                                     ) : (
                                         logs.data.map((log) => (
-                                            <tr key={log.id} className="transition hover:bg-white/5">
+                                            <tr key={log.id} className="transition hover:bg-contrast/5">
                                                 <td className="hidden md:table-cell whitespace-nowrap px-4 py-2.5 text-sm text-gray-300">{formatDateTime(log.created_at)}</td>
                                                 <td className="whitespace-nowrap px-4 py-2.5 text-sm">
                                                     <span className={`rounded-full px-3 py-1 text-xs font-medium ${actionTone(log.action)}`}>{log.action}</span>

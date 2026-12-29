@@ -45,7 +45,7 @@ function PlanSection({ plans, zones }) {
     return (
         <section className="mb-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+                <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
                     <i aria-hidden="true" className="fas fa-map text-sm text-rose-300" />
                     Progress on the plan
                 </h2>
@@ -56,13 +56,13 @@ function PlanSection({ plans, zones }) {
                             type="button"
                             onClick={() => setIndex(i)}
                             aria-pressed={p.id === plan.id}
-                            className={`rounded-xl px-3 py-1.5 text-sm transition ${p.id === plan.id ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'}`}
+                            className={`rounded-xl px-3 py-1.5 text-sm transition ${p.id === plan.id ? 'bg-contrast/10 text-ink' : 'text-gray-400 hover:bg-contrast/5 hover:text-gray-200'}`}
                         >
                             {p.title}
                         </button>
                     ))}
-                    <Link href={route('floor-plans.3d', plan.id)} className="text-sm text-[#DC143C] hover:text-white">3D view</Link>
-                    <Link href={route('floor-plans.show', plan.id)} className="text-sm text-[#DC143C] hover:text-white">Open plan</Link>
+                    <Link href={route('floor-plans.3d', plan.id)} className="text-sm text-[#DC143C] hover:text-ink">3D view</Link>
+                    <Link href={route('floor-plans.show', plan.id)} className="text-sm text-[#DC143C] hover:text-ink">Open plan</Link>
                 </div>
             </div>
             <PlanMap plan={plan} zones={zones} />
@@ -141,7 +141,7 @@ export default function ZonesIndex({ zones = [], projects = [], plans = [] }) {
                     <div className="space-y-8">
                         {groups.map(({ project: p, zones: own }) => (
                             <section key={p.id}>
-                                <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-white">
+                                <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-ink">
                                     <i aria-hidden="true" className="fas fa-diagram-project text-sm text-rose-300" />
                                     {p.name}
                                 </h2>
