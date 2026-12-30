@@ -4,6 +4,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { useState, useMemo, Fragment } from 'react';
 import ContextMenu from '@/Components/ContextMenu';
 import PreviewModal from '@/Components/PreviewModal';
+import { formatDay } from '@okjt/ui';
 import CommentsSection from '@/Components/CommentsSection';
 import ImageAnnotator from '@/Components/ImageAnnotator';
 import { Document as PdfDocument, Page, pdfjs } from 'react-pdf';
@@ -630,9 +631,9 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                     </div>
  
                      {/* Sidebar Area */}
-                     <div className="w-full lg:w-96 flex flex-col h-1/2 lg:h-full overflow-hidden">
+                     <div className="flex h-1/2 w-full flex-col overflow-y-auto lg:h-full lg:w-96 lg:overflow-hidden">
                         <div className="p-6 shrink-0">
-                            <h3 className="text-lg font-bold text-ink mb-4">Details</h3>
+                            <h3 className="mb-4 text-base font-semibold text-ink">Details</h3>
                             <div className="space-y-4">
                                 <div>
                                     <label htmlFor="documents-title" className="text-gray-400 text-xs capitalize block mb-1">Title</label>
@@ -652,14 +653,14 @@ export default function Documents({ documents = [], folders = [], projects = [] 
                                     </div>
                                     <div>
                                         <span className="text-gray-400 text-xs capitalize block mb-1">Date</span>
-                                        <span className="text-gray-300 text-xs">{previewDoc?.document_date}</span>
+                                        <span className="text-gray-300 text-xs">{formatDay(previewDoc?.document_date)}</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         
                         {/* Comments */}
-                        <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+                        <div className="p-6 lg:min-h-0 lg:flex-1">
                             {previewDoc && (
                                 <CommentsSection type="document" id={previewDoc.id} projectId={previewDoc.project_id} />
                             )}

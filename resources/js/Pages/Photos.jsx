@@ -342,9 +342,9 @@ export default function Photos({ photos = [], projects = [] }) {
                     </div>
  
                     {/* Sidebar Area */}
-                    <div className="w-full lg:w-96 flex flex-col h-1/2 lg:h-full overflow-hidden">
+                    <div className="flex h-1/2 w-full flex-col overflow-y-auto lg:h-full lg:w-96 lg:overflow-hidden">
                         <div className="p-6 shrink-0">
-                            <h3 className="text-lg font-bold text-ink mb-4">Details</h3>
+                            <h3 className="mb-4 text-base font-semibold text-ink">Details</h3>
                             
                             {/* Editable Fields */}
                             <div className="space-y-4">
@@ -380,7 +380,7 @@ export default function Photos({ photos = [], projects = [] }) {
                         </div>
                         
                         {/* Comments */}
-                        <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+                        <div className="p-6 lg:min-h-0 lg:flex-1">
                             {previewPhoto && (
                                 <CommentsSection type="photo" id={previewPhoto.id} projectId={previewPhoto.project_id} />
                             )}
