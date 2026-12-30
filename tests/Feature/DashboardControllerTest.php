@@ -91,6 +91,8 @@ class DashboardControllerTest extends TestCase
 
     public function test_expense_trend_compares_this_month_with_the_previous_month(): void
     {
+        // The 31st: a month back from it is not a day in November.
+        $this->travelTo('2026-12-31 10:00:00');
         $project = Project::factory()->create(['client_id' => $this->user->id]);
         Expense::factory()->create([
             'user_id' => $this->user->id,
@@ -102,7 +104,7 @@ class DashboardControllerTest extends TestCase
             'user_id' => $this->user->id,
             'project_id' => $project->id,
             'amount' => 1000,
-            'expense_date' => now()->subMonth()->toDateString(),
+            'expense_date' => now()->startOfMonth()->subDays(10)->toDateString(),
         ]);
 
         $this->actingAs($this->user)
@@ -131,6 +133,8 @@ class DashboardControllerTest extends TestCase
 
     public function test_expense_trend_ignores_older_months_and_other_users(): void
     {
+        // The 31st: a month back from it is not a day in November.
+        $this->travelTo('2026-12-31 10:00:00');
         $project = Project::factory()->create(['client_id' => $this->user->id]);
         Expense::factory()->create([
             'user_id' => $this->user->id,
@@ -142,7 +146,7 @@ class DashboardControllerTest extends TestCase
             'user_id' => $this->user->id,
             'project_id' => $project->id,
             'amount' => 1000,
-            'expense_date' => now()->subMonth()->toDateString(),
+            'expense_date' => now()->startOfMonth()->subDays(10)->toDateString(),
         ]);
         Expense::factory()->create([
             'user_id' => $this->user->id,
@@ -157,7 +161,7 @@ class DashboardControllerTest extends TestCase
             'user_id' => $otherUser->id,
             'project_id' => $otherProject->id,
             'amount' => 999999,
-            'expense_date' => now()->subMonth()->toDateString(),
+            'expense_date' => now()->startOfMonth()->subDays(10)->toDateString(),
         ]);
 
         $this->actingAs($this->user)
