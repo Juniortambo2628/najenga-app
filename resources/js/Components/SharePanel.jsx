@@ -1,3 +1,4 @@
+import Avatar from '@/Components/Avatar';
 import { useCallback, useEffect, useState } from 'react';
 import { router, usePage } from '@inertiajs/react';
 import axios from 'axios';
@@ -11,8 +12,6 @@ export const ROLE_INFO = {
     viewer: { label: 'Viewer', help: 'Reads and comments only', tone: 'border-contrast/15 bg-contrast/5 text-gray-300' },
 };
 
-const initials = (name = '') => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
-
 const daysLeft = (iso) => Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000));
 
 /** The project's client: its first owner. */
@@ -21,14 +20,6 @@ const CLIENT_INFO = { label: 'Owner', help: 'Everything, including deleting the 
 export function RoleBadge({ role, isClient = false }) {
     const info = isClient ? CLIENT_INFO : (ROLE_INFO[role] ?? ROLE_INFO.viewer);
     return <span className={`rounded-lg border px-2 py-0.5 text-xs font-medium ${info.tone}`}>{info.label}</span>;
-}
-
-function Avatar({ name }) {
-    return (
-        <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[rgb(139,0,0)] to-[rgb(220,20,60)] text-xs font-bold text-white">
-            {initials(name)}
-        </span>
-    );
 }
 
 /**

@@ -4,7 +4,7 @@ import Modal from '@/Components/Modal';
 export default function PreviewModal({ isOpen, onClose, title, children, footer }) {
     return (
         <Modal isOpen={isOpen} onClose={onClose} maxWidth="7xl" title={title} footer={footer}>
-            <div className="-mx-5 -my-6 flex h-[72dvh] flex-col overflow-hidden sm:-mx-8">
+            <div className="-mx-5 -mb-6 -mt-2 flex h-[72dvh] flex-col overflow-hidden sm:-mx-8">
                 {children}
             </div>
         </Modal>

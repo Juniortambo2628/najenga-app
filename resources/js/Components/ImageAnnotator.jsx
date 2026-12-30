@@ -416,9 +416,9 @@ export default function ImageAnnotator({ resource, type }) {
                 </div>
             </div>
 
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/50 text-[11px] capitalize pointer-events-none select-none z-50 bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm">
-                Drag to Annotate • Click to Edit
-            </div>
+            <p className="pointer-events-none absolute bottom-4 left-1/2 z-50 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 select-none rounded-full bg-black/80 px-4 py-2 text-center text-xs font-medium text-white">
+                Drag to add a note, or click one to edit it
+            </p>
         </div>
     );
 }

@@ -246,7 +246,7 @@ export default function Index({ users }) {
                                     </td>
                                     <td className="px-4 py-2.5">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[rgb(139,0,0)] to-[rgb(220,20,60)] flex items-center justify-center text-white font-bold text-sm">
+                                            <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-[rgb(139,0,0)] to-[rgb(220,20,60)] flex items-center justify-center text-white font-bold text-sm">
                                                 {user.first_name?.[0]}{user.last_name?.[0]}
                                             </div>
                                             <div className="min-w-0">

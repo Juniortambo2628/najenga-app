@@ -91,6 +91,8 @@ class DashboardControllerTest extends TestCase
 
     public function test_expense_trend_compares_this_month_with_the_previous_month(): void
     {
+        // The 31st: a month back from it is not a day in November.
+        $this->travelTo('2026-12-31 10:00:00');
         $project = Project::factory()->create(['client_id' => $this->user->id]);
         Expense::factory()->create([
             'user_id' => $this->user->id,
@@ -102,7 +104,7 @@ class DashboardControllerTest extends TestCase
             'user_id' => $this->user->id,
             'project_id' => $project->id,
             'amount' => 1000,
-            'expense_date' => now()->subMonth()->toDateString(),
+            'expense_date' => now()->startOfMonth()->subDays(10)->toDateString(),
         ]);
 
         $this->actingAs($this->user)
@@ -131,6 +133,8 @@ class DashboardControllerTest extends TestCase
 
     public function test_expense_trend_ignores_older_months_and_other_users(): void
     {
+        // The 31st: a month back from it is not a day in November.
+        $this->travelTo('2026-12-31 10:00:00');
         $project = Project::factory()->create(['client_id' => $this->user->id]);
         Expense::factory()->create([
             'user_id' => $this->user->id,
@@ -142,7 +146,7 @@ class DashboardControllerTest extends TestCase
             'user_id' => $this->user->id,
             'project_id' => $project->id,
             'amount' => 1000,
-            'expense_date' => now()->subMonth()->toDateString(),
+            'expense_date' => now()->startOfMonth()->subDays(10)->toDateString(),
         ]);
         Expense::factory()->create([
             'user_id' => $this->user->id,
@@ -157,7 +161,7 @@ class DashboardControllerTest extends TestCase
             'user_id' => $otherUser->id,
             'project_id' => $otherProject->id,
             'amount' => 999999,
-            'expense_date' => now()->subMonth()->toDateString(),
+            'expense_date' => now()->startOfMonth()->subDays(10)->toDateString(),
         ]);
 
         $this->actingAs($this->user)
@@ -166,5 +170,26 @@ class DashboardControllerTest extends TestCase
             ->assertPage(fn (Assert $page) => $page
                 ->where('stats.expenseTrend', 50));
     }
-}
 
+    public function test_the_charts_get_the_last_six_months_oldest_first(): void
+    {
+        $this->travelTo('2026-03-31 12:00:00');
+        $project = Project::factory()->create(['client_id' => $this->user->id, 'created_at' => '2026-01-10']);
+        $spend = fn (string $date, int $amount, ?User $by = null) => Expense::factory()->create([
+            'user_id' => ($by ?? $this->user)->id, 'project_id' => $project->id, 'expense_date' => $date, 'amount' => $amount,
+        ]);
+        $spend('2025-09-30', 999);
+        $spend('2025-10-01', 100);
+        $spend('2026-02-28', 200);
+        $spend('2026-03-01', 50);
+        $spend('2026-03-31', 25);
+        $spend('2026-03-15', 700, User::factory()->create());
+
+        $this->actingAs($this->user)
+            ->get('/dashboard')
+            ->assertPage(fn (Assert $page) => $page
+                ->where('months.labels', ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'])
+                ->where('months.spent', [100, 0, 0, 0, 200, 75])
+                ->where('months.projects', [0, 0, 0, 1, 1, 1]));
+    }
+}

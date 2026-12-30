@@ -3,55 +3,48 @@ import { usePage } from '@inertiajs/react';
 import axios from 'axios';
 import { formatDistanceToNow } from 'date-fns';
 import { MentionsInput, Mention } from 'react-mentions';
+import Button from '@/Components/Button';
+import Avatar from '@/Components/Avatar';
 import useAction from '@/Hooks/useAction';
 
+// react-mentions takes its look as styles. Everything is a colour of the theme, so the
+// field reads on the dark pages and in the white dialogs alike.
+const FIELD_PADDING = '11px 52px 11px 16px';
 const mentionStyle = {
-    control: {
-        backgroundColor: 'transparent',
-        fontSize: 14,
-        lineHeight: '1.5',
-    },
+    control: { fontSize: 14, lineHeight: '20px' },
     input: {
         margin: 0,
-        padding: '12px 48px 12px 16px',
-        border: '1px solid color-mix(in srgb, var(--color-contrast) 12%, transparent)',
-        borderRadius: '12px',
+        padding: FIELD_PADDING,
+        border: '1px solid var(--color-line-strong)',
+        borderRadius: '22px',
         backgroundColor: 'color-mix(in srgb, var(--color-contrast) 5%, transparent)',
         color: 'var(--color-ink)',
-        outline: 'none',
-        minHeight: '48px',
+        minHeight: '44px',
         maxHeight: '128px',
         overflow: 'auto',
-        scrollbarWidth: 'none', // Firefox
-        msOverflowStyle: 'none', // IE/Edge
+        scrollbarWidth: 'none',
     },
-    highlighter: {
-        padding: '12px 48px 12px 16px',
-        border: '1px solid transparent',
-    },
+    highlighter: { padding: FIELD_PADDING, border: '1px solid transparent' },
     suggestions: {
+        backgroundColor: 'transparent',
+        zIndex: 20,
         list: {
-            backgroundColor: 'var(--color-surface)',
-            border: '1px solid color-mix(in srgb, var(--color-contrast) 15%, transparent)',
+            backgroundColor: 'var(--okjt-glass-solid)',
+            border: '1px solid var(--color-line-strong)',
             borderRadius: '12px',
-            overflow: 'hidden',
-            boxShadow: '0 10px 40px rgba(0,0,0,0.6)',
+            boxShadow: '0 12px 32px rgb(0 0 0 / 0.18)',
             maxHeight: '200px',
             overflowY: 'auto',
         },
         item: {
-            padding: '10px 14px',
+            padding: '8px 12px',
             color: 'var(--color-ink)',
-            fontSize: '13px',
-            transition: 'all 0.15s',
-            borderBottom: '1px solid color-mix(in srgb, var(--color-contrast) 6%, transparent)',
-            '&focused': {
-                backgroundColor: 'rgba(139,0,0,0.12)',
-                color: 'var(--color-ink)',
-            },
+            fontSize: '14px',
+            '&focused': { backgroundColor: 'color-mix(in srgb, var(--color-accent) 12%, transparent)' },
         },
     },
 };
+const MENTION_MARK = { backgroundColor: 'color-mix(in srgb, var(--color-accent) 16%, transparent)', borderRadius: '4px' };
 
 // Renders @mentions as highlighted spans
 function renderCommentBody(body) {
@@ -62,7 +55,7 @@ function renderCommentBody(body) {
         const match = part.match(/@\[([^\]]+)\]\((\d+)\)/);
         if (match) {
             return (
-                <span key={i} className="text-[#DC143C] font-semibold cursor-pointer hover:underline">
+                <span key={i} className="font-semibold text-accent">
                     @{match[1]}
                 </span>
             );
@@ -182,148 +175,109 @@ export default function CommentsSection({ type, id, projectId }) {
 
     const handleDelete = (commentId) => remove.run(commentId);
 
-    const CommentItem = ({ comment, isReply = false }) => {
+    const textButton = 'rounded text-xs font-medium text-soft transition hover:text-ink';
+
+    // Called, not rendered as a component: one made in here would be new on every
+    // key press, and the field being edited would lose the cursor.
+    const renderComment = (comment, isReply = false) => {
         const isAuthor = comment.user_id === auth.user.id;
         const isEditing = editingComment?.id === comment.id;
+        const name = comment.user?.name || 'User';
 
         return (
-            <div className={`group ${isReply ? 'ml-8 mt-3 bg-contrast/5' : 'bg-contrast/5'} p-4 rounded-xl border border-contrast/5 transition-all hover:border-contrast/10`}>
-                <div className="flex justify-between items-start mb-2">
-                    <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center text-white text-xs font-bold uppercase">
-                            {comment.user?.name?.charAt(0) || 'U'}
-                        </div>
-                        <div>
-                            <span className="text-sm font-bold text-gray-200">{comment.user?.name || 'User'}</span>
-                            <span className="ml-2 text-[11px] text-gray-400 capitalize">
-                                {formatDistanceToNow(new Date(comment.created_at))} ago
-                            </span>
-                        </div>
-                    </div>
-                    {!isEditing && (
-                        <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-                            {!isReply && (
-                                <button 
-                                    onClick={() => { setReplyTo(comment); setNewComment(''); }}
-                                    className="text-xs text-gray-400 hover:text-ink flex items-center gap-1"
-                                >
-                                    <i aria-hidden="true" className="fas fa-reply scale-75"></i> Reply
-                                </button>
-                            )}
-                            {isAuthor && (
-                                <>
-                                    <button 
-                                        onClick={() => { setEditingComment(comment); setEditBody(comment.body); }}
-                                        className="text-xs text-gray-400 hover:text-amber-500"
-                                    >
-                                        Edit
-                                    </button>
-                                    <button 
-                                        onClick={() => handleDelete(comment.id)}
-                                        className="text-xs text-gray-400 hover:text-red-500"
-                                    >
-                                        Delete
-                                    </button>
-                                </>
-                            )}
-                        </div>
+            <li key={comment.id} className="flex gap-3">
+                <Avatar name={name} size={isReply ? 'sm' : 'md'} />
+                <div className="min-w-0 flex-1">
+                    <p className="flex flex-wrap items-baseline gap-x-2 leading-5">
+                        <span className="text-sm font-semibold text-ink">{name}</span>
+                        <time dateTime={comment.created_at} className="text-xs text-soft">
+                            {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
+                        </time>
+                    </p>
+
+                    {isEditing ? (
+                        <form onSubmit={handleUpdate} className="mt-2">
+                            <MentionsInput
+                                value={editBody}
+                                onChange={(e) => setEditBody(e.target.value)}
+                                style={mentionStyle}
+                                placeholder="Edit your comment..."
+                                aria-label="Edit your comment"
+                                a11ySuggestionsListLabel="Suggested users"
+                            >
+                                <Mention
+                                    trigger="@"
+                                    data={fetchUsers}
+                                    displayTransform={(id, display) => `@${display}`}
+                                    markup="@[__display__](__id__)"
+                                    appendSpaceOnAdd
+                                    style={MENTION_MARK}
+                                />
+                            </MentionsInput>
+                            <div className="mt-2 flex justify-end gap-2">
+                                <Button type="button" variant="secondary" size="sm" onClick={() => setEditingComment(null)}>Cancel</Button>
+                                <Button type="submit" size="sm" disabled={update.pending || !editBody.trim()}>Save</Button>
+                            </div>
+                        </form>
+                    ) : (
+                        <>
+                            <p className="mt-0.5 whitespace-pre-line break-words text-sm leading-relaxed text-body">{renderCommentBody(comment.body)}</p>
+                            <div className="mt-1 flex gap-4">
+                                {!isReply && (
+                                    <button type="button" onClick={() => { setReplyTo(comment); setNewComment(''); }} className={textButton}>Reply</button>
+                                )}
+                                {isAuthor && (
+                                    <>
+                                        <button type="button" onClick={() => { setEditingComment(comment); setEditBody(comment.body); }} className={textButton}>Edit</button>
+                                        <button type="button" onClick={() => handleDelete(comment.id)} className={textButton}>Delete</button>
+                                    </>
+                                )}
+                            </div>
+                        </>
+                    )}
+
+                    {comment.replies?.length > 0 && (
+                        <ul className="mt-4 space-y-4 border-l border-line pl-4">
+                            {comment.replies.map((reply) => renderComment(reply, true))}
+                        </ul>
                     )}
                 </div>
-
-                {isEditing ? (
-                    <form onSubmit={handleUpdate} className="mt-2">
-                        <MentionsInput
-                            value={editBody}
-                            onChange={(e) => setEditBody(e.target.value)}
-                            style={mentionStyle}
-                            placeholder="Edit your comment..."
-                            a11ySuggestionsListLabel="Suggested users"
-                        >
-                            <Mention
-                                trigger="@"
-                                data={fetchUsers}
-                                displayTransform={(id, display) => `@${display}`}
-                                markup="@[__display__](__id__)"
-                                appendSpaceOnAdd
-                                style={{ backgroundColor: 'rgba(139,0,0,0.2)' }}
-                            />
-                        </MentionsInput>
-                        <div className="flex justify-end gap-2 mt-2">
-                            <button 
-                                type="button" 
-                                onClick={() => setEditingComment(null)}
-                                className="text-xs text-gray-400 hover:text-ink"
-                            >
-                                Cancel
-                            </button>
-                            <button 
-                                type="submit" 
-                                className="text-xs bg-[#8B0000] text-white px-3 py-1 rounded hover:bg-[#DC143C]"
-                            >
-                                Save Changes
-                            </button>
-                        </div>
-                    </form>
-                ) : (
-                    <p className="text-gray-300 text-sm leading-relaxed">{renderCommentBody(comment.body)}</p>
-                )}
-
-                {/* Nested Replies */}
-                {comment.replies && comment.replies.length > 0 && (
-                    <div className="mt-1">
-                        {comment.replies.map(reply => (
-                            <CommentItem key={reply.id} comment={reply} isReply={true} />
-                        ))}
-                    </div>
-                )}
-            </div>
+            </li>
         );
     };
 
+    const count = comments.reduce((n, c) => n + 1 + (c.replies?.length || 0), 0);
+
     return (
-        <div className="flex flex-col h-full bg-paper rounded-2xl border border-contrast/10 overflow-hidden">
-            <div className="p-4 flex justify-between items-center">
-                <h3 className="text-ink font-bold flex items-center gap-2">
-                    <i aria-hidden="true" className="fas fa-comments text-[#8B0000]"></i>
-                    Activity Feed
-                </h3>
-                <span className="text-xs text-gray-400 bg-contrast/5 px-2 py-1 rounded-full border border-contrast/5">
-                    {comments.length} items
-                </span>
-            </div>
+        <section aria-labelledby={`comments-${type}-${id}`} className="flex h-full flex-col">
+            <h3 id={`comments-${type}-${id}`} className="flex items-baseline gap-2 pb-4 text-base font-semibold text-ink">
+                Activity
+                {count > 0 && <span className="text-xs font-normal text-soft">{count} {count === 1 ? 'comment' : 'comments'}</span>}
+            </h3>
 
-            {/* Scrollable Area */}
-            <div tabIndex={0} role="region" aria-label="Comments" className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
-                {comments.length === 0 && !loading && (
-                    <div className="flex flex-col items-center justify-center h-40 text-gray-400">
-                        <i aria-hidden="true" className="fas fa-comment-slash text-4xl mb-2"></i>
-                        <p className="text-sm font-medium">No activity yet</p>
-                    </div>
+            <div tabIndex={0} role="region" aria-label="Comments" className="min-h-0 flex-1 overflow-y-auto pr-1 custom-scrollbar">
+                {comments.length === 0 ? (
+                    <p className="pb-2 text-sm text-soft">No comments yet. Start the conversation below.</p>
+                ) : (
+                    <ul className="space-y-6">{comments.map((comment) => renderComment(comment))}</ul>
                 )}
-                {comments.map(comment => (
-                    <CommentItem key={comment.id} comment={comment} />
-                ))}
             </div>
 
-            {/* Form Area */}
-            <div className="p-4">
+            <form onSubmit={handleSubmit} className="shrink-0 pt-5">
                 {replyTo && (
-                    <div className="flex justify-between items-center bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2 mb-3">
-                        <span className="text-xs text-amber-500">
-                            Replying to <span className="font-bold">@{replyTo.user?.name}</span>
-                        </span>
-                        <button onClick={() => setReplyTo(null)} aria-label="Cancel reply" className="text-amber-500 hover:text-amber-400">
-                            <i aria-hidden="true" className="fas fa-times scale-75"></i>
-                        </button>
-                    </div>
+                    <p className="mb-2 flex items-center justify-between gap-3 text-xs text-soft">
+                        <span>Replying to <span className="font-semibold text-ink">{replyTo.user?.name}</span></span>
+                        <button type="button" onClick={() => setReplyTo(null)} className={textButton}>Cancel</button>
+                    </p>
                 )}
-                
-                <form onSubmit={handleSubmit} className="relative group">
+                <div className="relative">
                     <MentionsInput
                         value={newComment}
                         onChange={(e) => setNewComment(e.target.value)}
-                        placeholder={replyTo ? "Write a reply... (use @ to tag)" : "Share your thoughts... (use @ to tag)"}
+                        placeholder={replyTo ? 'Write a reply' : 'Write a comment'}
+                        aria-label={replyTo ? 'Write a reply' : 'Write a comment'}
                         style={mentionStyle}
+                        forceSuggestionsAboveCursor
                         a11ySuggestionsListLabel="Suggested users"
                         onKeyDown={(e) => {
                             if (e.key === 'Enter' && !e.shiftKey) {
@@ -338,33 +292,28 @@ export default function CommentsSection({ type, id, projectId }) {
                             displayTransform={(id, display) => `@${display}`}
                             markup="@[__display__](__id__)"
                             appendSpaceOnAdd
-                            style={{ backgroundColor: 'rgba(139,0,0,0.2)' }}
-                            renderSuggestion={(suggestion, search, highlightedDisplay, index, focused) => (
-                                <div className="flex items-center gap-3">
-                                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center text-white text-[10px] font-bold uppercase shrink-0">
-                                        {suggestion.display?.charAt(0) || '?'}
-                                    </div>
+                            style={MENTION_MARK}
+                            renderSuggestion={(suggestion, search, highlightedDisplay) => (
+                                <span className="flex items-center gap-3">
+                                    <Avatar name={suggestion.display} size="sm" />
                                     <span className="truncate">{highlightedDisplay}</span>
-                                </div>
+                                </span>
                             )}
                         />
                     </MentionsInput>
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         disabled={loading || !newComment.trim()}
                         aria-label="Post comment"
-                        className="absolute right-2 bottom-2 text-white bg-[#8B0000] hover:bg-[#DC143C] w-8 h-8 rounded-lg flex items-center justify-center disabled:opacity-30 disabled:hover:bg-[#8B0000] transition-all z-10"
+                        className="okjt-btn-fill absolute bottom-1.5 right-1.5 z-10 flex h-8 w-8 items-center justify-center rounded-full transition disabled:opacity-40"
                     >
-                        <i aria-hidden="true" className={`fas ${loading ? 'fa-spinner fa-spin' : 'fa-paper-plane'} scale-90`}></i>
+                        <i aria-hidden="true" className={`fas ${loading ? 'fa-spinner fa-spin' : 'fa-paper-plane'} text-xs`} />
                     </button>
-                </form>
-
+                </div>
                 {projectId && projectUsers.length > 0 && (
-                    <p className="text-[10px] text-gray-400 mt-2 text-center">
-                        Type <span className="text-[#DC143C] font-mono">@</span> to mention {projectUsers.length} team member{projectUsers.length !== 1 ? 's' : ''}
-                    </p>
+                    <p className="mt-2 text-xs text-soft">Type @ to mention someone on the project</p>
                 )}
-            </div>
-        </div>
+            </form>
+        </section>
     );
 }

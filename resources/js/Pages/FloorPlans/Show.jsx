@@ -361,7 +361,7 @@ function AddPinModal({ point, planId, photos, onClose }) {
                         <fieldset>
                             <legend id="pin-photo-label" className="block text-sm font-medium text-gray-300 mb-1.5">Photo</legend>
                             {photos.length === 0 ? (
-                                <p className="mt-2 text-sm text-ink/50">
+                                <p className="mt-2 text-sm text-ink/70">
                                     This project has no photos yet. <Link href={route('photos.create')} className="text-[#DC143C] hover:text-ink">Upload one</Link>, then come back.
                                 </p>
                             ) : (
@@ -615,7 +615,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                 </fieldset>
             )}
             {openings.length === 0 ? (
-                <p className="text-sm text-ink/50">No doors or windows yet.{can.update ? ` Choose Door or Window, then click the wall where it is.${can.read ? ' Read Rooms also finds them on the plan.' : ''}` : ''}</p>
+                <p className="text-sm text-ink/70">No doors or windows yet.{can.update ? ` Choose Door or Window, then click the wall where it is.${can.read ? ' Read Rooms also finds them on the plan.' : ''}` : ''}</p>
             ) : (
                 <ul className="space-y-1.5">
                     {openings.map((o) => {
@@ -663,7 +663,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
     const pinsPanel = (
         <div className="space-y-4">
             {pins.length === 0 && (
-                <p className="text-sm text-ink/50">
+                <p className="text-sm text-ink/70">
                     No pins yet. {can.update ? 'Click the plan where something is: an issue, a photo taken there, or a note. Or, from the keyboard, move to the plan, aim with the arrow keys and press Enter.' : ''}
                 </p>
             )}
@@ -720,10 +720,10 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                                     {LEVELS.map((l) => <option key={l} value={l}>{levelName(l)}</option>)}
                                 </SelectInput>
                                 <InputError id="plan-level-error" message={levelError} className="mt-1" />
-                                <p id="plan-level-hint" className="mt-1 text-xs text-ink/50">The 3D view stacks the project&apos;s plans by floor.</p>
+                                <p id="plan-level-hint" className="mt-1 text-xs text-ink/70">The 3D view stacks the project&apos;s plans by floor.</p>
                             </div>
                             {rooms.length === 0 && (
-                                <p className="text-sm text-ink/50">
+                                <p className="text-sm text-ink/70">
                                     No rooms yet. {can.update && (can.read ? 'Read them from the plan, or add them by hand.' : 'Add them by hand: Add Room, then drag its corners onto the walls.')}
                                 </p>
                             )}
@@ -770,7 +770,7 @@ export default function FloorPlanShow({ plan, zones = [], photos = [], can = {} 
                         <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">{plan.read_error}</p>
                     )}
                     {plan.read_status === 'read' && !dirty && rooms.length > 0 && can.update && (
-                        <p className="text-xs text-ink/50">The outlines read from the plan are a first draft: pick a room to check its corners, name and zone, then Save.</p>
+                        <p className="text-xs text-ink/70">The outlines read from the plan are a first draft: pick a room to check its corners, name and zone, then Save.</p>
                     )}
                     <div role="group" aria-label="Show on the plan" className="flex flex-wrap items-center gap-2">
                         {[{ value: 'pins', label: 'Pins', icon: 'fa-map-pin' }, { value: 'rooms', label: 'Rooms', icon: 'fa-vector-square' }, { value: 'openings', label: 'Doors & windows', icon: 'fa-door-open' }].map((m) => (
