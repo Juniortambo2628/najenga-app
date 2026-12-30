@@ -25,7 +25,7 @@ describe('the dashboard’s card', () => {
         expect(screen.getByText('Upload photos')).toBeInTheDocument();
         expect(screen.queryByText('Cement')).not.toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole('radio', { name: 'Recent Expenses' }));
+        fireEvent.click(screen.getByRole('radio', { name: 'Expenses' }));
         expect(screen.getByText('Cement')).toBeInTheDocument();
         expect(screen.queryByText('Upload photos')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'All expenses' })).toHaveAttribute('href', '/expenses');

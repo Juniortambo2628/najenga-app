@@ -32,9 +32,9 @@ function QuickAction({ href, icon, label, description }) {
 
 // The card shows one part at a time, so nothing is cut off at its edge (Kevin, 30 December 2026).
 const PARTS = [
-    { value: 'actions', label: 'Quick Actions' },
-    { value: 'expenses', label: 'Recent Expenses' },
-    { value: 'projects', label: 'Your Projects' },
+    { value: 'actions', label: 'Actions' },
+    { value: 'expenses', label: 'Expenses' },
+    { value: 'projects', label: 'Projects' },
 ];
 
 function SeeAll({ href, children }) {
