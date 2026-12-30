@@ -111,3 +111,9 @@ above).
 never capitals, and no shadows on cards. Najenga's labels already followed the
 first; the one set in capitals (the home page's step links) is changed.
 Nothing in this range replaces a copy Najenga still keeps.
+
+## With kit 0.70
+
+The kit brings the side panel in the opposite colours and the drawings on
+panels and dialogs. Taking it: delete `hooks/useContrastPanel` and the drawings
+in `frontend/src/najenga/panel-look.css`; keep the `.okjt-contrast` colours.
