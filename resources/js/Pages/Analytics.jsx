@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, router } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
+import { Meter } from '@okjt/ui';
 import SummaryCards from '@/Components/SummaryCards';
 import DashboardPage from '@/Components/DashboardPage';
 import EmptyState from '@/Components/EmptyState';
@@ -139,7 +140,6 @@ function InsightCard({ insight }) {
 }
 
 function ProjectBudgetBar({ project }) {
-    const pct = Math.min(project.budget_used_percentage, 100);
     const isOver = project.budget_used_percentage > 100;
     const isWarning = project.budget_used_percentage > 80;
 
@@ -151,12 +151,15 @@ function ProjectBudgetBar({ project }) {
                     {project.budget_used_percentage}%
                 </span>
             </div>
-            <div className="h-2 bg-contrast/[0.06] rounded-full overflow-hidden mb-2">
-                <div
-                    className={`h-full rounded-full transition-all duration-700 ${isOver ? 'bg-red-500' : isWarning ? 'bg-yellow-500' : 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)]'}`}
-                    style={{ width: `${pct}%` }}
-                />
-            </div>
+            <Meter
+                className="mb-2"
+                label={`Budget used for ${project.name}`}
+                total={project.budget || 0}
+                rest="Left"
+                parts={project.budget ? [{ label: 'Spent', value: project.total_expenses, tone: isOver ? 'risk' : isWarning ? 'wait' : undefined }] : []}
+                format={formatCurrency}
+                legend={false}
+            />
             <div className="flex justify-between text-xs text-gray-400">
                 <span>{formatCurrency(project.total_expenses)} spent</span>
                 <span>{formatCurrency(project.budget)} budget</span>

@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { useEffect, useMemo, useState } from 'react';
+import { Artwork, Meter } from '@okjt/ui';
 import DashboardPage from '@/Components/DashboardPage';
 import SummaryCards from '@/Components/SummaryCards';
 import StatusBadge from '@/Components/StatusBadge';
@@ -51,8 +52,12 @@ function AllProjects({ projects, onPick }) {
                     key={project.id}
                     type="button"
                     onClick={() => onPick(project.id)}
-                    className="group flex flex-col rounded-2xl border border-contrast/10 bg-contrast/[0.03] gap-4 p-5 text-left transition hover:border-rose-300/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+                    className="group flex flex-col rounded-2xl border border-contrast/10 bg-contrast/[0.03] relative isolate gap-4 overflow-hidden p-5 pt-24 text-left transition hover:border-rose-300/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
                 >
+                    {/* The project's own pattern, the same every time, to know it by at a glance. */}
+                    <span aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-20 overflow-hidden border-b border-contrast/10">
+                        <Artwork kind="record" seed={project.id} />
+                    </span>
                     <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                             <h3 className="truncate text-lg font-semibold text-ink group-hover:text-rose-100">{project.name}</h3>
@@ -98,7 +103,17 @@ export function projectSections(project, onShare) {
             actions: <All href={route('expenses')}>All expenses</All>,
             render: () => (
                 <>
-                    <BudgetBar project={project} />
+                    {project.budget ? (
+                        <Meter
+                            variant="ring"
+                            size={120}
+                            label="Budget"
+                            total={project.budget}
+                            rest="Left"
+                            parts={[{ label: 'Spent', value: project.spent, tone: budgetUse(project).over ? 'risk' : undefined }]}
+                            format={(n) => formatCurrency(n, project.currency)}
+                        />
+                    ) : <BudgetBar project={project} />}
                     {project.description && <p className="mt-5 leading-relaxed text-ink/70">{project.description}</p>}
                     <dl className="mt-5 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
                         {[

@@ -1,10 +1,10 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link } from '@inertiajs/react';
 import DashboardPage from '@/Components/DashboardPage';
-import SummaryCards from '@/Components/SummaryCards';
+import { ChartCards } from '@/Components/SummaryCards';
 import StatusBadge from '@/Components/StatusBadge';
 import EmptyState from '@/Components/EmptyState';
-import { formatCurrency } from '@/Config/currencies';
+import { formatCurrency, formatCurrencyCompact } from '@/Config/currencies';
 import titleCase from '@/Utils/titleCase';
 
 const QUICK_ACTIONS = [
@@ -41,7 +41,12 @@ function DashboardSection({ title, href, actionLabel, children }) {
     );
 }
 
-export default function Dashboard({ auth, stats = {}, recentExpenses = [], recentProjects = [] }) {
+/** What the total stood at after each month, worked back from today's. */
+export function runningTotals(total, months) {
+    return months.map((_, i) => total - months.slice(i + 1).reduce((sum, n) => sum + n, 0));
+}
+
+export default function Dashboard({ auth, stats = {}, recentExpenses = [], recentProjects = [], months = {} }) {
     const {
         totalExpenses = 0,
         activeProjects = 0,
@@ -50,11 +55,12 @@ export default function Dashboard({ auth, stats = {}, recentExpenses = [], recen
         expenseTrend = 0,
     } = stats;
 
+    const { labels = [], spent = [], photos = [], projects = [] } = months;
     const statCards = [
-        { value: formatCurrency(totalExpenses), label: 'Total expenses', icon: 'fa-receipt', trend: expenseTrend },
-        { value: activeProjects, label: 'Active projects', icon: 'fa-diagram-project' },
-        { value: totalPhotos, label: 'Progress photos', icon: 'fa-images' },
-        { value: totalProjects, label: 'All projects', icon: 'fa-folder' },
+        { value: spent.at(-1) ?? 0, format: formatCurrencyCompact, label: 'Spent this month', trend: expenseTrend || undefined, goodWhen: 'down', chart: { kind: 'bars', values: spent, labels }, contrast: true },
+        { value: totalExpenses, format: formatCurrencyCompact, label: 'Total expenses', chart: { values: runningTotals(totalExpenses, spent), labels } },
+        { value: totalPhotos, label: 'Progress photos', chart: { kind: 'bars', values: photos, labels } },
+        { value: activeProjects, label: 'Active projects', hint: `of ${totalProjects} in all`, chart: { values: projects, labels, label: 'All projects' } },
     ];
 
     return (
@@ -69,7 +75,7 @@ export default function Dashboard({ auth, stats = {}, recentExpenses = [], recen
                     breadcrumbs: [{ label: 'Dashboard' }],
                 }}
                 card={{ title: 'At a Glance' }}
-                summary={<SummaryCards cards={statCards} />}
+                figures={<ChartCards cards={statCards} />}
                 toolbar={{
                     actions: [{ id: 'new', label: 'New project', icon: 'fa-plus', href: route('projects.create'), variant: 'primary' }],
                 }}
