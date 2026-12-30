@@ -15,5 +15,5 @@ export default function SummaryCards(props) {
  * cards: also { trend, goodWhen, format, chart: { values, labels, kind } }.
  */
 export function ChartCards(props) {
-    return <AdminSummaryCards variant="plain" countUp {...props} />;
+    return <AdminSummaryCards variant="plain" {...props} />;
 }

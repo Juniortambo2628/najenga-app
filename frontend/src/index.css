@@ -4,7 +4,6 @@
 /* Short wide screens: lists and side panels fill the window (the kit's and Najenga's `fit:`). */
 @import "@okjt/dashboard/fit.css";
 @import "./najenga/najenga.css";
-@import "./najenga/panel-look.css";
 
 @plugin "@tailwindcss/forms";
 
