@@ -50,6 +50,7 @@ export const NAV_SECTIONS = [
       { key: 'analytics', path: '/analytics', label: 'Analytics', icon: fa('fa-chart-bar'), roles: ['admin'] },
       { key: 'activity-logs', path: '/activity-logs', label: 'Activity Logs', icon: fa('fa-history') },
       { key: 'users', path: '/users', label: 'Users', icon: fa('fa-users-cog'), roles: ['admin'] },
+      { key: 'system-health', path: '/system-health', label: 'System Health', icon: fa('fa-heart-pulse'), roles: ['admin'] },
     ],
   },
   {

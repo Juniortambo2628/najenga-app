@@ -21,6 +21,14 @@ Schedule::command('model:prune', ['--model' => [
     \App\Models\ProjectTimeline::class,
 ]])->daily();
 
+// Every table, once a night, in storage/app/backups; the newest 14 are kept.
+// Uploaded photos and documents are not in it. Check one with `backups:verify`.
+Schedule::command('backups:create --label=scheduled --keep=14')
+    ->dailyAt('03:30')
+    ->timezone(config('app.display_timezone'))
+    ->onOneServer()
+    ->withoutOverlapping();
+
 // Weekly WhatsApp digest — Mondays at 08:00 UTC (11:00 EAT).
 Schedule::command('whatsapp:send-weekly-digest')
     ->weeklyOn(1, '08:00')
