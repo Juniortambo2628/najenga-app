@@ -47,14 +47,18 @@ describe('Dashboard', () => {
         expect(within(toolbar).getByRole('link', { name: /New project/ })).toHaveAttribute('href', '/projects/create');
 
         expect(screen.getByRole('link', { name: /Add expense/ })).toHaveAttribute('href', '/expenses/create');
+        fireEvent.click(screen.getByRole('radio', { name: 'Expenses' }));
         expect(screen.getByText('cement purchase')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('radio', { name: 'Projects' }));
         expect(screen.getByText('Kilimani build')).toBeInTheDocument();
     });
 
     it('offers the empty states when there is nothing to show yet', () => {
         render(<Dashboard auth={{ user: { name: 'Jane Doe' } }} />);
 
+        fireEvent.click(screen.getByRole('radio', { name: 'Expenses' }));
         expect(screen.getByText('No expenses yet')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('radio', { name: 'Projects' }));
         expect(screen.getByText('No projects yet')).toBeInTheDocument();
     });
 });

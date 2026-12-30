@@ -27,6 +27,19 @@
   --okjt-badge-info: #93c5fd;
 }
 
+/* A short laptop window: lower charts on the figure cards, without their dates,
+   so the card under them keeps its room. Kit candidate. */
+@media (min-width: 64rem) and (max-height: 48rem) {
+  .admin-theme [data-mini-chart] > [role="img"] { height: 1.75rem; }
+  .admin-theme [data-mini-chart] > [aria-hidden] { display: none; }
+}
+
+/* A figure card's edge, and its ring when chosen, on the glass: the kit's
+   glass.css took both away. Goes with the kit release that keeps them. */
+.admin-theme .okjt-panel[class~="bg-surface"] {
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), var(--okjt-card-shadow, 0 0 #0000);
+}
+
 @layer base {
   :root.admin-theme body {
     background: #0b0c0d;
@@ -467,6 +480,7 @@
    dialog the same names are the dark end of each family. Whites are the
    theme's own (text-ink, bg-contrast/5), so they turn by themselves. Outside
    any layer, after the palette, so these win. */
+.admin-theme .okjt-contrast,
 .admin-theme .okjt-dialog {
   color-scheme: light;
   --color-gray-100: #111827; --color-gray-200: #1f2937; --color-gray-300: #374151; --color-gray-400: #4b5563; --color-gray-500: #4b5563;

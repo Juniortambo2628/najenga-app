@@ -1,3 +1,4 @@
+import { Meter } from '@okjt/ui';
 import { formatCurrency } from '@/Config/currencies';
 
 /** Spent as a share of the budget (0 when there's no budget), and whether it's over. */
@@ -26,16 +27,15 @@ export default function BudgetBar({ spent, budget, currency, label }) {
                 </span>
                 {budget > 0 && <span className={over ? 'font-semibold text-rose-300' : 'text-ink/50'}>{percent}%</span>}
             </div>
-            <div
-                role="progressbar"
-                aria-label={`Budget used for ${label}`}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.min(percent, 100)}
-                className="h-2 overflow-hidden rounded-full bg-contrast/10"
-            >
-                <div className={`h-full rounded-full ${over ? 'bg-rose-500' : 'bg-gradient-to-r from-[rgb(139,0,0)] to-[rgb(220,20,60)]'}`} style={{ width: `${Math.min(percent, 100)}%` }} />
-            </div>
+            <Meter
+                label={`Budget used for ${label}`}
+                total={budget || 0}
+                rest="Left"
+                // No budget: nothing to fill.
+                parts={budget ? [{ label: 'Spent', value: spent, tone: over ? 'risk' : undefined }] : []}
+                format={(n) => formatCurrency(n, currency)}
+                legend={false}
+            />
         </div>
     );
 }

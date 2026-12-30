@@ -35,6 +35,7 @@ const ACTIVITY_PANEL = {
  *
  * @param {object}    hero      - { title, subtitle, breadcrumbs: [{ label, href? }], actions }
  * @param {ReactNode} [summary] - Usually a SummaryCards element
+ * @param {ReactNode} [figures] - ChartCards, above the card and beside the panel, on a page about its figures
  * @param {object}    [toolbar] - The toolbar's props (search, filters, view, actions, selection); leave out for none
  * @param {object}    [panel]   - Side panel config; without one, list pages get the Activity panel;
  *                                `panel={false}` turns that off.
@@ -46,7 +47,7 @@ const ACTIVITY_PANEL = {
  * @param {string}    [className]     - Extra classes for the page wrapper
  * @param {string}    [bodyClassName] - Extra classes for the content column
  */
-export default function DashboardPage({ hero, summary = null, toolbar = null, panel: ownPanel, sections, sectionsTitle, card = {}, onClick, className = '', bodyClassName = '', children }) {
+export default function DashboardPage({ hero, summary = null, figures = null, toolbar = null, panel: ownPanel, sections, sectionsTitle, card = {}, onClick, className = '', bodyClassName = '', children }) {
     const { component } = usePage();
     const panel = ownPanel ?? (ownPanel !== false && ACTIVITY_PANEL_PAGES.includes(component) ? ACTIVITY_PANEL : null);
 
@@ -74,6 +75,7 @@ export default function DashboardPage({ hero, summary = null, toolbar = null, pa
             className={className}
             bodyClassName={sections || card !== false ? '' : bodyClassName}
         >
+            {figures && <div className={sections ? '' : 'mb-4 fit:shrink-0'}>{figures}</div>}
             {sections || card === false ? children : (
                 <AdminSectionCard
                     title={card.title || labelCase(chosen?.label || hero?.title || '')}

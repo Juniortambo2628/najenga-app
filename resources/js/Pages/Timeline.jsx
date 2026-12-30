@@ -320,7 +320,7 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                             {currentItems.map((expense) => (
                                 <div key={expense.id} className="bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-5 flex items-center justify-between hover:border-yellow-500/30 transition">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center">
+                                        <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center">
                                             <i aria-hidden="true" className="fas fa-receipt text-ink text-sm"></i>
                                         </div>
                                         <div>
@@ -378,7 +378,7 @@ export default function Timeline({ timelines = [], expenses = [], photos = [], d
                             {currentItems.map((doc) => (
                                 <div key={doc.id} className="bg-surface-panel/90 border border-contrast/[0.08] rounded-2xl p-5 flex items-center justify-between hover:border-purple-500/30 transition">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                                        <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
                                             <i aria-hidden="true" className="fas fa-file-alt text-ink text-sm"></i>
                                         </div>
                                         <div>
