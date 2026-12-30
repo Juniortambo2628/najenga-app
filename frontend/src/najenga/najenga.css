@@ -27,6 +27,12 @@
   --okjt-badge-info: #93c5fd;
 }
 
+/* A figure card's edge, and its ring when chosen, on the glass: the kit's
+   glass.css took both away. Goes with the kit release that keeps them. */
+.admin-theme .okjt-panel[class~="bg-surface"] {
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), var(--okjt-card-shadow, 0 0 #0000);
+}
+
 @layer base {
   :root.admin-theme body {
     background: #0b0c0d;
