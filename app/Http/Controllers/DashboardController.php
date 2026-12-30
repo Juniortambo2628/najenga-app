@@ -42,8 +42,8 @@ class DashboardController extends Controller
 
                 $previousMonthTotal = Expense::where('user_id', $user->id)
                     ->whereBetween('expense_date', [
-                        now()->subMonth()->startOfMonth()->toDateString(),
-                        now()->subMonth()->endOfMonth()->toDateString(),
+                        now()->startOfMonth()->subMonth()->toDateString(),
+                        now()->startOfMonth()->subMonth()->endOfMonth()->toDateString(),
                     ])
                     ->sum('amount');
 
