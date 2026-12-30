@@ -21,7 +21,7 @@ function ZoneProgress({ zone, progress, rooms, selected, onSelect }) {
                     <span aria-hidden="true" className="inline-block h-3 w-3 shrink-0 rounded-sm" style={{ background: hex(progressColour(progress)) }} />
                     <span className="truncate">{zone.name}</span>
                 </button>
-                <span className="shrink-0 text-ink/50">{percent === null ? 'Nothing to measure' : `${percent}%`}</span>
+                <span className="shrink-0 text-ink/70">{percent === null ? 'Nothing to measure' : `${percent}%`}</span>
             </div>
             {percent !== null && (
                 <div
@@ -116,7 +116,7 @@ export default function FloorPlanView3d({ plan, floors = [], zones = [], range }
                     content: (
                         <div className="space-y-2">
                             {zoneRows.length === 0 && (
-                                <p className="text-sm text-ink/50">No room on this plan is in a zone yet. Put the rooms in zones on the plan to see them rise.</p>
+                                <p className="text-sm text-ink/70">No room on this plan is in a zone yet. Put the rooms in zones on the plan to see them rise.</p>
                             )}
                             {zoneRows.map((row) => (
                                 <ZoneProgress
@@ -159,7 +159,7 @@ export default function FloorPlanView3d({ plan, floors = [], zones = [], range }
                                 <PlanScene plan={plan} floors={shownFloors} zones={zones} date={date} selectedKey={selectedKey} onPick={pick} />
                             </div>
                         </Suspense>
-                        <p aria-hidden="true" className="pointer-events-none absolute bottom-2 left-3 text-[11px] text-ink/50">Drag to turn, scroll or pinch to zoom, click a room to pick it</p>
+                        <p aria-hidden="true" className="pointer-events-none absolute bottom-2 left-3 text-[11px] text-ink/70">Drag to turn, scroll or pinch to zoom, click a room to pick it</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
                         <Button type="button" onClick={play} aria-pressed={playing}>

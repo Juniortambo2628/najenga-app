@@ -480,6 +480,7 @@
    dialog the same names are the dark end of each family. Whites are the
    theme's own (text-ink, bg-contrast/5), so they turn by themselves. Outside
    any layer, after the palette, so these win. */
+.admin-theme .okjt-contrast,
 .admin-theme .okjt-dialog {
   color-scheme: light;
   --color-gray-100: #111827; --color-gray-200: #1f2937; --color-gray-300: #374151; --color-gray-400: #4b5563; --color-gray-500: #4b5563;
