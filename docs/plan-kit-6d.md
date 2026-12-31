@@ -138,3 +138,9 @@ form's schema names its parts.
 
 Receipt Verification is redesigned: receipts are read as soon as they are added, the list is in the side panel, the
 picture is beside its details, and what someone can do is on the toolbar.
+
+## Kit 0.74 (31 December 2026)
+
+The sidebar and header are the kit's glass frame (`shell.frame: 'glass'`), with its drawing, and the menu's groups fold
+(`shell.navGroups: 'collapse'`), one open at a time. Najenga's own sidebar classes are gone; a group's icon is in
+`dashboard/navigation.js`.

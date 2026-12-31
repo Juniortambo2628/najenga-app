@@ -82,7 +82,7 @@ const MODULES = NAV_ITEMS.map((item) => ({ key: item.key, path: item.path, label
 function Shell({ children }) {
   const { auth, component } = { ...usePage().props, component: usePage().component };
   const user = auth?.user ?? null;
-  const nav = useMemo(() => navFor(user).map((section) => ({ title: section.title, items: section.items.map((item) => ({ ...item, id: `nav-${item.key}` })) })), [user]);
+  const nav = useMemo(() => navFor(user).map((section) => ({ title: section.title, icon: section.icon, items: section.items.map((item) => ({ ...item, id: `nav-${item.key}` })) })), [user]);
 
   const dashboard = {
     api,
@@ -101,26 +101,17 @@ function Shell({ children }) {
       logo: { src: '/Najenga-logos/Najenga-Logo-trimmed.webp', alt: 'Najenga', to: '/' },
       nav,
       collapsible: true,
-      sidebarWidth: 256,
+      // Glass like the cards, its groups folded (Kevin, 31 December 2026).
+      frame: 'glass',
+      navGroups: 'collapse',
       railWidth: 80,
       // Najenga's roof tiles, blurred and darkened: the glass needs something behind it.
       background: 'linear-gradient(180deg, rgb(8 7 8 / 0.66), rgb(8 7 8 / 0.88)), url(/Najenga-backgrounds/dashboard-backdrop.webp) center / cover no-repeat fixed',
-      sidebarBackground: 'linear-gradient(to bottom, #1c0f12, #120a0b)',
-      sidebarClass: 'border-r border-rose-950/40',
-      sidebarScrollbar: 'rgba(255, 255, 255, 0.12) transparent',
-      logoBoxClass: 'px-6 pb-4 pt-6 transition hover:bg-white/[0.04]',
       logoClass: 'h-20 w-full max-w-[9.5rem] object-contain',
       railLogoClass: 'h-9 w-12 object-contain',
-      navClass: 'py-2 px-2 custom-scrollbar',
-      navTitleClass: 'mb-1 px-3 text-xs font-semibold capitalize text-white/45',
-      navItemClass: 'border border-transparent px-3 py-2 rounded-xl !gap-2.5',
-      navActiveClass: 'bg-white/[0.08] border-white/[0.08] text-white font-semibold',
-      navIdleClass: 'text-white/60 hover:bg-white/[0.06] hover:text-white',
-      navLabelClass: 'truncate',
-      badgeClass: 'bg-[#DC143C]/20 text-rose-200 font-semibold',
       headerBackground: 'rgb(11 9 10 / 0.72)',
       headerBorder: 'none',
-      headerClass: 'px-4 !gap-0',
+      headerClass: 'px-4 !gap-0 lg:mx-4',
       headerStartClass: 'gap-1.5 sm:gap-4 min-w-0',
       headerEndClass: 'gap-1.5 sm:gap-4 min-w-0',
       menuButtonClass: 'text-gray-400 hover:bg-white/10 hover:text-white transition',
