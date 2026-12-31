@@ -34,12 +34,6 @@
   .admin-theme [data-mini-chart] > [aria-hidden] { display: none; }
 }
 
-/* A figure card's edge, and its ring when chosen, on the glass: the kit's
-   glass.css took both away. Goes with the kit release that keeps them. */
-.admin-theme .okjt-panel[class~="bg-surface"] {
-  box-shadow: var(--tw-ring-shadow, 0 0 #0000), var(--okjt-card-shadow, 0 0 #0000);
-}
-
 @layer base {
   :root.admin-theme body {
     background: #0b0c0d;
@@ -497,6 +491,11 @@
   --color-sky-100: #0c4a6e; --color-sky-200: #075985; --color-sky-300: #075985; --color-sky-400: #0369a1;
   --color-yellow-100: #713f12; --color-yellow-200: #854d0e; --color-yellow-300: #854d0e; --color-yellow-400: #a16207;
 }
+/* The side panel is solid, whatever the theme's glass: see-through would mix
+   with the page and lose the contrast. Kit candidate. */
+:root:root.admin-theme .okjt-contrast { --okjt-glass: var(--okjt-glass-solid); }
+/* Its quiet words, dark enough to read on white. */
+.admin-theme aside[data-side-panel] { --color-tone-400: #5b6270; --color-tone-500: #4b5563; }
 .admin-theme .okjt-dialog select { color-scheme: light; }
 /* The drop-down's arrow, dark: the field draws it pale for the dashboard. */
 .admin-theme .okjt-dialog select.appearance-none { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234B5563'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); }

@@ -76,7 +76,7 @@ export default function Dashboard({ auth, stats = {}, recentExpenses = [], recen
                 }}
                 card={{
                     title: 'At a Glance',
-                    actions: <SegmentedControl sliding size="sm" aria-label="At a Glance" options={PARTS} value={part} onChange={setPart} />,
+                    actions: <SegmentedControl size="sm" aria-label="At a Glance" options={PARTS} value={part} onChange={setPart} />,
                 }}
                 figures={<ChartCards cards={statCards} />}
                 toolbar={{

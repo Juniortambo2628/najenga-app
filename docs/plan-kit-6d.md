@@ -112,8 +112,12 @@ never capitals, and no shadows on cards. Najenga's labels already followed the
 first; the one set in capitals (the home page's step links) is changed.
 Nothing in this range replaces a copy Najenga still keeps.
 
-## With kit 0.70
+## Kit 0.70 (31 December 2026)
 
-The kit brings the side panel in the opposite colours and the drawings on
-panels and dialogs. Taking it: delete `hooks/useContrastPanel` and the drawings
-in `frontend/src/najenga/panel-look.css`; keep the `.okjt-contrast` colours.
+`@okjt/ui` 0.26, `@okjt/site` 0.20.5, `@okjt/dashboard` 0.42 (from 0.24, 0.20.3
+and 0.40). The kit has the side panel in the opposite colours, the drawings on
+panels and dialogs, soft cards, sliding choices and counting figures by
+default, so Najenga's own `useContrastPanel`, `panel-look.css`, `cards: 'soft'`,
+`sliding`, `countUp` and `.okjt-panel` shadow rule are gone. Kept in
+`najenga.css`: the `.okjt-contrast` colours, and the rule that makes the panel
+solid on the glass (a kit candidate).

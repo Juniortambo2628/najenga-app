@@ -6,7 +6,6 @@ import '@/bootstrap';
 import { InertiaBridge, usePage } from '@inertiajs/react';
 import FlashToast from '@/Components/FlashToast';
 import { ConfirmHost, MessageHost } from '@okjt/ui';
-import useContrastPanel from '@/hooks/useContrastPanel';
 import Tour from '@/Components/Tour';
 import { setBadges, setOnline } from '@/Utils/presence';
 import AccountMenu from '../najenga/shell/AccountMenu';
@@ -81,7 +80,6 @@ const iconFor = (name) => {
 const MODULES = NAV_ITEMS.map((item) => ({ key: item.key, path: item.path, label: item.label }));
 
 function Shell({ children }) {
-  useContrastPanel();
   const { auth, component } = { ...usePage().props, component: usePage().component };
   const user = auth?.user ?? null;
   const nav = useMemo(() => navFor(user).map((section) => ({ title: section.title, items: section.items.map((item) => ({ ...item, id: `nav-${item.key}` })) })), [user]);

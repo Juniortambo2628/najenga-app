@@ -9,8 +9,6 @@ export default {
     // Every button and badge in one of two designs, filled or outlined, as in
     // Mkreativity (Kevin, 23 December 2026), in Najenga's own red.
     controls: 'pill',
-    // Cards lifted off the page: light ones by a soft shadow, dark ones a little lighter with a thin edge.
-    cards: 'soft',
     // The public pages are light, with Najenga's own dark mode (theme.dark,
     // below): it shows on devices set to dark, and visitors can switch with
     // the toggle in the top bar. Either way each mode declares `only`, so
