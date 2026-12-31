@@ -144,3 +144,5 @@ picture is beside its details, and what someone can do is on the toolbar.
 The sidebar and header are the kit's glass frame (`shell.frame: 'glass'`), with its drawing, and the menu's groups fold
 (`shell.navGroups: 'collapse'`), one open at a time. Najenga's own sidebar classes are gone; a group's icon is in
 `dashboard/navigation.js`.
+
+The visual tests' pictures were retaken with this release: the frame is in every one of them.
