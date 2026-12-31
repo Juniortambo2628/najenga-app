@@ -15,19 +15,20 @@ const goOn = (result) => window.location.assign(result.redirect || route('dashbo
  * recovery code when it's on.
  */
 export default function Login({ status }) {
+    const onSuccess = (response) => {
+        if (response.redirect) {
+            window.location.href = response.redirect;
+        }
+    };
+    // Offering passkeys in the email field waits quietly for as long as the
+    // page is open. It has its own hook, so the button isn't left waiting too.
+    usePasskeyVerify({ autofill: true, onSuccess });
     const {
         verify,
         isLoading: passkeyLoading,
         error: passkeyError,
         isSupported: passkeySupported,
-    } = usePasskeyVerify({
-        autofill: true,
-        onSuccess: (response) => {
-            if (response.redirect) {
-                window.location.href = response.redirect;
-            }
-        },
-    });
+    } = usePasskeyVerify({ onSuccess });
 
     const passkey = passkeySupported ? (
         <div>
@@ -39,7 +40,7 @@ export default function Login({ status }) {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
             >
-                {passkeyLoading ? 'Waiting for authenticator...' : 'Sign in with passkey'}
+                {passkeyLoading ? 'Waiting for your device…' : 'Sign in with passkey'}
             </motion.button>
             {passkeyError && <p className="text-sm text-red-600 mt-2 text-center">{passkeyError}</p>}
         </div>
