@@ -50,6 +50,7 @@ export const NAV_SECTIONS = [
             { name: 'Analytics', href: route('analytics'), icon: 'fa-chart-bar', roles: ['admin'] },
             { name: 'Activity Logs', href: route('activity.logs'), icon: 'fa-history' },
             { name: 'Users', href: route('users.index'), icon: 'fa-users-cog', roles: ['admin'] },
+            { name: 'System Health', href: route('system-health'), icon: 'fa-heart-pulse', roles: ['admin'] },
         ],
     },
     {

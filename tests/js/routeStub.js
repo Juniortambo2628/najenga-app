@@ -175,6 +175,7 @@ export const TEST_ROUTES = {
     'users.create': '/users/create',
     'users.destroy': '/users/{user}',
     'users.edit': '/users/{user}/edit',
+    'system-health': '/system-health',
     'users.index': '/users',
     'users.show': '/users/{user}',
     'users.store': '/users',

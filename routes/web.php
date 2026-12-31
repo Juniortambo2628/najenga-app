@@ -15,6 +15,14 @@ Route::get('/health', function () {
     return response()->json(['status' => $ok ? 'ok' : 'degraded', 'checks' => $checks, 'time' => now()->toIso8601String()], $ok ? 200 : 503);
 })->name('health');
 
+// Errors in someone's browser (frontend/src/errorReports.js), to a log kept 7
+// days. No CSRF token: the browser sends it as the page breaks or closes, and
+// it only adds a line to that log.
+Route::post('/client-errors', [\Okjt\Kit\Http\Controllers\ClientErrorController::class, 'store'])
+    ->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class)
+    ->middleware('throttle:30,1')
+    ->name('client-errors');
+
 // Every page search engines may show, from the app's own list (frontend/src/seo.js).
 Route::get('/sitemap.xml', [\Okjt\Kit\Site\PageTags::class, 'sitemap']);
 
@@ -185,6 +193,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/users/{user}/edit', [\App\Http\Controllers\UserController::class, 'edit'])->name('users.edit');
         Route::put('/users/{user}', [\App\Http\Controllers\UserController::class, 'update'])->name('users.update');
         Route::delete('/users/{user}', [\App\Http\Controllers\UserController::class, 'destroy'])->name('users.destroy');
+
+        // Whether Najenga is well: database, email, scheduler, last night's backup.
+        Route::get('/system-health', fn () => Page::render('SystemHealth', ['report' => \Okjt\Kit\Health\Health::run()]))->name('system-health');
     });
 
     // Annotations

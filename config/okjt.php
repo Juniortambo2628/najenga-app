@@ -47,6 +47,18 @@ $config = array_replace_recursive($kit, [
     ],
 ]);
 
+// The nightly backup (routes/console.php), in storage/app/backups: a file only
+// the app's own account may read, because everyone's details are in it.
+$config['backups']['file_mode'] = 0600;
+// The health page (/system-health): whether the scheduler runs, and whether
+// last night's backup was made (26 hours: a day, and some room).
+$config['health']['scheduler'] = true;
+$config['health']['backup_hours'] = 26;
+// Browser errors (storage/logs/client-errors.log, 7 days). Nothing is kept from
+// the pages emailed links open, whose address is itself a key. The same pages
+// are named in frontend/src/errorReports.js.
+$config['client_errors']['skip_paths'] = ['reset-password', 'verify-email', 'invitations'];
+
 $config['roles']['all'] = ['owner', 'editor', 'viewer'];
 
 // Who may put these pages in a frame, and what may run inside them. The rest

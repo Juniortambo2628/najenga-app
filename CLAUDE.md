@@ -57,3 +57,15 @@ As in Mkreativity, in Najenga's own red and near-black:
 - Buttons are the kit's two (filled and outlined, `controls: 'pill'`), statuses
   are `StatusBadge` (the kit's `Badge`). No capitals, no shadows on cards.
 - The glass colours are at the top of `frontend/src/najenga/najenga.css`.
+
+## Backups, health and browser errors (Kevin, 30 December 2026)
+
+All on our own server. Every night at 03:30 Kenyan time the whole database goes
+into a zip in `storage/app/backups` that only the app's own account may read;
+the newest 14 are kept. Uploaded photos and documents are not in it.
+`/system-health` (administrators) says whether it was made. Errors in someone's
+browser go to `storage/logs/client-errors.log` for 7 days: the error, the page's
+path, the browser and the account number, never a name or an email, and nothing
+from a page whose address is a key (`frontend/src/errorReports.js`, and
+`client_errors.skip_paths` in `config/okjt.php`): a new page of that kind goes
+in both.
