@@ -5,6 +5,7 @@ export default function Create() {
     return (
         <ResourceForm
             title="Create New Project"
+            cardTitle="The Project"
             breadcrumbs={[
                 { label: 'Overview', href: route('overview') },
                 { label: 'Create' },

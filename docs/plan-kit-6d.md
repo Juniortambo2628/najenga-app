@@ -127,3 +127,14 @@ solid on the glass (a kit candidate).
 `@okjt/dashboard` 0.43. Tabs on a card with more than fits are the kit's now (Kevin: "move them onto the kit"): the
 dashboard gives its card `tabs` and its own switch is gone. `DashboardPage` passes `card.tabs` on, and `sections` take
 `tabs` in place of `render`. The page looks the same.
+
+## Kit 0.72 and 0.73 (31 December 2026)
+
+`@okjt/dashboard` 0.45, asked for by Kevin. Card headings are a glass pill, with no line under a card's header. The bell
+is the kit's panel now, so `NotificationsDropdown` only says how one of Najenga's notifications reads, and one opens the
+page it is about. The dashboard's quick actions are `QuickActionCards`. Forms are in parts (`section()` in
+`Config/fieldBuilder.js`, on the kit's `FormSections` and `FormGrid`), so none makes its card scroll on a laptop. A new
+form's schema names its parts.
+
+Receipt Verification is redesigned: receipts are read as soon as they are added, the list is in the side panel, the
+picture is beside its details, and what someone can do is on the toolbar.

@@ -1,3 +1,4 @@
+import { FormGrid } from '@okjt/dashboard';
 import ResourceFormPage from '@/Components/ResourceFormPage';
 import TextArea from '@/Components/TextArea';
 import SelectInput from '@/Components/SelectInput';
@@ -41,6 +42,7 @@ export default function Edit({ photo, projects, zones = [] }) {
                 loadingText: 'Updating...',
             }}
         >
+            <FormGrid>
             <div>
                 <InputLabel htmlFor="photos-edit-title" value="Title" />
                 <TextInput
@@ -110,6 +112,7 @@ export default function Edit({ photo, projects, zones = [] }) {
                 onChange={(value) => setData('zone_id', value)}
                 error={errors.zone_id}
             />
+            </FormGrid>
         </ResourceFormPage>
     );
 }

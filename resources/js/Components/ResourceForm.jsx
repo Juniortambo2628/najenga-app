@@ -7,6 +7,7 @@ import useUnsavedChangesGuard from '@/Hooks/useUnsavedChangesGuard';
 export default function ResourceForm({
     title,
     breadcrumbs,
+    cardTitle,
     schema,
     method = 'post',
     action,
@@ -40,6 +41,7 @@ export default function ResourceForm({
         <ResourceFormPage
             title={title}
             breadcrumbs={breadcrumbs}
+            cardTitle={cardTitle}
             form={{
                 onSubmit: handleSubmit,
                 cancelHref: cancelHref,

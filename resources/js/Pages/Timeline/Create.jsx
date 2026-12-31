@@ -10,6 +10,7 @@ export default function Create({ projects = [], zones = [], zone = null }) {
     return (
         <ResourceForm
             title="Add Milestone"
+            cardTitle="The Milestone"
             breadcrumbs={[
                 { label: 'Timeline', href: route('timeline') },
                 { label: 'Create' },
