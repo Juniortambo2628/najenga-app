@@ -1,4 +1,4 @@
-import { field, group } from '@/Config/fieldBuilder';
+import { field, section } from '@/Config/fieldBuilder';
 import { zoneField } from '@/Config/schemas/zone';
 
 const MILESTONE_STATUSES = [
@@ -13,24 +13,24 @@ const MILESTONE_STATUSES = [
  * project): `projectLocked`; and so does a released payment: `paymentLocked`.
  */
 export const timelineFields = (projects = [], zones = [], { projectLocked = false, paymentLocked = false } = {}) => [
-    field('title').text().label('Title').placeholder('Enter milestone title').required(),
-    field('description').textarea().label('Description').rows(3).placeholder('Enter description'),
-    group('Project & Zone',
+    section('Details',
+        field('title').text().label('Title').placeholder('Enter milestone title').required(),
         field('project_id').select().label('Project').placeholder('Select a project')
             .options(projects.map((project) => ({ value: project.id, label: project.name })))
             .disabled(projectLocked),
         zoneField(zones),
+        field('description').textarea().label('Description').rows(3).placeholder('Enter description'),
     ),
-    group('Dates & Status',
+    section('Dates & Payment',
         field('start_date').date().label('Start Date'),
         field('end_date').date().label('End Date'),
-    ),
-    field('status').select().label('Status').options(MILESTONE_STATUSES),
-    field('payment_amount').number().label('Stage payment').step('1').min(0).placeholder('Optional')
-        .hint(paymentLocked
+        field('status').select().label('Status').options(MILESTONE_STATUSES),
+        field('payment_amount').number().label('Stage payment').step('1').min(0).placeholder('Optional')
+            .hint(paymentLocked
             ? 'Released: it is an expense now, so the amount stays as it is.'
             : 'Paid when the milestone is done: the client releases it once every checkpoint is signed off, and it becomes an expense.')
-        .disabled(paymentLocked),
+            .disabled(paymentLocked),
+    ),
 ];
 
 export const TIMELINE_FIELDS = timelineFields();

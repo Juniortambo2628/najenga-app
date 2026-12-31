@@ -1,7 +1,9 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import Button from '@/Components/Button';
 import { Head } from '@inertiajs/react';
-import { useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { FileDrop, FormGrid, FormSections } from '@okjt/dashboard';
+import Modal from '@/Components/Modal';
+import SuggestedToDos from '@/Components/SuggestedToDos';
 import axios from 'axios';
 import TextInput from '@/Components/TextInput';
 import InputLabel from '@/Components/InputLabel';
@@ -115,53 +117,175 @@ const expandEntry = (entry, result, projectId) => {
     }));
 };
 
-const SUGGESTION_ICONS = { flight: 'fa-plane-departure', meeting: 'fa-people-group', quote: 'fa-file-signature', invoice: 'fa-file-invoice-dollar', deadline: 'fa-hourglass-half' };
+const ACCEPT = 'image/*,.pdf';
 
-/** What the file asks of people — a flight, a quotation's last day — to add or let go. */
-function SuggestedToDos({ suggestions, onAdd, onDismiss, isPending }) {
+const PAYMENT_METHODS = [['mobile_money', 'Mobile Money'], ['cash', 'Cash'], ['bank_transfer', 'Bank Transfer'], ['card', 'Card'], ['check', 'Cheque'], ['other', 'Other']];
+
+const STEPS = [
+    ['Add receipts', 'Photos, screenshots or PDFs, one or many at once.'],
+    ['We read them', 'The amount, the date, who was paid and the reference.'],
+    ['You check and save', 'Beside the picture, one receipt at a time.'],
+];
+
+const CARD_TITLES = {
+    pending: 'Reading This Receipt',
+    ready: 'Check the Details',
+    duplicate: 'Already in This Batch',
+    document: 'Not a Receipt',
+    error: "Couldn't Be Read",
+    saved: 'Saved',
+    filed: 'Filed',
+};
+
+const STATUS_ICONS = {
+    pending: 'fa-hourglass-half',
+    ready: 'fa-pen-to-square',
+    duplicate: 'fa-clone',
+    document: 'fa-file-invoice',
+    error: 'fa-triangle-exclamation',
+    saved: 'fa-circle-check',
+    filed: 'fa-circle-check',
+};
+
+/** What a receipt in the list is called: who was paid, once it is read. */
+const entryTitle = (entry) => (entry.status !== 'pending' && (entry.formData?.recipient || entry.formData?.title || entry.document?.issuer)) || entryName(entry);
+
+const entryNote = (entry) => {
+    const part = entry.part ? `Payment ${entry.part.index} of ${entry.part.total}` : null;
+    const amount = entry.formData?.amount ? money(entry.formData.amount) : null;
+    const says = {
+        pending: 'Reading…',
+        ready: amount || 'Check the details',
+        duplicate: 'Already in this batch',
+        document: entry.document?.type === 'quote' ? 'Quotation' : 'Invoice',
+        error: "Couldn't be read",
+        saved: ['Saved', amount].filter(Boolean).join(' · '),
+        filed: 'Filed under Documents',
+    }[entry.status];
+    return [part, says].filter(Boolean).join(' · ');
+};
+
+const NOTE_TONES = { ok: 'text-green-400', wait: 'text-amber-400', risk: 'text-red-400' };
+
+/** One thing to know about this receipt, before its fields. */
+function Note({ tone = 'wait', icon, title, children }) {
     return (
-        <div className="p-3 bg-amber-400/10 border border-amber-400/30 rounded-xl">
-            <div className="flex items-center gap-2 text-amber-300 text-sm font-medium">
-                <i aria-hidden="true" className="fas fa-wand-magic-sparkles"></i>
-                <span>Suggested to-dos</span>
+        <div role={tone === 'risk' ? 'alert' : undefined} className="flex items-start gap-3 rounded-xl border border-contrast/15 bg-contrast/5 p-3">
+            <i aria-hidden="true" className={`fas ${icon} mt-0.5 ${NOTE_TONES[tone]}`} />
+            <div className="min-w-0 text-sm">
+                <p className="font-medium text-ink">{title}</p>
+                {children && <div className="mt-0.5 text-gray-400">{children}</div>}
             </div>
-            <p className="text-xs text-gray-400 mt-1">Found in this file. They also wait under To-dos → Suggested.</p>
-            <ul className="mt-2 space-y-2">
-                {suggestions.map((s) => (
-                    <li key={s.id} className="flex items-start gap-3 rounded-lg bg-black/30 p-2.5">
-                        <i aria-hidden="true" className={`fas ${SUGGESTION_ICONS[s.kind] || 'fa-list-check'} text-amber-300 mt-0.5`}></i>
-                        <div className="min-w-0 flex-1">
-                            <p className="text-sm text-ink">{s.title}</p>
-                            {s.due_on && <p className="text-xs text-gray-400">{formatDate(s.due_on)}{s.due_time ? ` · ${s.due_time.slice(0, 5)}` : ''}</p>}
-                        </div>
-                        {s.settled ? (
-                            <span className="text-xs text-gray-400">{s.settled === 'add' ? 'Added' : 'Dismissed'}</span>
-                        ) : (
-                            <div className="flex gap-1">
-                                <button type="button" onClick={() => onAdd(s)} disabled={isPending(s.id)} className="rounded-lg px-2 py-1 text-xs font-medium text-ink bg-contrast/10 hover:bg-contrast/20 transition disabled:opacity-50">
-                                    {s.as_event && s.due_on ? 'Add to calendar' : 'Add'}
-                                </button>
-                                <button type="button" onClick={() => onDismiss(s)} disabled={isPending(s.id)} aria-label={`Dismiss "${s.title}"`} className="rounded-lg px-2 py-1 text-xs text-gray-400 hover:text-ink hover:bg-contrast/10 transition disabled:opacity-50">
-                                    <i aria-hidden="true" className="fas fa-times"></i>
-                                </button>
-                            </div>
-                        )}
-                    </li>
-                ))}
-            </ul>
         </div>
+    );
+}
+
+/** The receipt itself, to compare the details with. */
+function Preview({ entry, reading, onShowText }) {
+    return (
+        <div className="relative min-h-56 min-w-0 overflow-hidden rounded-2xl border border-contrast/10 bg-black/40 fit:min-h-0">
+            {entryIsPdf(entry) ? (
+                <iframe src={entry.preview} className="absolute inset-0 h-full w-full" title="Receipt PDF" />
+            ) : (
+                <img src={entry.preview} alt={`The receipt ${entryName(entry)}`} className="absolute inset-0 h-full w-full object-contain p-3" />
+            )}
+            <a href={entry.preview} target="_blank" rel="noreferrer" className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-black/80 text-white transition hover:bg-black" aria-label="Open it full size" title="Open it full size">
+                <i aria-hidden="true" className="fas fa-expand" />
+            </a>
+            {onShowText && (
+                <button type="button" onClick={onShowText} className="absolute left-3 top-3 min-h-10 rounded-full bg-black/80 px-4 text-xs font-medium text-white transition hover:bg-black">Show the Text</button>
+            )}
+            {reading && (
+                <span className="absolute inset-x-3 bottom-3 rounded-full bg-black/80 px-4 py-2 text-center text-xs font-medium text-white">
+                    <i aria-hidden="true" className="fas fa-spinner fa-spin mr-2" />Reading…
+                </span>
+            )}
+        </div>
+    );
+}
+
+/** An invoice or a quotation: what it says, and where to file it. */
+function DocumentDetails({ entry, projects, errors, onChange, children }) {
+    const doc = entry.document;
+    const quote = doc.type === 'quote';
+    return (
+        <>
+            <Note icon={quote ? 'fa-file-signature' : 'fa-file-invoice-dollar'} title={`This is ${quote ? 'a quotation' : 'an invoice'}, not a receipt`}>
+                {quote
+                    ? 'A quotation is a price, not a payment: it goes under Documents.'
+                    : 'An invoice asks for payment: it goes under Documents. The payment that settles it is the expense.'}
+            </Note>
+            <dl className="grid grid-cols-2 gap-x-3 gap-y-3 text-sm sm:grid-cols-3">
+                {[
+                    ['From', doc.issuer],
+                    ['Number', doc.number],
+                    ['Total', doc.total ? money(doc.total, doc.currency) : null],
+                    ['Paid', doc.paid !== null && doc.paid !== undefined ? money(doc.paid, doc.currency) : null],
+                    ['Date', formatDate(doc.date)],
+                    [quote ? 'Valid until' : 'Due', formatDate(quote ? doc.valid_until : doc.due_date)],
+                ].filter(([, value]) => value).map(([label, value]) => (
+                    <div key={label} className="min-w-0">
+                        <dt className="text-xs text-gray-400">{label}</dt>
+                        <dd className="break-words text-ink">{value}</dd>
+                    </div>
+                ))}
+            </dl>
+            {doc.items?.length > 0 && (
+                <ul className="space-y-1 text-xs text-gray-400">
+                    {doc.items.map((item, i) => (
+                        <li key={i} className="flex justify-between gap-2">
+                            <span className="truncate">{item.quantity ? `${item.quantity} × ` : ''}{item.description}</span>
+                            <span className="text-gray-300">{money(item.total, doc.currency)}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
+            {entry.uploaded ? (
+                // Already in the project: nothing to file, and no copy made.
+                <p className="text-xs text-gray-400">This file is already in the project&apos;s {entry.uploaded.kind === 'photo' ? 'photos' : 'documents'}, so there&apos;s nothing to file. If it&apos;s paid, record it as an expense.</p>
+            ) : (
+                <FormGrid columns={2}>
+                    <div>
+                        <InputLabel htmlFor="receiptverification-doc-title" value="Document title" />
+                        <TextInput
+                            id="receiptverification-doc-title"
+                            aria-invalid={!!errors.doc_title}
+                            aria-describedby={errors.doc_title ? 'receiptverification-doc-title-error' : undefined}
+                            value={entry.docForm.title}
+                            onChange={(e) => onChange('title', e.target.value)}
+                            className="mt-1 block w-full"
+                        />
+                        <InputError id="receiptverification-doc-title-error" message={errors.doc_title} className="mt-1" />
+                    </div>
+                    <div>
+                        <InputLabel htmlFor="receiptverification-doc-project" value="Project" />
+                        <SelectInput
+                            id="receiptverification-doc-project"
+                            aria-invalid={!!errors.doc_project_id}
+                            aria-describedby={errors.doc_project_id ? 'receiptverification-doc-project-error' : undefined}
+                            value={entry.docForm.project_id || ''}
+                            onChange={(e) => onChange('project_id', e.target.value)}
+                            className="mt-1 block w-full"
+                        >
+                            <option value="">Choose a project</option>
+                            {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+                        </SelectInput>
+                        <InputError id="receiptverification-doc-project-error" message={errors.doc_project_id} className="mt-1" />
+                    </div>
+                </FormGrid>
+            )}
+            {errors.doc_save && <Note tone="risk" icon="fa-circle-exclamation" title={errors.doc_save} />}
+            {children}
+        </>
     );
 }
 
 export default function ReceiptVerification({ projects = [] }) {
     const [activeProjectId] = useActiveProjectId();
     const defaultProjectId = projects.some((project) => String(project.id) === String(activeProjectId)) ? activeProjectId : '';
-    const [files, setFiles] = useState([]);
     const [queue, setQueue] = useState([]);
-    const [currentIndex, setCurrentIndex] = useState(-1);
     const [analyzing, setProcessing] = useState(false);
     const [errors, setErrors] = useState({});
-    const [bulkMode, setBulkMode] = useState(false);
 
     const [formData, setFormData] = useState({ ...emptyForm, project_id: defaultProjectId });
     const [updateMatched, setUpdateMatched] = useState(false);
@@ -170,7 +294,14 @@ export default function ReceiptVerification({ projects = [] }) {
     // A project file used in place, instead of a new upload's temp_path.
     const [currentMedia, setCurrentMedia] = useState(null);
     const [choosingUploaded, setChoosingUploaded] = useState(false);
+    // The receipt being checked, by its id: reading a file can put more entries before it.
     const [currentFileId, setCurrentFileId] = useState(null);
+    const currentIndex = queue.findIndex((entry) => entry.id === currentFileId);
+    const currentFileIdRef = useRef(null);
+    currentFileIdRef.current = currentFileId;
+    const [showText, setShowText] = useState(false);
+    const formRef = useRef(null);
+    const addRef = useRef(null);
     // The latest queue, for reading it straight after a change.
     const queueRef = useRef(queue);
     queueRef.current = queue;
@@ -187,8 +318,8 @@ export default function ReceiptVerification({ projects = [] }) {
         };
     };
 
-    const handleFileChange = (e) => {
-        const selected = Array.from(e.target.files || []);
+    const addFiles = (list) => {
+        const selected = Array.from(list || []);
         if (selected.length === 0) return;
 
         const newEntries = selected.map((f, i) => ({
@@ -203,7 +334,7 @@ export default function ReceiptVerification({ projects = [] }) {
         }));
 
         setQueue(prev => [...prev, ...newEntries]);
-        setBulkMode(selected.length > 1);
+        if (!currentFileIdRef.current) setCurrentFileId(newEntries[0].id);
         setErrors({});
     };
 
@@ -226,12 +357,15 @@ export default function ReceiptVerification({ projects = [] }) {
             tempPath: '',
         }));
         setQueue(prev => [...prev, ...newEntries]);
-        setBulkMode(queueRef.current.length + newEntries.length > 1);
+        if (!currentFileIdRef.current && newEntries[0]) setCurrentFileId(newEntries[0].id);
         setChoosingUploaded(false);
     };
 
     const removeFromFileQueue = (id) => {
-        setQueue(prev => prev.filter(e => e.id !== id));
+        const left = queueRef.current.filter(e => e.id !== id);
+        queueRef.current = left;
+        setQueue(left);
+        if (id === currentFileIdRef.current) showNext(left);
     };
 
     /** Is a payment like this one already an expense? Marks the entry if so. */
@@ -271,10 +405,8 @@ export default function ReceiptVerification({ projects = [] }) {
 
     /** Show this entry (from a queue that may not be rendered yet). */
     const showEntry = (list, entryId) => {
-        const idx = list.findIndex(e => e.id === entryId);
-        const entry = list[idx];
+        const entry = list.find(e => e.id === entryId);
         if (!entry) return;
-        setCurrentIndex(idx);
         setCurrentFileId(entry.id);
         setUpdateMatched(!!entry.updateMatched);
         setRawText(entry.rawText || '');
@@ -283,46 +415,11 @@ export default function ReceiptVerification({ projects = [] }) {
         if (entry.formData) setFormData(entry.formData);
     };
 
-    const analyzeOne = async (entry, idx) => {
-        setCurrentIndex(idx);
-        setProcessing(true);
-        setErrors({});
-
-        try {
-            let response;
-            if (entry.uploaded) {
-                // A project file: read in place; the bulk read's one result in analyze's shape.
-                const bulk = await axios.post('/receipts/analyze-uploaded-bulk', {
-                    project_id: entry.uploadedProjectId,
-                    files: [{ kind: entry.uploaded.kind, id: entry.uploaded.id }],
-                }, getAxiosConfig());
-                response = { data: bulk.data.results?.[0] || { success: false } };
-            } else {
-                const data = new FormData();
-                data.append('receipt', entry.file);
-                if (defaultProjectId) data.append('project_id', defaultProjectId);
-                response = await axios.post('/receipts/analyze', data, getAxiosConfig({
-                    'Content-Type': 'multipart/form-data'
-                }));
-            }
-
-            if (response.data.success) {
-                const { next, added } = applyResult(entry.id, response.data);
-                showEntry(next, added[0]?.id);
-                for (const item of added) {
-                    if (item.status === 'ready') await checkMatch(item);
-                }
-            } else {
-                markFailed(entry.id, response.data.message);
-                setErrors({ analysis: response.data.message || 'OCR failed' });
-            }
-        } catch (error) {
-            const msg = error.response?.data?.message || 'Failed to analyze receipt.';
-            markFailed(entry.id, msg);
-            setErrors({ analysis: msg });
-        } finally {
-            setProcessing(false);
-        }
+    /** The next one that needs someone, else none. */
+    const showNext = (list) => {
+        const next = ['ready', 'duplicate', 'document', 'error', 'pending'].map((status) => list.find((e) => e.status === status)).find(Boolean);
+        setCurrentFileId(null);
+        if (next) showEntry(list, next.id);
     };
 
     const analyzeAll = async () => {
@@ -369,7 +466,6 @@ export default function ReceiptVerification({ projects = [] }) {
             }
 
             const toMatch = [];
-            let failed = 0;
             let firstShown = null;
             let latest = queueRef.current;
 
@@ -377,7 +473,6 @@ export default function ReceiptVerification({ projects = [] }) {
                 const result = resultFor.get(entry.id);
 
                 if (!result || !result.success) {
-                    failed += 1;
                     markFailed(entry.id, result?.message);
                     latest = queueRef.current;
                     return;
@@ -389,15 +484,14 @@ export default function ReceiptVerification({ projects = [] }) {
                 toMatch.push(...added.filter(item => item.status === 'ready'));
             });
 
-            if (firstShown !== null) showEntry(latest, firstShown);
+            // Someone checking another receipt stays on it; someone waiting gets theirs.
+            const openId = currentFileIdRef.current;
+            const waiting = !openId || pending.some((entry) => entry.id === openId);
+            const opened = latest.find((entry) => entry.id === openId && entry.status !== 'error');
+            if (waiting && (opened || firstShown !== null)) showEntry(latest, opened ? openId : firstShown);
 
             for (const item of toMatch) await checkMatch(item);
 
-            if (failed > 0) {
-                setErrors({ analysis: `${failed} receipt${failed > 1 ? 's' : ''} failed OCR.` });
-            } else if (firstShown === null) {
-                setErrors({ analysis: 'OCR failed.' });
-            }
         } catch (error) {
             const msg = error.response?.data?.message || 'Failed to analyze receipts.';
             pending.forEach((entry) => markFailed(entry.id, msg));
@@ -405,6 +499,18 @@ export default function ReceiptVerification({ projects = [] }) {
         } finally {
             setProcessing(false);
         }
+    };
+
+    // A receipt is read as soon as it is added, or tried again; there is no button to find.
+    const waitingToBeRead = queue.some((entry) => entry.status === 'pending');
+    useEffect(() => {
+        if (waitingToBeRead && !analyzing) analyzeAll();
+    }, [waitingToBeRead, analyzing]); // eslint-disable-line react-hooks/exhaustive-deps
+
+    const retry = (id) => {
+        const next = queueRef.current.map((e) => (e.id === id ? { ...e, status: 'pending', error: undefined } : e));
+        queueRef.current = next;
+        setQueue(next);
     };
 
     /** An invoice or quotation: under Documents, not an expense. */
@@ -481,18 +587,14 @@ export default function ReceiptVerification({ projects = [] }) {
             setRawText('');
             setCurrentTempPath('');
             setCurrentMedia(null);
-            setCurrentFileId(null);
-
-            const nextPending = queue.findIndex((e) => e.status === 'pending' && e.id !== currentFileId);
-            if (nextPending >= 0) {
-                selectEntry(nextPending);
-            }
+            showNext(queueRef.current.map((entry) => (entry.id === currentFileId ? { ...entry, status: 'saved' } : entry)));
         },
         onError: (error) => setErrors(error.response?.data?.errors || { save: 'Failed to save expense.' }),
     });
 
     const handleSave = (e) => {
         e.preventDefault();
+        if (processing) return;
         setErrors({});
         save.run({ ...formData, project_id: formData.project_id || null, update_matched: updateMatched, ...(currentMedia ? { media: currentMedia } : { temp_path: currentTempPath }) });
     };
@@ -512,6 +614,7 @@ export default function ReceiptVerification({ projects = [] }) {
                 return entry;
             }));
 
+            if (currentFileId && savedIds.has(readyEntries.findIndex((r) => r.id === currentFileId))) setCurrentFileId(null);
             if (response.data.errors?.length > 0) {
                 setErrors({ save: `${response.data.count} saved, ${response.data.errors.length} failed.` });
             }
@@ -538,21 +641,58 @@ export default function ReceiptVerification({ projects = [] }) {
         saveAll.run(expenses, readyEntries);
     };
 
-    const selectEntry = (idx) => showEntry(queue, queue[idx]?.id);
-
     const updateCurrentField = (field, value) => {
         const updated = { ...formData, [field]: value };
         setFormData(updated);
         setQueue(prev => prev.map((e, i) => i === currentIndex ? { ...e, formData: updated } : e));
     };
 
-    const pendingCount = queue.filter(e => e.status === 'pending').length;
-    const documentCount = queue.filter(e => e.status === 'document').length;
     const readyCount = queue.filter(e => e.status === 'ready').length;
-    const savedCount = queue.filter(e => e.status === 'saved').length;
+    const savedCount = queue.filter(e => e.status === 'saved' || e.status === 'filed').length;
 
-    const processing = analyzing || save.pending || saveAll.pending || fileDocument.pending;
+    const processing = save.pending || saveAll.pending || fileDocument.pending;
     const current = currentIndex >= 0 ? queue[currentIndex] : null;
+    const status = current?.status;
+
+    const input = (name, label, props = {}) => {
+        const id = `receiptverification-${name.replace('_', '-')}`;
+        const Input = props.children ? SelectInput : TextInput;
+        return (
+            <div key={name}>
+                <InputLabel htmlFor={id} value={label} />
+                <Input
+                    id={id}
+                    aria-invalid={!!errors[name]}
+                    aria-describedby={errors[name] ? `${id}-error` : undefined}
+                    value={formData[name] || ''}
+                    onChange={(e) => updateCurrentField(name, e.target.value)}
+                    className="mt-1 block w-full"
+                    {...props}
+                />
+                <InputError id={`${id}-error`} message={errors[name]} className="mt-1" />
+            </div>
+        );
+    };
+
+    const toDos = current?.suggestions?.length > 0 && (
+        <SuggestedToDos
+            suggestions={current.suggestions}
+            onAdd={(s) => settleSuggestion.run(s, 'add')}
+            onDismiss={(s) => settleSuggestion.run(s, 'dismiss')}
+            isPending={settleSuggestion.isPending}
+        />
+    );
+
+    const actions = [
+        status === 'ready' && { id: 'save', label: save.pending ? 'Saving…' : 'Save Expense', icon: 'fa-check', variant: 'primary', disabled: processing, onClick: () => formRef.current?.requestSubmit() },
+        status === 'duplicate' && { id: 'keep', label: 'Save It as Well', icon: 'fa-clone', variant: 'primary', onClick: () => keepDuplicate(current) },
+        status === 'document' && !current.uploaded && { id: 'file', label: fileDocument.pending ? 'Filing…' : 'File Under Documents', icon: 'fa-folder-plus', variant: 'primary', disabled: processing, onClick: () => { setErrors({}); fileDocument.run(current); } },
+        status === 'document' && { id: 'paid', label: "It's Paid: Record as Expense", icon: 'fa-receipt', variant: current.uploaded ? 'primary' : undefined, onClick: () => recordDocumentAsExpense(current) },
+        status === 'error' && { id: 'retry', label: 'Try Again', icon: 'fa-rotate-right', variant: 'primary', onClick: () => retry(current.id) },
+        readyCount > 1 && { id: 'save-all', label: saveAll.pending ? 'Saving…' : `Save All ${readyCount}`, icon: 'fa-check-double', disabled: processing, onClick: handleSaveAll },
+        { id: 'add', label: 'Add Receipts', icon: 'fa-plus', onClick: () => addRef.current?.click() },
+        current && status !== 'pending' && { id: 'remove', label: 'Remove From List', icon: 'fa-xmark', onClick: () => removeFromFileQueue(current.id) },
+    ].filter(Boolean);
 
     return (
         <AuthenticatedLayout>
@@ -561,555 +701,149 @@ export default function ReceiptVerification({ projects = [] }) {
             <DashboardPage
                 hero={{
                     title: 'Receipt Verification',
-                    subtitle: 'Upload and verify receipts with OCR',
+                    subtitle: 'Add a receipt, check what was read, and save it as an expense',
                     breadcrumbs: [
                         ...rootBreadcrumbs(),
                         { label: 'Receipt Verification' },
                     ],
                 }}
+                card={{ title: current ? CARD_TITLES[status] : 'Your Receipts' }}
+                panel={queue.length > 0 ? {
+                    title: 'Receipts',
+                    icon: 'fa-receipt',
+                    subtitle: `${savedCount} of ${queue.length} done`,
+                    items: queue.map((entry) => ({ id: entry.id, label: entryTitle(entry), description: entryNote(entry), icon: STATUS_ICONS[entry.status] })),
+                    activeId: currentFileId,
+                    onChange: (id) => { setErrors({}); showEntry(queue, id); },
+                } : false}
+                toolbar={queue.length > 0 ? { actions } : null}
             >
-                {queue.length > 0 && (
-                    <div className="flex items-center gap-3 text-sm text-gray-400 mb-6">
-                        <span className="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded">{pendingCount} pending</span>
-                        <span className="px-2 py-1 bg-blue-500/20 text-blue-400 rounded">{readyCount} ready</span>
-                        <span className="px-2 py-1 bg-green-500/20 text-green-400 rounded">{savedCount} saved</span>
-                        {documentCount > 0 && <span className="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded">{documentCount} to file as documents</span>}
+                <input ref={addRef} type="file" accept={ACCEPT} multiple hidden aria-label="Add receipts" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
+                {defaultProjectId && (
+                    <UploadedFilePicker
+                        show={choosingUploaded}
+                        projectId={defaultProjectId}
+                        title="Use files already uploaded as receipts"
+                        multiple
+                        onPick={addUploaded}
+                        onClose={() => setChoosingUploaded(false)}
+                    />
+                )}
+                <Modal isOpen={showText} onClose={() => setShowText(false)} title="The Text on This Receipt" maxWidth="xl">
+                    <pre className="max-h-[60dvh] overflow-auto whitespace-pre-wrap text-sm text-ink">{rawText}</pre>
+                </Modal>
+
+                {!current ? (
+                    <div className="flex min-w-0 flex-col gap-5 fit:h-full">
+                        <FileDrop
+                            onFiles={addFiles}
+                            accept={ACCEPT}
+                            multiple
+                            icon="fa-receipt"
+                            title={queue.length ? 'All done. Add more receipts here' : 'Drop receipts here, or choose them'}
+                            hint="JPG, PNG or PDF, up to 100 MB each. You can also paste a screenshot."
+                            className="min-h-64 flex-1"
+                        >
+                            {defaultProjectId ? (
+                                <button type="button" onClick={() => setChoosingUploaded(true)} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-contrast/20 bg-surface px-4 text-sm font-medium text-ink transition hover:bg-contrast/5">
+                                    <i aria-hidden="true" className="fas fa-folder-open" />Use Files Already Uploaded
+                                </button>
+                            ) : (
+                                <p className="text-xs text-soft">To use files already uploaded, pick the project in the switcher above.</p>
+                            )}
+                        </FileDrop>
+                        {errors.save && <Note tone="risk" icon="fa-circle-exclamation" title={errors.save} />}
+                        {errors.analysis && <Note icon="fa-circle-info" title={errors.analysis} />}
+                        <ol className="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-3" aria-label="How it works">
+                            {STEPS.map(([title, text], i) => (
+                                <li key={title} className="flex items-start gap-3">
+                                    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-contrast/15 text-sm font-semibold text-ink">{i + 1}</span>
+                                    <div className="min-w-0">
+                                        <p className="text-sm font-semibold text-ink">{title}</p>
+                                        <p className="text-xs text-gray-400">{text}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                ) : (
+                    <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] fit:h-full">
+                        <Preview entry={current} reading={status === 'pending'} onShowText={rawText ? () => setShowText(true) : undefined} />
+                        <div className="min-w-0 space-y-4">
+                            {status !== 'ready' && errors.analysis && <Note icon="fa-circle-info" title={errors.analysis} />}
+                            {status === 'pending' && (
+                                <div role="status" className="space-y-4">
+                                    <p className="text-sm text-gray-400">Reading the amount, the date and who was paid. You can add more while you wait.</p>
+                                    {[0, 1, 2, 3].map((n) => <div key={n} aria-hidden="true" className="h-11 animate-pulse rounded-xl bg-contrast/5 motion-reduce:animate-none" />)}
+                                </div>
+                            )}
+                            {status === 'error' && (
+                                <Note tone="risk" icon="fa-triangle-exclamation" title="This file couldn't be read">
+                                    {current.error || 'Try again, or add a clearer photo of it.'}
+                                </Note>
+                            )}
+                            {status === 'saved' && <Note tone="ok" icon="fa-circle-check" title="Saved as an expense">Pick another receipt, or add more.</Note>}
+                            {status === 'filed' && <Note tone="ok" icon="fa-circle-check" title="Filed under Documents">Pick another receipt, or add more.</Note>}
+                            {status === 'duplicate' && (
+                                <Note icon="fa-clone" title="Already in this batch">
+                                    {current.formData?.reference_number} ({money(current.formData?.amount)}) is also in {current.duplicateOf}, so it won&apos;t be saved twice.
+                                </Note>
+                            )}
+                            {status === 'document' && (
+                                <DocumentDetails entry={current} projects={projects} errors={errors} onChange={updateDocField}>{toDos}</DocumentDetails>
+                            )}
+                            {status === 'ready' && (
+                                <form ref={formRef} onSubmit={handleSave} className="space-y-4">
+                                    {current.needsCheck && (
+                                        <Note icon="fa-eye" title="Check these details">The reference or the date was hard to read: compare them with the picture before saving.</Note>
+                                    )}
+                                    {current.matchedExpense && (
+                                        <Note tone="ok" icon="fa-link" title="This matches an expense you have">
+                                            {current.matchedExpense.title}, KES {Number(current.matchedExpense.amount).toLocaleString()} ({current.matchedExpense.expense_date})
+                                            <label className="mt-2 flex items-start gap-2 text-sm text-ink">
+                                                <input type="checkbox" checked={updateMatched} onChange={(e) => {
+                                                    const checked = e.target.checked;
+                                                    setUpdateMatched(checked);
+                                                    setQueue((prev) => prev.map((entry, index) => index === currentIndex ? { ...entry, updateMatched: checked } : entry));
+                                                }} className="mt-0.5" />
+                                                <span>Update the matched expense with these receipt details</span>
+                                            </label>
+                                        </Note>
+                                    )}
+                                    {errors.save && <Note tone="risk" icon="fa-circle-exclamation" title={errors.save} />}
+                                    <FormSections
+                                        key={current.id}
+                                        label="Parts of the receipt"
+                                        errors={errors}
+                                        sections={[
+                                            { id: 'payment', label: 'Payment', fields: ['amount', 'recipient', 'expense_date', 'time', 'payment_method', 'reference_number'], content: (
+                                                <FormGrid columns={2}>
+                                                    {input('amount', 'Amount', { type: 'number', step: '0.01', placeholder: '0.00' })}
+                                                    {input('recipient', 'Recipient', { placeholder: 'Who was paid' })}
+                                                    {input('expense_date', 'Date', { type: 'date' })}
+                                                    {input('time', 'Time', { placeholder: '03:41 PM' })}
+                                                    {input('payment_method', 'Payment Method', { children: PAYMENT_METHODS.map(([value, label]) => <option key={value} value={value}>{label}</option>) })}
+                                                    {input('reference_number', 'Reference', { placeholder: 'UDEFG4H56J' })}
+                                                </FormGrid>
+                                            ) },
+                                            { id: 'expense', label: 'Expense', fields: ['title', 'category', 'project_id', 'purpose'], content: (
+                                                <FormGrid columns={2}>
+                                                    {input('title', 'Purpose / Merchant', { placeholder: 'What the expense is called' })}
+                                                    {input('category', 'Category', { children: CATEGORIES.map((cat) => <option key={cat} value={cat}>{cat}</option>) })}
+                                                    {input('project_id', 'Project', { children: [<option key="" value="">No project</option>, ...projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)] })}
+                                                    {input('purpose', 'Purpose of Payment', { placeholder: 'Materials, wages, transport…' })}
+                                                </FormGrid>
+                                            ) },
+                                            { id: 'todos', label: 'To-dos', hidden: !toDos, content: toDos },
+                                        ]}
+                                    />
+                                    {/* Enter in a field saves, as the button on the bar does. */}
+                                    <button type="submit" hidden disabled={processing} />
+                                </form>
+                            )}
+                        </div>
                     </div>
                 )}
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* Left: Upload + Queue */}
-                    <div className="space-y-4">
-                        {/* Upload Zone */}
-                        <div className="bg-black/50 border border-contrast/10 rounded-2xl p-6 backdrop-blur-sm min-h-[200px] flex flex-col items-center justify-center relative overflow-hidden focus-within:ring-2 focus-within:ring-rose-400">
-                            <div className="text-center text-gray-400">
-                                <i aria-hidden="true" className="fas fa-cloud-upload-alt text-5xl mb-3 text-gray-400"></i>
-                                <p className="text-sm">Click or drag to upload receipts</p>
-                                <p className="text-xs text-gray-400 mt-1">Supports JPG, PNG, PDF (max 100MB each)</p>
-                            </div>
-                            <input
-                                type="file"
-                                accept="image/*,.pdf"
-                                multiple
-                                onChange={handleFileChange}
-                                aria-label="Upload receipts"
-                                className="absolute inset-0 opacity-0 cursor-pointer"
-                            />
-                        </div>
-                        {defaultProjectId ? (
-                            <button type="button" onClick={() => setChoosingUploaded(true)} className="text-sm text-[#DC143C] hover:text-ink">
-                                <i aria-hidden="true" className="fas fa-folder-open mr-1.5" />Or use files already uploaded
-                            </button>
-                        ) : (
-                            <p className="text-xs text-ink/50">To use files already uploaded, pick the project in the switcher: the files come from it.</p>
-                        )}
-                        {defaultProjectId && (
-                            <UploadedFilePicker
-                                show={choosingUploaded}
-                                projectId={defaultProjectId}
-                                title="Use files already uploaded as receipts"
-                                multiple
-                                onPick={addUploaded}
-                                onClose={() => setChoosingUploaded(false)}
-                            />
-                        )}
-
-                        {/* Bulk Actions */}
-                        {queue.length > 0 && (
-                            <div className="flex gap-2">
-                                {pendingCount > 0 && (
-                                    <button
-                                        onClick={analyzeAll}
-                                        disabled={processing}
-                                        className="okjt-btn okjt-btn-fill flex-1 py-2 text-sm transition disabled:opacity-50 px-4"
-                                    >
-                                        {processing ? (
-                                            <><i aria-hidden="true" className="fas fa-spinner fa-spin mr-1"></i> Analyzing...</>
-                                        ) : (
-                                            <><i aria-hidden="true" className="fas fa-bolt mr-1"></i> Analyze All ({pendingCount})</>
-                                        )}
-                                    </button>
-                                )}
-                                {readyCount > 0 && (
-                                    <button
-                                        onClick={handleSaveAll}
-                                        disabled={processing}
-                                        className="flex-1 py-2 bg-green-600 text-white rounded-xl font-bold text-sm hover:bg-green-700 transition disabled:opacity-50"
-                                    >
-                                        <i aria-hidden="true" className="fas fa-save mr-1"></i> Save All ({readyCount})
-                                    </button>
-                                )}
-                            </div>
-                        )}
-
-                        {/* File Queue */}
-                        <div className="space-y-2 max-h-[400px] overflow-y-auto">
-                            {queue.map((entry, idx) => (
-                                <div
-                                    key={entry.id}
-                                    onClick={() => entry.status !== 'pending' && selectEntry(idx)}
-                                    className={`p-3 rounded-xl border cursor-pointer transition text-sm flex items-center gap-3 ${
-                                        currentIndex === idx
-                                            ? 'bg-contrast/10 border-contrast/20'
-                                            : 'bg-black/30 border-contrast/5 hover:bg-contrast/5'
-                                    }`}
-                                >
-                                    {entryIsPdf(entry) ? (
-                                        <span aria-hidden="true" className="w-10 h-10 rounded bg-contrast/5 flex items-center justify-center flex-shrink-0">
-                                            <i className="fas fa-file-pdf text-gray-400"></i>
-                                        </span>
-                                    ) : (
-                                        <img loading="lazy" decoding="async" src={entry.preview} alt="" className="w-10 h-10 rounded object-cover flex-shrink-0" />
-                                    )}
-                                    <button
-                                        type="button"
-                                        disabled={entry.status === 'pending'}
-                                        aria-current={currentIndex === idx ? 'true' : undefined}
-                                        className="flex-1 min-w-0 text-left disabled:cursor-default"
-                                    >
-                                        <span className="block text-ink truncate text-xs">{entryName(entry)}{entry.uploaded && <span className="text-ink/45"> (already uploaded)</span>}</span>
-                                        <span className={`block text-xs ${
-                                            entry.status === 'saved' || entry.status === 'filed' ? 'text-green-400' :
-                                            entry.status === 'ready' ? 'text-blue-400' :
-                                            entry.status === 'document' ? 'text-yellow-400' :
-                                            entry.status === 'error' ? 'text-red-400' :
-                                            'text-gray-400'
-                                        }`}>
-                                            {entry.part && `Payment ${entry.part.index} of ${entry.part.total} · `}
-                                            {entry.status === 'pending' && 'Waiting...'}
-                                            {entry.status === 'ready' && `Ready - ${entry.formData?.title || entry.formData?.recipient || 'No recipient'}${entry.formData?.amount ? ` · ${money(entry.formData.amount)}` : ''}`}
-                                            {entry.status === 'duplicate' && `Already in this batch (${entry.duplicateOf})`}
-                                            {entry.status === 'document' && `${entry.document?.type === 'quote' ? 'Quotation' : 'Invoice'} - file as a document`}
-                                            {entry.status === 'saved' && 'Saved'}
-                                            {entry.status === 'filed' && 'Filed under Documents'}
-                                            {entry.status === 'error' && 'Failed'}
-                                        </span>
-                                    </button>
-                                    <button
-                                        onClick={(e) => { e.stopPropagation(); removeFromFileQueue(entry.id); }}
-                                        aria-label={`Remove ${entryName(entry)} from queue`}
-                                        className="text-gray-400 hover:text-red-400 text-xs"
-                                    >
-                                        <i aria-hidden="true" className="fas fa-times"></i>
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Center: Preview */}
-                    <div className="space-y-4">
-                        {currentIndex >= 0 && queue[currentIndex] ? (
-                            <>
-                                <div className="bg-black/50 border border-contrast/10 rounded-2xl p-4 backdrop-blur-sm">
-                                    {entryIsPdf(queue[currentIndex]) ? (
-                                        <iframe src={queue[currentIndex].preview} className="w-full h-[400px] rounded-lg" title="Receipt PDF" />
-                                    ) : (
-                                        <img loading="lazy" decoding="async"  src={queue[currentIndex].preview} alt="Receipt Preview" className="w-full max-h-[400px] object-contain rounded-lg" />
-                                    )}
-                                </div>
-
-                                {queue[currentIndex].status === 'pending' && (
-                                    <button
-                                        onClick={() => analyzeOne(queue[currentIndex], currentIndex)}
-                                        disabled={processing}
-                                        className="okjt-btn okjt-btn-fill w-full text-sm transition disabled:opacity-50 py-2 px-4"
-                                    >
-                                        {processing ? (
-                                            <><i aria-hidden="true" className="fas fa-spinner fa-spin mr-2"></i> Analyzing...</>
-                                        ) : (
-                                            <><i aria-hidden="true" className="fas fa-bolt mr-2"></i> Analyze This Receipt</>
-                                        )}
-                                    </button>
-                                )}
-
-                                {queue[currentIndex].summary && (
-                                    <p className="text-xs text-gray-400" role="status">
-                                        <i aria-hidden="true" className="fas fa-receipt mr-1"></i>{queue[currentIndex].summary}
-                                    </p>
-                                )}
-
-                                {queue[currentIndex].suggestions?.length > 0 && (
-                                    <SuggestedToDos
-                                        suggestions={queue[currentIndex].suggestions}
-                                        onAdd={(s) => settleSuggestion.run(s, 'add')}
-                                        onDismiss={(s) => settleSuggestion.run(s, 'dismiss')}
-                                        isPending={settleSuggestion.isPending}
-                                    />
-                                )}
-
-                                {rawText && (
-                                    <details className="text-gray-400 text-xs cursor-pointer">
-                                        <summary>View Raw OCR Text</summary>
-                                        <pre className="bg-black p-3 rounded mt-2 overflow-auto max-h-32 whitespace-pre-wrap">{rawText}</pre>
-                                    </details>
-                                )}
-                            </>
-                        ) : (
-                            <div className="bg-black/50 border border-contrast/10 rounded-2xl p-8 backdrop-blur-sm flex items-center justify-center min-h-[400px]">
-                                <div className="text-center text-gray-400">
-                                    <i aria-hidden="true" className="fas fa-image text-4xl mb-3"></i>
-                                    <p>Select a receipt to preview</p>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Right: Edit Form */}
-                    <div className="bg-black/40 border border-contrast/10 rounded-2xl p-6 backdrop-blur-sm">
-                        <h2 className="text-lg font-bold text-ink mb-4 border-b border-contrast/10 pb-3">Extracted Details</h2>
-
-                        {currentIndex < 0 || !queue[currentIndex] || queue[currentIndex].status === 'pending' ? (
-                            <div className="text-center text-gray-400 py-8">
-                                <i aria-hidden="true" className="fas fa-list-alt text-3xl mb-2"></i>
-                                <p className="text-sm">Upload and analyze a receipt to see details</p>
-                            </div>
-                        ) : queue[currentIndex].status === 'error' ? (
-                            <div className="text-center text-red-400 py-8">
-                                <i aria-hidden="true" className="fas fa-exclamation-triangle text-3xl mb-2"></i>
-                                <p className="text-sm">Failed to analyze this receipt</p>
-                                {(queue[currentIndex].error || errors.analysis) && <p className="text-xs mt-2">{queue[currentIndex].error || errors.analysis}</p>}
-                            </div>
-                        ) : queue[currentIndex].status === 'saved' ? (
-                            <div className="text-center text-green-400 py-8">
-                                <i aria-hidden="true" className="fas fa-check-circle text-3xl mb-2"></i>
-                                <p className="text-sm">Expense saved successfully</p>
-                            </div>
-                        ) : queue[currentIndex].status === 'filed' ? (
-                            <div className="text-center text-green-400 py-8">
-                                <i aria-hidden="true" className="fas fa-check-circle text-3xl mb-2"></i>
-                                <p className="text-sm">Filed under Documents</p>
-                            </div>
-                        ) : queue[currentIndex].status === 'duplicate' ? (
-                            <div className="space-y-3">
-                                <div className="p-3 bg-amber-400/10 border border-amber-400/30 rounded-xl">
-                                    <div className="flex items-center gap-2 text-amber-300 text-sm font-medium">
-                                        <i aria-hidden="true" className="fas fa-clone"></i>
-                                        <span>Already in this batch</span>
-                                    </div>
-                                    <p className="text-xs text-gray-400 mt-1">
-                                        {current.formData?.reference_number} ({money(current.formData?.amount)}) is also in {current.duplicateOf}, so it won't be saved twice.
-                                    </p>
-                                </div>
-                                <div className="flex justify-end pt-3 border-t border-contrast/10">
-                                    <Button variant="secondary" type="button" onClick={() => keepDuplicate(current)}>
-                                        Save it as well
-                                    </Button>
-                                </div>
-                            </div>
-                        ) : queue[currentIndex].status === 'document' ? (
-                            <div className="space-y-3">
-                                <div className="p-3 bg-amber-400/10 border border-amber-400/30 rounded-xl">
-                                    <div className="flex items-center gap-2 text-amber-300 text-sm font-medium">
-                                        <i aria-hidden="true" className={`fas ${current.document.type === 'quote' ? 'fa-file-signature' : 'fa-file-invoice-dollar'}`}></i>
-                                        <span>This is {current.document.type === 'quote' ? 'a quotation' : 'an invoice'}, not a receipt</span>
-                                    </div>
-                                    <p className="text-xs text-gray-400 mt-1">
-                                        {current.document.type === 'quote'
-                                            ? 'A quotation is a price, not a payment: it goes under Documents.'
-                                            : 'An invoice asks for payment: it goes under Documents. The payment that settles it is the expense.'}
-                                    </p>
-                                </div>
-
-                                <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-                                    {[
-                                        ['From', current.document.issuer],
-                                        ['Number', current.document.number],
-                                        ['Total', current.document.total ? money(current.document.total, current.document.currency) : null],
-                                        ['Paid', current.document.paid !== null && current.document.paid !== undefined ? money(current.document.paid, current.document.currency) : null],
-                                        ['Date', formatDate(current.document.date)],
-                                        [current.document.type === 'quote' ? 'Valid until' : 'Due', formatDate(current.document.type === 'quote' ? current.document.valid_until : current.document.due_date)],
-                                    ].filter(([, value]) => value).map(([label, value]) => (
-                                        <div key={label}>
-                                            <dt className="text-xs text-gray-400">{label}</dt>
-                                            <dd className="text-ink break-words">{value}</dd>
-                                        </div>
-                                    ))}
-                                </dl>
-
-                                {current.document.items?.length > 0 && (
-                                    <ul className="text-xs text-gray-400 space-y-1 border-t border-contrast/10 pt-2">
-                                        {current.document.items.map((item, i) => (
-                                            <li key={i} className="flex justify-between gap-2">
-                                                <span className="truncate">{item.quantity ? `${item.quantity} × ` : ''}{item.description}</span>
-                                                <span className="text-gray-300">{money(item.total, current.document.currency)}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-
-                                {current.uploaded ? (
-                                    // Already in the project: nothing to file, and no copy made.
-                                    <p className="text-xs text-gray-400">This file is already in the project&apos;s {current.uploaded.kind === 'photo' ? 'photos' : 'documents'}, so there&apos;s nothing to file. If it&apos;s paid, record it as an expense.</p>
-                                ) : (
-                                    <>
-                                    <div>
-                                        <InputLabel htmlFor="receiptverification-doc-title" value="Document title" />
-                                        <TextInput
-                                            id="receiptverification-doc-title"
-                                            aria-invalid={!!errors.doc_title}
-                                            aria-describedby={errors.doc_title ? 'receiptverification-doc-title-error' : undefined}
-                                            value={current.docForm.title}
-                                            onChange={(e) => updateDocField('title', e.target.value)}
-                                            className="mt-1 block w-full"
-                                        />
-                                        <InputError id="receiptverification-doc-title-error" message={errors.doc_title} className="mt-1" />
-                                    </div>
-
-                                    <div>
-                                        <InputLabel htmlFor="receiptverification-doc-project" value="Project" />
-                                        <SelectInput
-                                            id="receiptverification-doc-project"
-                                            aria-invalid={!!errors.doc_project_id}
-                                            aria-describedby={errors.doc_project_id ? 'receiptverification-doc-project-error' : undefined}
-                                            value={current.docForm.project_id || ''}
-                                            onChange={(e) => updateDocField('project_id', e.target.value)}
-                                            className="mt-1 block w-full"
-                                        >
-                                            <option value="">Choose a project</option>
-                                            {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
-                                        </SelectInput>
-                                        <InputError id="receiptverification-doc-project-error" message={errors.doc_project_id} className="mt-1" />
-                                    </div>
-                                    </>
-                                )}
-
-                                <div className="flex justify-end gap-2 pt-3 border-t border-contrast/10">
-                                    <Button variant={current.uploaded ? undefined : 'secondary'} type="button" onClick={() => recordDocumentAsExpense(current)}>
-                                        It's paid: record as expense
-                                    </Button>
-                                    {current.uploaded ? null : (
-                                        <Button type="button" disabled={processing} onClick={() => { setErrors({}); fileDocument.run(current); }}>
-                                            <i aria-hidden="true" className="fas fa-folder-plus mr-1"></i>
-                                            {fileDocument.pending ? 'Filing...' : 'File under Documents'}
-                                        </Button>
-                                    )}
-                                </div>
-
-                                {errors.doc_save && (
-                                    <div className="p-2 bg-red-500/20 border border-red-500/30 rounded-xl text-red-400 text-xs">
-                                        <i aria-hidden="true" className="fas fa-exclamation-circle mr-1"></i>{errors.doc_save}
-                                    </div>
-                                )}
-                            </div>
-                        ) : (
-                            <form onSubmit={handleSave} className="space-y-3">
-                                {current?.needsCheck && (
-                                    <div className="p-3 bg-amber-400/10 border border-amber-400/30 rounded-xl">
-                                        <div className="flex items-center gap-2 text-amber-300 text-sm font-medium">
-                                            <i aria-hidden="true" className="fas fa-eye"></i>
-                                            <span>Check these details</span>
-                                        </div>
-                                        <p className="text-xs text-gray-400 mt-1">Part of this payment was hard to read (the reference or the date): compare it with the image before saving.</p>
-                                    </div>
-                                )}
-
-                                {/* Recipient */}
-                                <div>
-                                    <InputLabel htmlFor="receiptverification-recipient" value="Recipient" />
-                                    <TextInput
-                                        id="receiptverification-recipient"
-                                        aria-invalid={!!errors.recipient}
-                                        aria-describedby={errors.recipient ? 'receiptverification-recipient-error' : undefined}
-                                        value={formData.recipient}
-                                        onChange={(e) => updateCurrentField('recipient', e.target.value)}
-                                        placeholder="LAKESIDE CONCRETE PRODUCTS PLC"
-                                        className="mt-1 block w-full"
-                                    />
-                                    <InputError id="receiptverification-recipient-error" message={errors.recipient} className="mt-1" />
-                                </div>
-
-                                {/* Purpose / Merchant */}
-                                <div>
-                                    <InputLabel htmlFor="receiptverification-title" value="Purpose / Merchant" />
-                                    <TextInput
-                                        id="receiptverification-title"
-                                        aria-invalid={!!errors.title}
-                                        aria-describedby={errors.title ? 'receiptverification-title-error' : undefined}
-                                        value={formData.title}
-                                        onChange={(e) => updateCurrentField('title', e.target.value)}
-                                        placeholder="ACCURATE BRIGHTONE ENGINEERS, etc."
-                                        className="mt-1 block w-full"
-                                    />
-                                    <InputError id="receiptverification-title-error" message={errors.title} className="mt-1" />
-                                </div>
-
-                                {/* Date + Time */}
-                                <div className="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <InputLabel htmlFor="receiptverification-expense-date" value="Date" />
-                                        <TextInput
-                                            id="receiptverification-expense-date"
-                                            aria-invalid={!!errors.expense_date}
-                                            aria-describedby={errors.expense_date ? 'receiptverification-expense-date-error' : undefined}
-                                            type="date"
-                                            value={formData.expense_date}
-                                            onChange={(e) => updateCurrentField('expense_date', e.target.value)}
-                                            className="mt-1 block w-full"
-                                        />
-                                        <InputError id="receiptverification-expense-date-error" message={errors.expense_date} className="mt-1" />
-                                    </div>
-                                    <div>
-                                        <InputLabel htmlFor="receiptverification-time" value="Time" />
-                                        <TextInput
-                                            id="receiptverification-time"
-                                            aria-invalid={!!errors.time}
-                                            aria-describedby={errors.time ? 'receiptverification-time-error' : undefined}
-                                            type="text"
-                                            value={formData.time}
-                                            onChange={(e) => updateCurrentField('time', e.target.value)}
-                                            placeholder="03:41 PM"
-                                            className="mt-1 block w-full"
-                                        />
-                                        <InputError id="receiptverification-time-error" message={errors.time} className="mt-1" />
-                                    </div>
-                                </div>
-
-                                {/* Amount + Reference */}
-                                <div className="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <InputLabel htmlFor="receiptverification-amount" value="Amount" />
-                                        <TextInput
-                                            id="receiptverification-amount"
-                                            aria-invalid={!!errors.amount}
-                                            aria-describedby={errors.amount ? 'receiptverification-amount-error' : undefined}
-                                            type="number"
-                                            step="0.01"
-                                            value={formData.amount}
-                                            onChange={(e) => updateCurrentField('amount', e.target.value)}
-                                            placeholder="0.00"
-                                            className="mt-1 block w-full"
-                                        />
-                                        <InputError id="receiptverification-amount-error" message={errors.amount} className="mt-1" />
-                                    </div>
-                                    <div>
-                                        <InputLabel htmlFor="receiptverification-reference-number" value="Reference" />
-                                        <TextInput
-                                            id="receiptverification-reference-number"
-                                            aria-invalid={!!errors.reference_number}
-                                            aria-describedby={errors.reference_number ? 'receiptverification-reference-number-error' : undefined}
-                                            value={formData.reference_number}
-                                            onChange={(e) => updateCurrentField('reference_number', e.target.value)}
-                                            placeholder="UDEFG4H56J"
-                                            className="mt-1 block w-full"
-                                        />
-                                        <InputError id="receiptverification-reference-number-error" message={errors.reference_number} className="mt-1" />
-                                    </div>
-                                </div>
-
-                                {/* Payment Method + Category */}
-                                <div className="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <InputLabel htmlFor="receiptverification-payment-method" value="Payment Method" />
-                                        <SelectInput
-                                            id="receiptverification-payment-method"
-                                            aria-invalid={!!errors.payment_method}
-                                            aria-describedby={errors.payment_method ? 'receiptverification-payment-method-error' : undefined}
-                                            value={formData.payment_method}
-                                            onChange={(e) => updateCurrentField('payment_method', e.target.value)}
-                                            className="mt-1 block w-full"
-                                        >
-                                            <option value="mobile_money">Mobile Money</option>
-                                            <option value="cash">Cash</option>
-                                            <option value="bank_transfer">Bank Transfer</option>
-                                            <option value="card">Card</option>
-                                            <option value="check">Cheque</option>
-                                            <option value="other">Other</option>
-                                        </SelectInput>
-                                        <InputError id="receiptverification-payment-method-error" message={errors.payment_method} className="mt-1" />
-                                    </div>
-                                    <div>
-                                        <InputLabel htmlFor="receiptverification-category" value="Category" />
-                                        <SelectInput
-                                            id="receiptverification-category"
-                                            aria-invalid={!!errors.category}
-                                            aria-describedby={errors.category ? 'receiptverification-category-error' : undefined}
-                                            value={formData.category}
-                                            onChange={(e) => updateCurrentField('category', e.target.value)}
-                                            className="mt-1 block w-full"
-                                        >
-                                            {CATEGORIES.map((cat) => (
-                                                <option key={cat} value={cat}>{cat}</option>
-                                            ))}
-                                        </SelectInput>
-                                        <InputError id="receiptverification-category-error" message={errors.category} className="mt-1" />
-                                    </div>
-                                </div>
-
-                                {/* Matched Expense Indicator */}
-                                {queue[currentIndex]?.matchedExpense && (
-                                    <div className="p-3 bg-green-500/10 border border-green-500/30 rounded-xl">
-                                        <div className="flex items-center gap-2 text-green-400 text-sm font-medium">
-                                            <i aria-hidden="true" className="fas fa-link"></i>
-                                            <span>Matched to existing expense</span>
-                                        </div>
-                                        <p className="text-xs text-gray-400 mt-1">
-                                            {queue[currentIndex].matchedExpense.title} &mdash; KES {Number(queue[currentIndex].matchedExpense.amount).toLocaleString()} ({queue[currentIndex].matchedExpense.expense_date})
-                                        </p>
-                                    </div>
-                                )}
-
-                                {/* Purpose */}
-                                <div>
-                                    <InputLabel htmlFor="receiptverification-purpose" value="Purpose of Payment" />
-                                    <TextInput
-                                        id="receiptverification-purpose"
-                                        aria-invalid={!!errors.purpose}
-                                        aria-describedby={errors.purpose ? 'receiptverification-purpose-error' : undefined}
-                                        value={formData.purpose}
-                                        onChange={(e) => updateCurrentField('purpose', e.target.value)}
-                                        placeholder="Construction materials, salary payment, etc."
-                                        className="mt-1 block w-full"
-                                    />
-                                    <InputError id="receiptverification-purpose-error" message={errors.purpose} className="mt-1" />
-                                </div>
-
-                                <div>
-                                    <InputLabel htmlFor="receiptverification-project" value="Project" />
-                                    <SelectInput
-                                        id="receiptverification-project"
-                                        value={formData.project_id || ''}
-                                        onChange={(e) => updateCurrentField('project_id', e.target.value)}
-                                        className="mt-1 block w-full"
-                                    >
-                                        <option value="">No project</option>
-                                        {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
-                                    </SelectInput>
-                                </div>
-
-                                {queue[currentIndex]?.matchedExpense && (
-                                    <label className="flex items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-sm text-gray-200">
-                                        <input type="checkbox" checked={updateMatched} onChange={(e) => {
-                                            const checked = e.target.checked;
-                                            setUpdateMatched(checked);
-                                            setQueue((prev) => prev.map((entry, index) => index === currentIndex ? { ...entry, updateMatched: checked } : entry));
-                                        }} className="mt-1" />
-                                        <span>Update the matched expense with these receipt details</span>
-                                    </label>
-                                )}
-
-                                <div className="flex justify-end gap-2 pt-3 border-t border-contrast/10">
-                                    <Button variant="secondary"
-                                        type="button"
-                                        onClick={() => { setCurrentIndex(-1); setCurrentFileId(null); }}
-                                    >
-                                        Cancel
-                                    </Button>
-                                    <Button type="submit" disabled={processing}>
-                                        <i aria-hidden="true" className="fas fa-check mr-1"></i>
-                                        {processing ? 'Saving...' : 'Save Expense'}
-                                    </Button>
-                                </div>
-
-                                {errors.save && (
-                                    <div className="p-2 bg-red-500/20 border border-red-500/30 rounded-xl text-red-400 text-xs">
-                                        <i aria-hidden="true" className="fas fa-exclamation-circle mr-1"></i>{errors.save}
-                                    </div>
-                                )}
-                            </form>
-                        )}
-                    </div>
-                </div>
             </DashboardPage>
         </AuthenticatedLayout>
     );

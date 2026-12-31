@@ -96,6 +96,11 @@ export function group(label, ...fields) {
     };
 }
 
+/** A named part of a longer form. What doesn't fit the card together gets a tab each (the kit's FormSections). */
+export function section(label, ...items) {
+    return { ...group(label, ...items), _isSection: true };
+}
+
 export function computeDefaults(fields) {
     const defaults = {};
     for (const item of fields) {

@@ -15,6 +15,7 @@ export const NAV_SECTIONS = [
   },
   {
     title: 'Spending',
+    icon: fa('fa-wallet'),
     items: [
       { key: 'expenses', path: '/expenses', label: 'Expenses', icon: fa('fa-receipt') },
       { key: 'receipts', path: '/receipts', label: 'Receipts', icon: fa('fa-file-invoice-dollar') },
@@ -23,6 +24,7 @@ export const NAV_SECTIONS = [
   },
   {
     title: 'Planning',
+    icon: fa('fa-list-check'),
     items: [
       { key: 'tasks', path: '/tasks', label: 'To-dos', icon: fa('fa-list-check') },
       { key: 'calendar', path: '/calendar', label: 'Calendar', icon: fa('fa-calendar-days') },
@@ -31,6 +33,7 @@ export const NAV_SECTIONS = [
   },
   {
     title: 'Site records',
+    icon: fa('fa-folder-open'),
     items: [
       { key: 'photos', path: '/photos', label: 'Photos', icon: fa('fa-images') },
       { key: 'documents', path: '/documents', label: 'Documents', icon: fa('fa-file-alt') },
@@ -39,6 +42,7 @@ export const NAV_SECTIONS = [
   },
   {
     title: 'Communication',
+    icon: fa('fa-comments'),
     items: [
       { key: 'messages', path: '/messages', label: 'Messages', icon: fa('fa-comment-alt') },
       { key: 'whatsapp', path: '/whatsapp', label: 'WhatsApp', icon: fa('fa-whatsapp', { brand: true }) },
@@ -46,6 +50,7 @@ export const NAV_SECTIONS = [
   },
   {
     title: 'Oversight',
+    icon: fa('fa-shield-halved'),
     items: [
       { key: 'analytics', path: '/analytics', label: 'Analytics', icon: fa('fa-chart-bar'), roles: ['admin'] },
       { key: 'activity-logs', path: '/activity-logs', label: 'Activity Logs', icon: fa('fa-history') },

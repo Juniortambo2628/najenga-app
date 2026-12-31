@@ -1,5 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link } from '@inertiajs/react';
+import { QuickActionCards } from '@okjt/dashboard';
 import DashboardPage from '@/Components/DashboardPage';
 import { ChartCards } from '@/Components/SummaryCards';
 import StatusBadge from '@/Components/StatusBadge';
@@ -8,25 +9,13 @@ import { formatCurrency, formatCurrencyCompact } from '@/Config/currencies';
 import titleCase from '@/Utils/titleCase';
 
 const QUICK_ACTIONS = [
-    { href: 'expenses.create', icon: 'circle-plus', label: 'Add expense', description: 'Record a project cost' },
-    { href: 'photos.create', icon: 'camera', label: 'Upload photos', description: 'Add a site update' },
-    { href: 'projects.create', icon: 'folder-plus', label: 'New project', description: 'Set up a workspace' },
-    { href: 'documents.create', icon: 'file-arrow-up', label: 'Add document', description: 'Keep project files close' },
-    { href: 'timeline.create', icon: 'calendar-plus', label: 'Add milestone', description: 'Plan upcoming work' },
-    { href: 'analytics', icon: 'chart-pie', label: 'View analytics', description: 'Review project activity' },
+    { href: 'expenses.create', icon: 'fa-circle-plus', label: 'Add expense', description: 'Record a project cost' },
+    { href: 'photos.create', icon: 'fa-camera', label: 'Upload photos', description: 'Add a site update' },
+    { href: 'projects.create', icon: 'fa-folder-plus', label: 'New project', description: 'Set up a workspace' },
+    { href: 'documents.create', icon: 'fa-file-arrow-up', label: 'Add document', description: 'Keep project files close' },
+    { href: 'timeline.create', icon: 'fa-calendar-plus', label: 'Add milestone', description: 'Plan upcoming work' },
+    { href: 'analytics', icon: 'fa-chart-pie', label: 'View analytics', description: 'Review project activity' },
 ];
-
-function QuickAction({ href, icon, label, description }) {
-    return (
-        <Link href={route(href)} className="quick-action-btn group items-start !py-3 text-left">
-            <span className="quick-action-icon transition-transform group-hover:-translate-y-0.5">
-                <i aria-hidden="true" className={`fas fa-${icon}`} />
-            </span>
-            <span className="font-medium text-ink">{label}</span>
-            <span className="text-xs text-ink/45 lg:[@media(max-height:48rem)]:hidden">{description}</span>
-        </Link>
-    );
-}
 
 function SeeAll({ href, children }) {
     return <Link href={href} className="mt-4 inline-block text-sm text-[#DC143C] hover:text-ink">{children}</Link>;
@@ -56,11 +45,7 @@ export default function Dashboard({ auth, stats = {}, recentExpenses = [], recen
 
     // One part at a time, so nothing is cut off at the card's edge (Kevin, 30 December 2026).
     const tabs = [
-        { id: 'actions', label: 'Actions', content: (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-                {QUICK_ACTIONS.map((action) => <QuickAction key={action.href} {...action} />)}
-            </div>
-        ) },
+        { id: 'actions', label: 'Actions', content: <QuickActionCards actions={QUICK_ACTIONS.map((action) => ({ ...action, href: route(action.href) }))} /> },
         { id: 'expenses', label: 'Expenses', content: (
             <>
                 {recentExpenses.length === 0 ? (

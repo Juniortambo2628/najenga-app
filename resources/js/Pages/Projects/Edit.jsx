@@ -5,6 +5,7 @@ export default function Edit({ project }) {
     return (
         <ResourceForm
             title={`Edit ${project.name}`}
+            cardTitle="The Project"
             breadcrumbs={[
                 { label: 'Overview', href: route('overview') },
                 { label: project.name, href: route('overview', { project: project.id }) },

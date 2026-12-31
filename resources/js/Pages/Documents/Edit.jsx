@@ -1,3 +1,4 @@
+import { FormGrid } from '@okjt/dashboard';
 import ResourceFormPage from '@/Components/ResourceFormPage';
 import TextArea from '@/Components/TextArea';
 import SelectInput from '@/Components/SelectInput';
@@ -42,6 +43,7 @@ export default function Edit({ document: doc, projects, zones = [], folders }) {
                 loadingText: 'Updating...',
             }}
         >
+            <FormGrid>
             <div>
                 <InputLabel htmlFor="documents-edit-title" value="Title" />
                 <TextInput
@@ -70,7 +72,7 @@ export default function Edit({ document: doc, projects, zones = [], folders }) {
                 <InputError id="documents-edit-description-error" message={errors.description} className="mt-2" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <>
                 <div>
                     <InputLabel htmlFor="documents-edit-category" value="Category" />
                     <SelectInput
@@ -103,7 +105,7 @@ export default function Edit({ document: doc, projects, zones = [], folders }) {
                     />
                     <InputError id="documents-edit-document-date-error" message={errors.document_date} className="mt-2" />
                 </div>
-            </div>
+            </>
 
             <div>
                 <InputLabel htmlFor="documents-edit-folder-id" value="Folder" />
@@ -134,6 +136,7 @@ export default function Edit({ document: doc, projects, zones = [], folders }) {
                 onChange={(value) => setData('zone_id', value)}
                 error={errors.zone_id}
             />
+            </FormGrid>
         </ResourceFormPage>
     );
 }

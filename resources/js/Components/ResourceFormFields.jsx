@@ -1,3 +1,4 @@
+import { FormGrid, FormSections } from '@okjt/dashboard';
 import TextInput from '@/Components/TextInput';
 import TextArea from '@/Components/TextArea';
 import SelectInput from '@/Components/SelectInput';
@@ -99,6 +100,10 @@ function renderField(field, data, setData, errors, dependents = []) {
     }
 }
 
+/**
+ * A schema's fields, side by side as the card has room. A schema made of
+ * section()s is a form in named parts: together where they fit, else a tab each.
+ */
 export default function ResourceFormFields({ schema, data, setData, errors }) {
     // Fields that are cleared when another one changes, by the field they follow.
     const dependents = {};
@@ -107,19 +112,13 @@ export default function ResourceFormFields({ schema, data, setData, errors }) {
     });
     const render = (f) => renderField(f, data, setData, errors, dependents[f.name]);
 
-    // Schemas mix plain field objects with field() builders; group() converts
-    // its own fields, so only top-level builders need it here.
-    return schema.map((entry) => {
-        const item = typeof entry?.toSchema === 'function' ? entry.toSchema() : entry;
-        if (item._isGroup) {
-            const fieldCount = item.fields.length;
-            const gridClass = fieldCount === 2 ? 'md:grid-cols-2' : fieldCount === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
-            return (
-                <div key={item.label} className={`grid grid-cols-1 ${gridClass} gap-6`}>
-                    {item.fields.map(render)}
-                </div>
-            );
-        }
-        return render(item);
-    });
+    const grid = (items) => <FormGrid>{flatten(items).map(render)}</FormGrid>;
+    if (!schema.some((entry) => entry._isSection)) return grid(schema);
+
+    return (
+        <FormSections
+            errors={errors}
+            sections={schema.map(({ label, fields }) => ({ id: label, label, fields: fields.map((f) => f.name), content: grid(fields) }))}
+        />
+    );
 }

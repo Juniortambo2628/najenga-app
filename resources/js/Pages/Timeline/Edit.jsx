@@ -5,6 +5,7 @@ export default function Edit({ timeline, projects = [], zones = [] }) {
     return (
         <ResourceForm
             title={`Edit ${timeline.title}`}
+            cardTitle="The Milestone"
             breadcrumbs={[
                 { label: 'Timeline', href: route('timeline') },
                 { label: timeline.title },
