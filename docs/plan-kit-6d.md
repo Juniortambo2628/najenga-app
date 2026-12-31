@@ -121,3 +121,9 @@ default, so Najenga's own `useContrastPanel`, `panel-look.css`, `cards: 'soft'`,
 `sliding`, `countUp` and `.okjt-panel` shadow rule are gone. Kept in
 `najenga.css`: the `.okjt-contrast` colours, and the rule that makes the panel
 solid on the glass (a kit candidate).
+
+## Kit 0.71 (31 December 2026)
+
+`@okjt/dashboard` 0.43. Tabs on a card with more than fits are the kit's now (Kevin: "move them onto the kit"): the
+dashboard gives its card `tabs` and its own switch is gone. `DashboardPage` passes `card.tabs` on, and `sections` take
+`tabs` in place of `render`. The page looks the same.

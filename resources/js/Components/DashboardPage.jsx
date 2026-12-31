@@ -41,7 +41,7 @@ const ACTIVITY_PANEL = {
  *                                `panel={false}` turns that off.
  * @param {Array}     [sections] - The kit's sections: [{ id, label, icon, count?, title?, flush?, actions?, footer?, render }]
  * @param {string}    [sectionsTitle] - The sections' heading in the panel
- * @param {object|false} [card]  - { title, description, actions, footer, flush (no padding, for a table) };
+ * @param {object|false} [card]  - { title, description, actions, tabs, footer, flush (no padding, for a table) };
  *                                `false` leaves the content without a card
  * @param {Function}  [onClick] - Click handler on the page (e.g. to close a context menu)
  * @param {string}    [className]     - Extra classes for the page wrapper
@@ -81,6 +81,7 @@ export default function DashboardPage({ hero, summary = null, figures = null, to
                     title={card.title || labelCase(chosen?.label || hero?.title || '')}
                     description={card.description}
                     actions={card.actions}
+                    tabs={card.tabs}
                     footer={card.footer}
                     flush={card.flush}
                     bodyClassName={bodyClassName}
